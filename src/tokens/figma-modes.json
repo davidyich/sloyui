@@ -1,5 +1,5 @@
 {
-  "version": "0.19.11",
+  "version": "0.19.13",
   "modes": [
     "neutral",
     "blue",
@@ -4201,6 +4201,15 @@
             ],
             "alpha": 1
           },
+          "scheme/dimmed/context/inset/surface/background": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9653810442,
+              0.9653810442,
+              0.9653810442
+            ],
+            "alpha": 1
+          },
           "scheme/dimmed/context/panel/surface/background": {
             "colorSpace": "srgb",
             "components": [
@@ -4246,6 +4255,15 @@
             ],
             "alpha": 1
           },
+          "scheme/dimmed/context/inset/border/subtle": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8991073255,
+              0.8991073255,
+              0.8991073255
+            ],
+            "alpha": 1
+          },
           "scheme/dimmed/context/panel/border/subtle": {
             "colorSpace": "srgb",
             "components": [
@@ -4283,6 +4301,15 @@
             "alpha": 1
           },
           "scheme/dimmed/context/page/border/strong": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7491148896,
+              0.7491148896,
+              0.7491148896
+            ],
+            "alpha": 1
+          },
+          "scheme/dimmed/context/inset/border/strong": {
             "colorSpace": "srgb",
             "components": [
               0.7491148896,
@@ -5427,6 +5454,15 @@
             ],
             "alpha": 1
           },
+          "scheme/dimmed/context/inset/surface/background": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1167714979,
+              0.1167714979,
+              0.1167714979
+            ],
+            "alpha": 1
+          },
           "scheme/dimmed/context/panel/surface/background": {
             "colorSpace": "srgb",
             "components": [
@@ -5472,6 +5508,15 @@
             ],
             "alpha": 1
           },
+          "scheme/dimmed/context/inset/border/subtle": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1647146074,
+              0.1647146074,
+              0.1647146074
+            ],
+            "alpha": 1
+          },
           "scheme/dimmed/context/panel/border/subtle": {
             "colorSpace": "srgb",
             "components": [
@@ -5514,6 +5559,15 @@
               0.2838585422,
               0.2838585422,
               0.2838585422
+            ],
+            "alpha": 1
+          },
+          "scheme/dimmed/context/inset/border/strong": {
+            "colorSpace": "srgb",
+            "components": [
+              0.264872785,
+              0.264872785,
+              0.264872785
             ],
             "alpha": 1
           },
@@ -5602,9 +5656,6 @@
           "context/page/disabled/content": {
             "alias": "Theme/context/page/disabled/content"
           },
-          "context/inset/disabled/content": {
-            "alias": "Theme/context/inset/disabled/content"
-          },
           "context/overlay/disabled/content": {
             "alias": "Theme/context/overlay/disabled/content"
           },
@@ -5653,9 +5704,6 @@
           "context/page/border/emphasis": {
             "alias": "Theme/context/page/border/emphasis"
           },
-          "context/inset/border/emphasis": {
-            "alias": "Theme/context/inset/border/emphasis"
-          },
           "context/panel/border/emphasis": {
             "alias": "Theme/context/panel/border/emphasis"
           },
@@ -5667,48 +5715,6 @@
           },
           "context/overlay/border/control-hover": {
             "alias": "Theme/context/overlay/border/control-hover"
-          },
-          "context/inset/color/blue/secondary/background/normal": {
-            "alias": "Theme/context/page/color/blue/secondary/background/normal"
-          },
-          "context/inset/color/blue/secondary/background/hover": {
-            "alias": "Theme/context/page/color/blue/secondary/background/hover"
-          },
-          "context/inset/color/green/secondary/background/normal": {
-            "alias": "Theme/context/page/color/green/secondary/background/normal"
-          },
-          "context/inset/color/green/secondary/background/hover": {
-            "alias": "Theme/context/page/color/green/secondary/background/hover"
-          },
-          "context/inset/color/yellow/secondary/background/normal": {
-            "alias": "Theme/context/page/color/yellow/secondary/background/normal"
-          },
-          "context/inset/color/yellow/secondary/background/hover": {
-            "alias": "Theme/context/page/color/yellow/secondary/background/hover"
-          },
-          "context/inset/color/orange/secondary/background/normal": {
-            "alias": "Theme/context/page/color/orange/secondary/background/normal"
-          },
-          "context/inset/color/orange/secondary/background/hover": {
-            "alias": "Theme/context/page/color/orange/secondary/background/hover"
-          },
-          "context/inset/color/red/secondary/background/normal": {
-            "alias": "Theme/context/page/color/red/secondary/background/normal"
-          },
-          "context/inset/color/red/secondary/background/hover": {
-            "alias": "Theme/context/page/color/red/secondary/background/hover"
-          },
-          "context/inset/color/pink/secondary/background/normal": {
-            "alias": "Theme/context/page/color/pink/secondary/background/normal"
-          },
-          "context/inset/color/pink/secondary/background/hover": {
-            "alias": "Theme/context/page/color/pink/secondary/background/hover"
-          },
-          "context/inset/color/purple/secondary/background/normal": {
-            "alias": "Theme/context/page/color/purple/secondary/background/normal"
-          },
-          "context/inset/color/purple/secondary/background/hover": {
-            "alias": "Theme/context/page/color/purple/secondary/background/hover"
           }
         },
         "Inverted": {
@@ -5716,7 +5722,7 @@
             "alias": "Theme/scheme/dimmed/context/page/surface/background"
           },
           "context/inset/surface/background": {
-            "alias": "Theme/context/panel/surface/background"
+            "alias": "Theme/scheme/dimmed/context/inset/surface/background"
           },
           "context/panel/surface/background": {
             "alias": "Theme/scheme/dimmed/context/panel/surface/background"
@@ -5726,9 +5732,6 @@
           },
           "context/page/disabled/content": {
             "alias": "Theme/context/inset/content/caption"
-          },
-          "context/inset/disabled/content": {
-            "alias": "Theme/context/panel/disabled/content"
           },
           "context/overlay/disabled/content": {
             "alias": "Theme/scheme/dimmed/context/overlay/disabled/content"
@@ -5746,7 +5749,7 @@
             "alias": "Theme/context/panel/border/default"
           },
           "context/inset/border/subtle": {
-            "alias": "Theme/context/panel/border/subtle"
+            "alias": "Theme/scheme/dimmed/context/inset/border/subtle"
           },
           "context/panel/border/subtle": {
             "alias": "Theme/scheme/dimmed/context/panel/border/subtle"
@@ -5767,7 +5770,7 @@
             "alias": "Theme/scheme/dimmed/context/page/border/strong"
           },
           "context/inset/border/strong": {
-            "alias": "Theme/context/panel/border/strong"
+            "alias": "Theme/scheme/dimmed/context/inset/border/strong"
           },
           "context/panel/border/strong": {
             "alias": "Theme/scheme/dimmed/context/panel/border/strong"
@@ -5777,9 +5780,6 @@
           },
           "context/page/border/emphasis": {
             "alias": "Theme/scheme/dimmed/context/page/border/emphasis"
-          },
-          "context/inset/border/emphasis": {
-            "alias": "Theme/context/panel/border/emphasis"
           },
           "context/panel/border/emphasis": {
             "alias": "Theme/scheme/dimmed/context/panel/border/emphasis"
@@ -5792,48 +5792,6 @@
           },
           "context/overlay/border/control-hover": {
             "alias": "Theme/scheme/dimmed/context/overlay/border/control-hover"
-          },
-          "context/inset/color/blue/secondary/background/normal": {
-            "alias": "Theme/context/panel/color/blue/secondary/background/normal"
-          },
-          "context/inset/color/blue/secondary/background/hover": {
-            "alias": "Theme/context/panel/color/blue/secondary/background/hover"
-          },
-          "context/inset/color/green/secondary/background/normal": {
-            "alias": "Theme/context/panel/color/green/secondary/background/normal"
-          },
-          "context/inset/color/green/secondary/background/hover": {
-            "alias": "Theme/context/panel/color/green/secondary/background/hover"
-          },
-          "context/inset/color/yellow/secondary/background/normal": {
-            "alias": "Theme/context/panel/color/yellow/secondary/background/normal"
-          },
-          "context/inset/color/yellow/secondary/background/hover": {
-            "alias": "Theme/context/panel/color/yellow/secondary/background/hover"
-          },
-          "context/inset/color/orange/secondary/background/normal": {
-            "alias": "Theme/context/panel/color/orange/secondary/background/normal"
-          },
-          "context/inset/color/orange/secondary/background/hover": {
-            "alias": "Theme/context/panel/color/orange/secondary/background/hover"
-          },
-          "context/inset/color/red/secondary/background/normal": {
-            "alias": "Theme/context/panel/color/red/secondary/background/normal"
-          },
-          "context/inset/color/red/secondary/background/hover": {
-            "alias": "Theme/context/panel/color/red/secondary/background/hover"
-          },
-          "context/inset/color/pink/secondary/background/normal": {
-            "alias": "Theme/context/panel/color/pink/secondary/background/normal"
-          },
-          "context/inset/color/pink/secondary/background/hover": {
-            "alias": "Theme/context/panel/color/pink/secondary/background/hover"
-          },
-          "context/inset/color/purple/secondary/background/normal": {
-            "alias": "Theme/context/panel/color/purple/secondary/background/normal"
-          },
-          "context/inset/color/purple/secondary/background/hover": {
-            "alias": "Theme/context/panel/color/purple/secondary/background/hover"
           }
         },
         "Dimmed": {
@@ -5841,7 +5799,7 @@
             "alias": "Theme/scheme/dimmed/context/page/surface/background"
           },
           "context/inset/surface/background": {
-            "alias": "Theme/context/panel/surface/background"
+            "alias": "Theme/scheme/dimmed/context/inset/surface/background"
           },
           "context/panel/surface/background": {
             "alias": "Theme/scheme/dimmed/context/panel/surface/background"
@@ -5851,9 +5809,6 @@
           },
           "context/page/disabled/content": {
             "alias": "Theme/context/inset/content/caption"
-          },
-          "context/inset/disabled/content": {
-            "alias": "Theme/context/panel/disabled/content"
           },
           "context/overlay/disabled/content": {
             "alias": "Theme/scheme/dimmed/context/overlay/disabled/content"
@@ -5871,7 +5826,7 @@
             "alias": "Theme/context/panel/border/default"
           },
           "context/inset/border/subtle": {
-            "alias": "Theme/context/panel/border/subtle"
+            "alias": "Theme/scheme/dimmed/context/inset/border/subtle"
           },
           "context/panel/border/subtle": {
             "alias": "Theme/scheme/dimmed/context/panel/border/subtle"
@@ -5892,7 +5847,7 @@
             "alias": "Theme/scheme/dimmed/context/page/border/strong"
           },
           "context/inset/border/strong": {
-            "alias": "Theme/context/panel/border/strong"
+            "alias": "Theme/scheme/dimmed/context/inset/border/strong"
           },
           "context/panel/border/strong": {
             "alias": "Theme/scheme/dimmed/context/panel/border/strong"
@@ -5902,9 +5857,6 @@
           },
           "context/page/border/emphasis": {
             "alias": "Theme/scheme/dimmed/context/page/border/emphasis"
-          },
-          "context/inset/border/emphasis": {
-            "alias": "Theme/context/panel/border/emphasis"
           },
           "context/panel/border/emphasis": {
             "alias": "Theme/scheme/dimmed/context/panel/border/emphasis"
@@ -5917,48 +5869,6 @@
           },
           "context/overlay/border/control-hover": {
             "alias": "Theme/scheme/dimmed/context/overlay/border/control-hover"
-          },
-          "context/inset/color/blue/secondary/background/normal": {
-            "alias": "Theme/context/panel/color/blue/secondary/background/normal"
-          },
-          "context/inset/color/blue/secondary/background/hover": {
-            "alias": "Theme/context/panel/color/blue/secondary/background/hover"
-          },
-          "context/inset/color/green/secondary/background/normal": {
-            "alias": "Theme/context/panel/color/green/secondary/background/normal"
-          },
-          "context/inset/color/green/secondary/background/hover": {
-            "alias": "Theme/context/panel/color/green/secondary/background/hover"
-          },
-          "context/inset/color/yellow/secondary/background/normal": {
-            "alias": "Theme/context/panel/color/yellow/secondary/background/normal"
-          },
-          "context/inset/color/yellow/secondary/background/hover": {
-            "alias": "Theme/context/panel/color/yellow/secondary/background/hover"
-          },
-          "context/inset/color/orange/secondary/background/normal": {
-            "alias": "Theme/context/panel/color/orange/secondary/background/normal"
-          },
-          "context/inset/color/orange/secondary/background/hover": {
-            "alias": "Theme/context/panel/color/orange/secondary/background/hover"
-          },
-          "context/inset/color/red/secondary/background/normal": {
-            "alias": "Theme/context/panel/color/red/secondary/background/normal"
-          },
-          "context/inset/color/red/secondary/background/hover": {
-            "alias": "Theme/context/panel/color/red/secondary/background/hover"
-          },
-          "context/inset/color/pink/secondary/background/normal": {
-            "alias": "Theme/context/panel/color/pink/secondary/background/normal"
-          },
-          "context/inset/color/pink/secondary/background/hover": {
-            "alias": "Theme/context/panel/color/pink/secondary/background/hover"
-          },
-          "context/inset/color/purple/secondary/background/normal": {
-            "alias": "Theme/context/panel/color/purple/secondary/background/normal"
-          },
-          "context/inset/color/purple/secondary/background/hover": {
-            "alias": "Theme/context/panel/color/purple/secondary/background/hover"
           }
         }
       }
@@ -8118,7 +8028,7 @@
             "alias": "Theme/context/page/disabled/background"
           },
           "disabled/content": {
-            "alias": "SurfaceScheme/context/inset/disabled/content"
+            "alias": "Theme/context/inset/disabled/content"
           },
           "content/primary": {
             "alias": "Theme/context/page/content/primary"
@@ -8145,7 +8055,7 @@
             "alias": "SurfaceScheme/context/inset/border/strong"
           },
           "border/emphasis": {
-            "alias": "SurfaceScheme/context/inset/border/emphasis"
+            "alias": "Theme/context/inset/border/emphasis"
           },
           "border/panel": {
             "alias": "SurfaceScheme/context/inset/border/subtle"
@@ -8163,7 +8073,7 @@
             "alias": "Theme/context/overlay/border/strong"
           },
           "focus/ring": {
-            "alias": "SurfaceScheme/context/inset/border/emphasis"
+            "alias": "Theme/context/inset/border/emphasis"
           },
           "group/background": {
             "alias": "Theme/context/page/surface/block"
@@ -8241,13 +8151,13 @@
             "alias": "Theme/context/page/primary/content"
           },
           "color/blue/secondary/background/normal": {
-            "alias": "SurfaceScheme/context/inset/color/blue/secondary/background/normal"
+            "alias": "Theme/context/page/color/blue/secondary/background/normal"
           },
           "color/blue/secondary/background/hover": {
-            "alias": "SurfaceScheme/context/inset/color/blue/secondary/background/hover"
+            "alias": "Theme/context/page/color/blue/secondary/background/hover"
           },
           "color/blue/secondary/background/pressed": {
-            "alias": "SurfaceScheme/context/inset/color/blue/secondary/background/hover"
+            "alias": "Theme/context/page/color/blue/secondary/background/hover"
           },
           "color/blue/secondary/content": {
             "alias": "Theme/context/page/color/blue/secondary/content"
@@ -8286,13 +8196,13 @@
             "alias": "Theme/context/page/primary/content"
           },
           "color/green/secondary/background/normal": {
-            "alias": "SurfaceScheme/context/inset/color/green/secondary/background/normal"
+            "alias": "Theme/context/page/color/green/secondary/background/normal"
           },
           "color/green/secondary/background/hover": {
-            "alias": "SurfaceScheme/context/inset/color/green/secondary/background/hover"
+            "alias": "Theme/context/page/color/green/secondary/background/hover"
           },
           "color/green/secondary/background/pressed": {
-            "alias": "SurfaceScheme/context/inset/color/green/secondary/background/hover"
+            "alias": "Theme/context/page/color/green/secondary/background/hover"
           },
           "color/green/secondary/content": {
             "alias": "Theme/context/page/color/green/secondary/content"
@@ -8331,13 +8241,13 @@
             "alias": "Theme/context/page/primary/content"
           },
           "color/yellow/secondary/background/normal": {
-            "alias": "SurfaceScheme/context/inset/color/yellow/secondary/background/normal"
+            "alias": "Theme/context/page/color/yellow/secondary/background/normal"
           },
           "color/yellow/secondary/background/hover": {
-            "alias": "SurfaceScheme/context/inset/color/yellow/secondary/background/hover"
+            "alias": "Theme/context/page/color/yellow/secondary/background/hover"
           },
           "color/yellow/secondary/background/pressed": {
-            "alias": "SurfaceScheme/context/inset/color/yellow/secondary/background/hover"
+            "alias": "Theme/context/page/color/yellow/secondary/background/hover"
           },
           "color/yellow/secondary/content": {
             "alias": "Theme/context/page/color/yellow/secondary/content"
@@ -8376,13 +8286,13 @@
             "alias": "Theme/context/page/primary/content"
           },
           "color/orange/secondary/background/normal": {
-            "alias": "SurfaceScheme/context/inset/color/orange/secondary/background/normal"
+            "alias": "Theme/context/page/color/orange/secondary/background/normal"
           },
           "color/orange/secondary/background/hover": {
-            "alias": "SurfaceScheme/context/inset/color/orange/secondary/background/hover"
+            "alias": "Theme/context/page/color/orange/secondary/background/hover"
           },
           "color/orange/secondary/background/pressed": {
-            "alias": "SurfaceScheme/context/inset/color/orange/secondary/background/hover"
+            "alias": "Theme/context/page/color/orange/secondary/background/hover"
           },
           "color/orange/secondary/content": {
             "alias": "Theme/context/page/color/orange/secondary/content"
@@ -8421,13 +8331,13 @@
             "alias": "Theme/context/page/primary/content"
           },
           "color/red/secondary/background/normal": {
-            "alias": "SurfaceScheme/context/inset/color/red/secondary/background/normal"
+            "alias": "Theme/context/page/color/red/secondary/background/normal"
           },
           "color/red/secondary/background/hover": {
-            "alias": "SurfaceScheme/context/inset/color/red/secondary/background/hover"
+            "alias": "Theme/context/page/color/red/secondary/background/hover"
           },
           "color/red/secondary/background/pressed": {
-            "alias": "SurfaceScheme/context/inset/color/red/secondary/background/hover"
+            "alias": "Theme/context/page/color/red/secondary/background/hover"
           },
           "color/red/secondary/content": {
             "alias": "Theme/context/page/color/red/secondary/content"
@@ -8466,13 +8376,13 @@
             "alias": "Theme/context/page/primary/content"
           },
           "color/pink/secondary/background/normal": {
-            "alias": "SurfaceScheme/context/inset/color/pink/secondary/background/normal"
+            "alias": "Theme/context/page/color/pink/secondary/background/normal"
           },
           "color/pink/secondary/background/hover": {
-            "alias": "SurfaceScheme/context/inset/color/pink/secondary/background/hover"
+            "alias": "Theme/context/page/color/pink/secondary/background/hover"
           },
           "color/pink/secondary/background/pressed": {
-            "alias": "SurfaceScheme/context/inset/color/pink/secondary/background/hover"
+            "alias": "Theme/context/page/color/pink/secondary/background/hover"
           },
           "color/pink/secondary/content": {
             "alias": "Theme/context/page/color/pink/secondary/content"
@@ -8511,13 +8421,13 @@
             "alias": "Theme/context/page/primary/content"
           },
           "color/purple/secondary/background/normal": {
-            "alias": "SurfaceScheme/context/inset/color/purple/secondary/background/normal"
+            "alias": "Theme/context/page/color/purple/secondary/background/normal"
           },
           "color/purple/secondary/background/hover": {
-            "alias": "SurfaceScheme/context/inset/color/purple/secondary/background/hover"
+            "alias": "Theme/context/page/color/purple/secondary/background/hover"
           },
           "color/purple/secondary/background/pressed": {
-            "alias": "SurfaceScheme/context/inset/color/purple/secondary/background/hover"
+            "alias": "Theme/context/page/color/purple/secondary/background/hover"
           },
           "color/purple/secondary/content": {
             "alias": "Theme/context/page/color/purple/secondary/content"
@@ -8556,49 +8466,49 @@
             "alias": "Theme/context/page/primary/content"
           },
           "status/danger/background/normal": {
-            "alias": "SurfaceScheme/context/inset/color/red/secondary/background/normal"
+            "alias": "Theme/context/page/color/red/secondary/background/normal"
           },
           "status/danger/background/hover": {
-            "alias": "SurfaceScheme/context/inset/color/red/secondary/background/hover"
+            "alias": "Theme/context/page/color/red/secondary/background/hover"
           },
           "status/danger/background/pressed": {
-            "alias": "SurfaceScheme/context/inset/color/red/secondary/background/hover"
+            "alias": "Theme/context/page/color/red/secondary/background/hover"
           },
           "status/danger/content": {
             "alias": "Theme/context/page/color/red/secondary/content"
           },
           "status/success/background/normal": {
-            "alias": "SurfaceScheme/context/inset/color/green/secondary/background/normal"
+            "alias": "Theme/context/page/color/green/secondary/background/normal"
           },
           "status/success/background/hover": {
-            "alias": "SurfaceScheme/context/inset/color/green/secondary/background/hover"
+            "alias": "Theme/context/page/color/green/secondary/background/hover"
           },
           "status/success/background/pressed": {
-            "alias": "SurfaceScheme/context/inset/color/green/secondary/background/hover"
+            "alias": "Theme/context/page/color/green/secondary/background/hover"
           },
           "status/success/content": {
             "alias": "Theme/context/page/color/green/secondary/content"
           },
           "status/warning/background/normal": {
-            "alias": "SurfaceScheme/context/inset/color/orange/secondary/background/normal"
+            "alias": "Theme/context/page/color/orange/secondary/background/normal"
           },
           "status/warning/background/hover": {
-            "alias": "SurfaceScheme/context/inset/color/orange/secondary/background/hover"
+            "alias": "Theme/context/page/color/orange/secondary/background/hover"
           },
           "status/warning/background/pressed": {
-            "alias": "SurfaceScheme/context/inset/color/orange/secondary/background/hover"
+            "alias": "Theme/context/page/color/orange/secondary/background/hover"
           },
           "status/warning/content": {
             "alias": "Theme/context/page/color/orange/secondary/content"
           },
           "status/info/background/normal": {
-            "alias": "SurfaceScheme/context/inset/color/blue/secondary/background/normal"
+            "alias": "Theme/context/page/color/blue/secondary/background/normal"
           },
           "status/info/background/hover": {
-            "alias": "SurfaceScheme/context/inset/color/blue/secondary/background/hover"
+            "alias": "Theme/context/page/color/blue/secondary/background/hover"
           },
           "status/info/background/pressed": {
-            "alias": "SurfaceScheme/context/inset/color/blue/secondary/background/hover"
+            "alias": "Theme/context/page/color/blue/secondary/background/hover"
           },
           "status/info/content": {
             "alias": "Theme/context/page/color/blue/secondary/content"
@@ -18059,6 +17969,11 @@
       "visibility": "internal",
       "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
     },
+    "Theme/scheme/dimmed/context/inset/surface/background": {
+      "type": "COLOR",
+      "scopes": [],
+      "visibility": "internal"
+    },
     "SurfaceScheme/context/inset/surface/background": {
       "type": "COLOR",
       "scopes": [],
@@ -18115,12 +18030,6 @@
       "description": "Общая нейтральная пара недоступного состояния."
     },
     "SurfaceScheme/context/page/disabled/content": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
-    },
-    "SurfaceScheme/context/inset/disabled/content": {
       "type": "COLOR",
       "scopes": [],
       "visibility": "internal",
@@ -18237,6 +18146,11 @@
       "visibility": "internal",
       "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
     },
+    "Theme/scheme/dimmed/context/inset/border/subtle": {
+      "type": "COLOR",
+      "scopes": [],
+      "visibility": "internal"
+    },
     "SurfaceScheme/context/inset/border/subtle": {
       "type": "COLOR",
       "scopes": [],
@@ -18322,6 +18236,11 @@
       "visibility": "internal",
       "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
     },
+    "Theme/scheme/dimmed/context/inset/border/strong": {
+      "type": "COLOR",
+      "scopes": [],
+      "visibility": "internal"
+    },
     "SurfaceScheme/context/inset/border/strong": {
       "type": "COLOR",
       "scopes": [],
@@ -18365,12 +18284,6 @@
       "visibility": "internal"
     },
     "SurfaceScheme/context/page/border/emphasis": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
-    },
-    "SurfaceScheme/context/inset/border/emphasis": {
       "type": "COLOR",
       "scopes": [],
       "visibility": "internal",
@@ -18672,24 +18585,12 @@
       "visibility": "internal",
       "description": "Внутренняя роль компонента; наследует тему и поверхность."
     },
-    "SurfaceScheme/context/inset/color/blue/secondary/background/normal": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
-    },
     "Semantic/color/blue/secondary/background/normal": {
       "type": "COLOR",
       "css": "--cap-color-blue-secondary-background-normal",
       "scopes": [],
       "visibility": "internal",
       "description": "Внутренняя роль компонента; наследует тему и поверхность."
-    },
-    "SurfaceScheme/context/inset/color/blue/secondary/background/hover": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
     },
     "Semantic/color/blue/secondary/background/hover": {
       "type": "COLOR",
@@ -18789,24 +18690,12 @@
       "visibility": "internal",
       "description": "Внутренняя роль компонента; наследует тему и поверхность."
     },
-    "SurfaceScheme/context/inset/color/green/secondary/background/normal": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
-    },
     "Semantic/color/green/secondary/background/normal": {
       "type": "COLOR",
       "css": "--cap-color-green-secondary-background-normal",
       "scopes": [],
       "visibility": "internal",
       "description": "Внутренняя роль компонента; наследует тему и поверхность."
-    },
-    "SurfaceScheme/context/inset/color/green/secondary/background/hover": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
     },
     "Semantic/color/green/secondary/background/hover": {
       "type": "COLOR",
@@ -18906,24 +18795,12 @@
       "visibility": "internal",
       "description": "Внутренняя роль компонента; наследует тему и поверхность."
     },
-    "SurfaceScheme/context/inset/color/yellow/secondary/background/normal": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
-    },
     "Semantic/color/yellow/secondary/background/normal": {
       "type": "COLOR",
       "css": "--cap-color-yellow-secondary-background-normal",
       "scopes": [],
       "visibility": "internal",
       "description": "Внутренняя роль компонента; наследует тему и поверхность."
-    },
-    "SurfaceScheme/context/inset/color/yellow/secondary/background/hover": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
     },
     "Semantic/color/yellow/secondary/background/hover": {
       "type": "COLOR",
@@ -19023,24 +18900,12 @@
       "visibility": "internal",
       "description": "Внутренняя роль компонента; наследует тему и поверхность."
     },
-    "SurfaceScheme/context/inset/color/orange/secondary/background/normal": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
-    },
     "Semantic/color/orange/secondary/background/normal": {
       "type": "COLOR",
       "css": "--cap-color-orange-secondary-background-normal",
       "scopes": [],
       "visibility": "internal",
       "description": "Внутренняя роль компонента; наследует тему и поверхность."
-    },
-    "SurfaceScheme/context/inset/color/orange/secondary/background/hover": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
     },
     "Semantic/color/orange/secondary/background/hover": {
       "type": "COLOR",
@@ -19140,24 +19005,12 @@
       "visibility": "internal",
       "description": "Внутренняя роль компонента; наследует тему и поверхность."
     },
-    "SurfaceScheme/context/inset/color/red/secondary/background/normal": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
-    },
     "Semantic/color/red/secondary/background/normal": {
       "type": "COLOR",
       "css": "--cap-color-red-secondary-background-normal",
       "scopes": [],
       "visibility": "internal",
       "description": "Внутренняя роль компонента; наследует тему и поверхность."
-    },
-    "SurfaceScheme/context/inset/color/red/secondary/background/hover": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
     },
     "Semantic/color/red/secondary/background/hover": {
       "type": "COLOR",
@@ -19257,24 +19110,12 @@
       "visibility": "internal",
       "description": "Внутренняя роль компонента; наследует тему и поверхность."
     },
-    "SurfaceScheme/context/inset/color/pink/secondary/background/normal": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
-    },
     "Semantic/color/pink/secondary/background/normal": {
       "type": "COLOR",
       "css": "--cap-color-pink-secondary-background-normal",
       "scopes": [],
       "visibility": "internal",
       "description": "Внутренняя роль компонента; наследует тему и поверхность."
-    },
-    "SurfaceScheme/context/inset/color/pink/secondary/background/hover": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
     },
     "Semantic/color/pink/secondary/background/hover": {
       "type": "COLOR",
@@ -19374,24 +19215,12 @@
       "visibility": "internal",
       "description": "Внутренняя роль компонента; наследует тему и поверхность."
     },
-    "SurfaceScheme/context/inset/color/purple/secondary/background/normal": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
-    },
     "Semantic/color/purple/secondary/background/normal": {
       "type": "COLOR",
       "css": "--cap-color-purple-secondary-background-normal",
       "scopes": [],
       "visibility": "internal",
       "description": "Внутренняя роль компонента; наследует тему и поверхность."
-    },
-    "SurfaceScheme/context/inset/color/purple/secondary/background/hover": {
-      "type": "COLOR",
-      "scopes": [],
-      "visibility": "internal",
-      "description": "Standard / Dimmed по каноническому графу v4. Inverted — совместимое имя Dimmed."
     },
     "Semantic/color/purple/secondary/background/hover": {
       "type": "COLOR",
@@ -22171,8 +22000,8 @@
   "runtimeSource": {
     "schemaVersion": 4,
     "source": "figma/token-system-v4/graph.json",
-    "sourceHash": "ffa430e165b9324889f96eb275a998f9b3992923e433e4d56619ea6d661e5ed6",
-    "graphHash": "ea9fd3e158957b7fc1f33bc979f5bdcf8a689b0eeb101e2637a4b633a74c84db",
+    "sourceHash": "4a345a672bb5c9b18b92f656725b3eb5aa9e6d194dacebb1ea3ebe986fc35cbe",
+    "graphHash": "37d1ac70f6383cd92c342c9c4e2ba9eb59809d857a15357927e7e2e8709aea46",
     "kind": "resolved-legacy-compatibility-graph",
     "canonicalExport": "runtime-v4.json"
   }

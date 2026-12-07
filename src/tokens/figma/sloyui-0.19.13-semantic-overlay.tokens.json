@@ -1,9 +1,9 @@
 {
   "$extensions": {
     "com.sloyui.export": {
-      "version": "0.19.11",
+      "version": "0.19.13",
       "collection": "Sloy UI · Semantic",
-      "mode": "Page"
+      "mode": "Overlay"
     }
   },
   "typography": {
@@ -2796,9 +2796,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.8991073255,
-          0.8991073255,
-          0.8991073255
+          0.9317619717,
+          0.9317619717,
+          0.9317619717
         ],
         "alpha": 1
       },
@@ -2814,7 +2814,7 @@
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · SurfaceScheme",
-          "targetVariableName": "context/page/border/subtle"
+          "targetVariableName": "context/overlay/border/subtle"
         }
       },
       "$description": "Структурная граница; не отключается вместе с декоративными обводками."
@@ -2824,9 +2824,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.836553596,
-          0.836553596,
-          0.836553596
+          0.8991073255,
+          0.8991073255,
+          0.8991073255
         ],
         "alpha": 1
       },
@@ -2842,7 +2842,7 @@
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · SurfaceScheme",
-          "targetVariableName": "context/page/border/default"
+          "targetVariableName": "context/overlay/border/default"
         }
       },
       "$description": "Структурная граница; не отключается вместе с декоративными обводками."
@@ -2852,9 +2852,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.7491148896,
-          0.7491148896,
-          0.7491148896
+          0.7774519281,
+          0.7774519281,
+          0.7774519281
         ],
         "alpha": 1
       },
@@ -2870,7 +2870,7 @@
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · SurfaceScheme",
-          "targetVariableName": "context/page/border/strong"
+          "targetVariableName": "context/overlay/border/strong"
         }
       },
       "$description": "Структурная граница; не отключается вместе с декоративными обводками."
@@ -2880,9 +2880,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.4192676192,
-          0.4192676192,
-          0.4192676192
+          0.4603133193,
+          0.4603133193,
+          0.4603133193
         ],
         "alpha": 1
       },
@@ -2896,12 +2896,38 @@
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · SurfaceScheme",
-          "targetVariableName": "context/page/border/emphasis"
+          "targetVariableName": "context/overlay/border/emphasis"
         }
       },
       "$description": "Структурная граница; не отключается вместе с декоративными обводками."
     },
     "panel": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9317619717,
+          0.9317619717,
+          0.9317619717
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "com.sloyui.variable": {
+          "scopes": [],
+          "visibility": "internal",
+          "codeSyntax": {
+            "WEB": "var(--cap-border-panel)"
+          }
+        },
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Sloy UI · SurfaceScheme",
+          "targetVariableName": "context/overlay/border/subtle"
+        }
+      },
+      "$description": "Структурная граница; не отключается вместе с декоративными обводками."
+    },
+    "overlay": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
@@ -2917,38 +2943,12 @@
           "scopes": [],
           "visibility": "internal",
           "codeSyntax": {
-            "WEB": "var(--cap-border-panel)"
-          }
-        },
-        "com.figma.aliasData": {
-          "targetVariableSetName": "Sloy UI · SurfaceScheme",
-          "targetVariableName": "context/page/border/subtle"
-        }
-      },
-      "$description": "Структурная граница; не отключается вместе с декоративными обводками."
-    },
-    "overlay": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.836553596,
-          0.836553596,
-          0.836553596
-        ],
-        "alpha": 1
-      },
-      "$extensions": {
-        "com.sloyui.variable": {
-          "scopes": [],
-          "visibility": "internal",
-          "codeSyntax": {
             "WEB": "var(--cap-border-overlay)"
           }
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · SurfaceScheme",
-          "targetVariableName": "context/page/border/default"
+          "targetVariableName": "context/overlay/border/default"
         }
       },
       "$description": "Структурная граница; не отключается вместе с декоративными обводками."
@@ -2958,9 +2958,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.836553596,
-          0.836553596,
-          0.836553596
+          0.8673824811,
+          0.8673824811,
+          0.8673824811
         ],
         "alpha": 1
       },
@@ -2973,8 +2973,8 @@
           }
         },
         "com.figma.aliasData": {
-          "targetVariableSetName": "Sloy UI · Theme",
-          "targetVariableName": "context/page/border/control"
+          "targetVariableSetName": "Sloy UI · SurfaceScheme",
+          "targetVariableName": "context/overlay/border/control"
         }
       },
       "$description": "Структурная граница; не отключается вместе с декоративными обводками."
@@ -2984,9 +2984,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.8065875574,
-          0.8065875574,
-          0.8065875574
+          0.836553596,
+          0.836553596,
+          0.836553596
         ],
         "alpha": 1
       },
@@ -2999,8 +2999,8 @@
           }
         },
         "com.figma.aliasData": {
-          "targetVariableSetName": "Sloy UI · Theme",
-          "targetVariableName": "context/page/border/control-hover"
+          "targetVariableSetName": "Sloy UI · SurfaceScheme",
+          "targetVariableName": "context/overlay/border/control-hover"
         }
       },
       "$description": "Структурная граница; не отключается вместе с декоративными обводками."
@@ -3010,9 +3010,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.7491148896,
-          0.7491148896,
-          0.7491148896
+          0.7774519281,
+          0.7774519281,
+          0.7774519281
         ],
         "alpha": 1
       },
@@ -3026,7 +3026,7 @@
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · Theme",
-          "targetVariableName": "context/page/border/control-pressed"
+          "targetVariableName": "context/overlay/border/control-pressed"
         }
       },
       "$description": "Структурная граница; не отключается вместе с декоративными обводками."
@@ -3057,9 +3057,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.7491148896,
-          0.7491148896,
-          0.7491148896
+          0.8065875574,
+          0.8065875574,
+          0.8065875574
         ],
         "alpha": 1
       },
@@ -3073,7 +3073,7 @@
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · Theme",
-          "targetVariableName": "context/page/divider/subtle"
+          "targetVariableName": "context/overlay/divider/subtle"
         }
       },
       "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -3083,9 +3083,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.6947120397,
-          0.6947120397,
-          0.6947120397
+          0.7491148896,
+          0.7491148896,
+          0.7491148896
         ],
         "alpha": 1
       },
@@ -3099,7 +3099,7 @@
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · Theme",
-          "targetVariableName": "context/page/divider/default"
+          "targetVariableName": "context/overlay/divider/default"
         }
       },
       "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -3109,9 +3109,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.5941430661,
-          0.5941430661,
-          0.5941430661
+          0.6431344413,
+          0.6431344413,
+          0.6431344413
         ],
         "alpha": 1
       },
@@ -3125,7 +3125,7 @@
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · Theme",
-          "targetVariableName": "context/page/divider/strong"
+          "targetVariableName": "context/overlay/divider/strong"
         }
       },
       "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -3135,9 +3135,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.8673824811,
-          0.8673824811,
-          0.8673824811
+          0.9317619717,
+          0.9317619717,
+          0.9317619717
         ],
         "alpha": 1
       },
@@ -3151,7 +3151,7 @@
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · Theme",
-          "targetVariableName": "context/page/divider/panel"
+          "targetVariableName": "context/overlay/divider/panel"
         }
       },
       "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -3161,9 +3161,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.6685851228,
-          0.6685851228,
-          0.6685851228
+          0.7215451819,
+          0.7215451819,
+          0.7215451819
         ],
         "alpha": 1
       },
@@ -3177,7 +3177,7 @@
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · Theme",
-          "targetVariableName": "context/page/divider/control"
+          "targetVariableName": "context/overlay/divider/control"
         }
       },
       "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -3430,9 +3430,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.4192676192,
-          0.4192676192,
-          0.4192676192
+          0.4603133193,
+          0.4603133193,
+          0.4603133193
         ],
         "alpha": 1
       },
@@ -3448,7 +3448,7 @@
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · SurfaceScheme",
-          "targetVariableName": "context/page/border/emphasis"
+          "targetVariableName": "context/overlay/border/emphasis"
         }
       },
       "$description": "Видимый индикатор клавиатурного фокуса."
@@ -3818,9 +3818,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.9317619717,
-          0.9317619717,
-          0.9317619717
+          1,
+          1,
+          1
         ],
         "alpha": 1
       },
@@ -3837,7 +3837,7 @@
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · SurfaceScheme",
-          "targetVariableName": "context/page/surface/background"
+          "targetVariableName": "context/overlay/surface/background"
         }
       },
       "$description": "Фон контейнера. Выберите Page, Inset, Panel или Overlay на самом контейнере."
@@ -3904,9 +3904,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.3217808795,
-          0.3217808795,
-          0.3217808795
+          0.3601047577,
+          0.3601047577,
+          0.3601047577
         ],
         "alpha": 1
       },
@@ -3924,7 +3924,7 @@
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · SurfaceScheme",
-          "targetVariableName": "context/page/disabled/content"
+          "targetVariableName": "context/overlay/disabled/content"
         }
       },
       "$description": "Общая нейтральная пара недоступного состояния."
@@ -4045,8 +4045,8 @@
           }
         },
         "com.figma.aliasData": {
-          "targetVariableSetName": "Sloy UI · Theme",
-          "targetVariableName": "context/page/content/muted"
+          "targetVariableSetName": "Sloy UI · SurfaceScheme",
+          "targetVariableName": "context/overlay/content/muted"
         }
       },
       "$description": "Цвет содержимого на текущей поверхности."
@@ -4056,9 +4056,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.3217808795,
-          0.3217808795,
-          0.3217808795
+          0.3408628816,
+          0.3408628816,
+          0.3408628816
         ],
         "alpha": 1
       },
@@ -4076,7 +4076,7 @@
         },
         "com.figma.aliasData": {
           "targetVariableSetName": "Sloy UI · SurfaceScheme",
-          "targetVariableName": "context/page/content/caption"
+          "targetVariableName": "context/overlay/content/caption"
         }
       },
       "$description": "Цвет содержимого на текущей поверхности."
@@ -4478,9 +4478,9 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.836553596,
-                0.836553596,
-                0.836553596
+                0.8673824811,
+                0.8673824811,
+                0.8673824811
               ],
               "alpha": 1
             },
@@ -4493,8 +4493,8 @@
                 }
               },
               "com.figma.aliasData": {
-                "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/border/control"
+                "targetVariableSetName": "Sloy UI · SurfaceScheme",
+                "targetVariableName": "context/overlay/border/control"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -4504,9 +4504,9 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.8065875574,
-                0.8065875574,
-                0.8065875574
+                0.836553596,
+                0.836553596,
+                0.836553596
               ],
               "alpha": 1
             },
@@ -4519,8 +4519,8 @@
                 }
               },
               "com.figma.aliasData": {
-                "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/border/control-hover"
+                "targetVariableSetName": "Sloy UI · SurfaceScheme",
+                "targetVariableName": "context/overlay/border/control-hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -4530,9 +4530,9 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.7491148896,
-                0.7491148896,
-                0.7491148896
+                0.7774519281,
+                0.7774519281,
+                0.7774519281
               ],
               "alpha": 1
             },
@@ -4546,7 +4546,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/border/control-pressed"
+                "targetVariableName": "context/overlay/border/control-pressed"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -4670,11 +4670,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                1e-10,
-                0.4382018359,
-                0.8419993445
+                0.2989986071,
+                0.6173211063,
+                0.9999999999
               ],
-              "alpha": 0.15
+              "alpha": 0.21
             },
             "$extensions": {
               "com.sloyui.variable": {
@@ -4686,7 +4686,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/blue/secondary/background/normal"
+                "targetVariableName": "context/panel/color/blue/secondary/background/normal"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -4696,11 +4696,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                2e-10,
-                0.3838601889,
-                0.7431667405
+                0.2294055269,
+                0.5857835938,
+                1
               ],
-              "alpha": 0.2
+              "alpha": 0.28
             },
             "$extensions": {
               "com.sloyui.variable": {
@@ -4712,7 +4712,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/blue/secondary/background/hover"
+                "targetVariableName": "context/panel/color/blue/secondary/background/hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -4722,11 +4722,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                2e-10,
-                0.3838601889,
-                0.7431667405
+                0.2294055269,
+                0.5857835938,
+                1
               ],
-              "alpha": 0.2
+              "alpha": 0.28
             },
             "$extensions": {
               "com.sloyui.variable": {
@@ -4738,7 +4738,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/blue/secondary/background/hover"
+                "targetVariableName": "context/panel/color/blue/secondary/background/hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -5076,9 +5076,9 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                5e-10,
-                0.5332417992,
-                0.3148852303
+                1e-10,
+                0.5657161685,
+                0.3353050467
               ],
               "alpha": 0.15
             },
@@ -5092,7 +5092,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/green/secondary/background/normal"
+                "targetVariableName": "context/panel/color/green/secondary/background/normal"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -5102,9 +5102,9 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0,
-                0.4684285202,
-                0.2741307741
+                2e-10,
+                0.5008011309,
+                0.294486605
               ],
               "alpha": 0.2
             },
@@ -5118,7 +5118,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/green/secondary/background/hover"
+                "targetVariableName": "context/panel/color/green/secondary/background/hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -5128,9 +5128,9 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0,
-                0.4684285202,
-                0.2741307741
+                2e-10,
+                0.5008011309,
+                0.294486605
               ],
               "alpha": 0.2
             },
@@ -5144,7 +5144,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/green/secondary/background/hover"
+                "targetVariableName": "context/panel/color/green/secondary/background/hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -5482,11 +5482,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.659338724,
-                0.5903012369,
-                8e-10
+                0.6899263852,
+                0.617932744,
+                6e-10
               ],
-              "alpha": 0.22
+              "alpha": 0.21
             },
             "$extensions": {
               "com.sloyui.variable": {
@@ -5498,7 +5498,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/yellow/secondary/background/normal"
+                "targetVariableName": "context/panel/color/yellow/secondary/background/normal"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -5508,11 +5508,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.5669107349,
-                0.5068059794,
+                0.5977968557,
+                0.5347071015,
                 1.3e-9
               ],
-              "alpha": 0.27
+              "alpha": 0.26
             },
             "$extensions": {
               "com.sloyui.variable": {
@@ -5524,7 +5524,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/yellow/secondary/background/hover"
+                "targetVariableName": "context/panel/color/yellow/secondary/background/hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -5534,11 +5534,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.5669107349,
-                0.5068059794,
+                0.5977968557,
+                0.5347071015,
                 1.3e-9
               ],
-              "alpha": 0.27
+              "alpha": 0.26
             },
             "$extensions": {
               "com.sloyui.variable": {
@@ -5550,7 +5550,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/yellow/secondary/background/hover"
+                "targetVariableName": "context/panel/color/yellow/secondary/background/hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -5892,7 +5892,7 @@
                 0.3096264552,
                 2e-10
               ],
-              "alpha": 0.16
+              "alpha": 0.15
             },
             "$extensions": {
               "com.sloyui.variable": {
@@ -5904,7 +5904,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/orange/secondary/background/normal"
+                "targetVariableName": "context/panel/color/orange/secondary/background/normal"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -5918,7 +5918,7 @@
                 0.2714935029,
                 3e-10
               ],
-              "alpha": 0.21
+              "alpha": 0.2
             },
             "$extensions": {
               "com.sloyui.variable": {
@@ -5930,7 +5930,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/orange/secondary/background/hover"
+                "targetVariableName": "context/panel/color/orange/secondary/background/hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -5944,7 +5944,7 @@
                 0.2714935029,
                 3e-10
               ],
-              "alpha": 0.21
+              "alpha": 0.2
             },
             "$extensions": {
               "com.sloyui.variable": {
@@ -5956,7 +5956,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/orange/secondary/background/hover"
+                "targetVariableName": "context/panel/color/orange/secondary/background/hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -6294,11 +6294,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.8382408014,
-                4e-10,
-                0.1238446065
+                1,
+                0.4321800981,
+                0.4026988442
               ],
-              "alpha": 0.12
+              "alpha": 0.21
             },
             "$extensions": {
               "com.sloyui.variable": {
@@ -6310,7 +6310,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/red/secondary/background/normal"
+                "targetVariableName": "context/panel/color/red/secondary/background/normal"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -6320,11 +6320,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.6908212405,
-                0,
-                0.094328273
+                1,
+                0.4321800981,
+                0.4026988442
               ],
-              "alpha": 0.16
+              "alpha": 0.31
             },
             "$extensions": {
               "com.sloyui.variable": {
@@ -6336,7 +6336,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/red/secondary/background/hover"
+                "targetVariableName": "context/panel/color/red/secondary/background/hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -6346,11 +6346,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.6908212405,
-                0,
-                0.094328273
+                1,
+                0.4321800981,
+                0.4026988442
               ],
-              "alpha": 0.16
+              "alpha": 0.31
             },
             "$extensions": {
               "com.sloyui.variable": {
@@ -6362,7 +6362,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/red/secondary/background/hover"
+                "targetVariableName": "context/panel/color/red/secondary/background/hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -6700,9 +6700,9 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.6330183642,
-                0,
-                0.4872106172
+                0.7235694884,
+                3e-10,
+                0.5585717662
               ],
               "alpha": 0.11
             },
@@ -6716,7 +6716,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/pink/secondary/background/normal"
+                "targetVariableName": "context/panel/color/pink/secondary/background/normal"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -6726,9 +6726,9 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.4987893891,
-                2e-10,
-                0.3814280114
+                0.5880097869,
+                3e-10,
+                0.4517404471
               ],
               "alpha": 0.16
             },
@@ -6742,7 +6742,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/pink/secondary/background/hover"
+                "targetVariableName": "context/panel/color/pink/secondary/background/hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -6752,9 +6752,9 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.4987893891,
-                2e-10,
-                0.3814280114
+                0.5880097869,
+                3e-10,
+                0.4517404471
               ],
               "alpha": 0.16
             },
@@ -6768,7 +6768,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/pink/secondary/background/hover"
+                "targetVariableName": "context/panel/color/pink/secondary/background/hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -7106,9 +7106,9 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.4323254987,
-                3e-10,
-                0.6663368311
+                0.4687875168,
+                1e-10,
+                0.7203077328
               ],
               "alpha": 0.11
             },
@@ -7122,7 +7122,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/purple/secondary/background/normal"
+                "targetVariableName": "context/panel/color/purple/secondary/background/normal"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -7132,9 +7132,9 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.3246109719,
-                0,
-                0.5068983127
+                0.3601878288,
+                1e-10,
+                0.5595590032
               ],
               "alpha": 0.15
             },
@@ -7148,7 +7148,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/purple/secondary/background/hover"
+                "targetVariableName": "context/panel/color/purple/secondary/background/hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -7158,9 +7158,9 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.3246109719,
-                0,
-                0.5068983127
+                0.3601878288,
+                1e-10,
+                0.5595590032
               ],
               "alpha": 0.15
             },
@@ -7174,7 +7174,7 @@
               },
               "com.figma.aliasData": {
                 "targetVariableSetName": "Sloy UI · Theme",
-                "targetVariableName": "context/page/color/purple/secondary/background/hover"
+                "targetVariableName": "context/panel/color/purple/secondary/background/hover"
               }
             },
             "$description": "Внутренняя роль компонента; наследует тему и поверхность."
@@ -7634,11 +7634,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.8382408014,
-              4e-10,
-              0.1238446065
+              1,
+              0.4321800981,
+              0.4026988442
             ],
-            "alpha": 0.12
+            "alpha": 0.21
           },
           "$extensions": {
             "com.sloyui.variable": {
@@ -7653,7 +7653,7 @@
             },
             "com.figma.aliasData": {
               "targetVariableSetName": "Sloy UI · Theme",
-              "targetVariableName": "context/page/color/red/secondary/background/normal"
+              "targetVariableName": "context/panel/color/red/secondary/background/normal"
             }
           },
           "$description": "Смысловой статус. Используйте соответствующие друг другу фон, содержимое и границу."
@@ -7663,11 +7663,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.6908212405,
-              0,
-              0.094328273
+              1,
+              0.4321800981,
+              0.4026988442
             ],
-            "alpha": 0.16
+            "alpha": 0.31
           },
           "$extensions": {
             "com.sloyui.variable": {
@@ -7679,7 +7679,7 @@
             },
             "com.figma.aliasData": {
               "targetVariableSetName": "Sloy UI · Theme",
-              "targetVariableName": "context/page/color/red/secondary/background/hover"
+              "targetVariableName": "context/panel/color/red/secondary/background/hover"
             }
           },
           "$description": "Смысловой статус. Используйте соответствующие друг другу фон, содержимое и границу."
@@ -7689,11 +7689,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.6908212405,
-              0,
-              0.094328273
+              1,
+              0.4321800981,
+              0.4026988442
             ],
-            "alpha": 0.16
+            "alpha": 0.31
           },
           "$extensions": {
             "com.sloyui.variable": {
@@ -7705,7 +7705,7 @@
             },
             "com.figma.aliasData": {
               "targetVariableSetName": "Sloy UI · Theme",
-              "targetVariableName": "context/page/color/red/secondary/background/hover"
+              "targetVariableName": "context/panel/color/red/secondary/background/hover"
             }
           },
           "$description": "Смысловой статус. Используйте соответствующие друг другу фон, содержимое и границу."
@@ -7777,9 +7777,9 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              5e-10,
-              0.5332417992,
-              0.3148852303
+              1e-10,
+              0.5657161685,
+              0.3353050467
             ],
             "alpha": 0.15
           },
@@ -7796,7 +7796,7 @@
             },
             "com.figma.aliasData": {
               "targetVariableSetName": "Sloy UI · Theme",
-              "targetVariableName": "context/page/color/green/secondary/background/normal"
+              "targetVariableName": "context/panel/color/green/secondary/background/normal"
             }
           },
           "$description": "Смысловой статус. Используйте соответствующие друг другу фон, содержимое и границу."
@@ -7806,9 +7806,9 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0,
-              0.4684285202,
-              0.2741307741
+              2e-10,
+              0.5008011309,
+              0.294486605
             ],
             "alpha": 0.2
           },
@@ -7822,7 +7822,7 @@
             },
             "com.figma.aliasData": {
               "targetVariableSetName": "Sloy UI · Theme",
-              "targetVariableName": "context/page/color/green/secondary/background/hover"
+              "targetVariableName": "context/panel/color/green/secondary/background/hover"
             }
           },
           "$description": "Смысловой статус. Используйте соответствующие друг другу фон, содержимое и границу."
@@ -7832,9 +7832,9 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0,
-              0.4684285202,
-              0.2741307741
+              2e-10,
+              0.5008011309,
+              0.294486605
             ],
             "alpha": 0.2
           },
@@ -7848,7 +7848,7 @@
             },
             "com.figma.aliasData": {
               "targetVariableSetName": "Sloy UI · Theme",
-              "targetVariableName": "context/page/color/green/secondary/background/hover"
+              "targetVariableName": "context/panel/color/green/secondary/background/hover"
             }
           },
           "$description": "Смысловой статус. Используйте соответствующие друг другу фон, содержимое и границу."
@@ -7924,7 +7924,7 @@
               0.3096264552,
               2e-10
             ],
-            "alpha": 0.16
+            "alpha": 0.15
           },
           "$extensions": {
             "com.sloyui.variable": {
@@ -7939,7 +7939,7 @@
             },
             "com.figma.aliasData": {
               "targetVariableSetName": "Sloy UI · Theme",
-              "targetVariableName": "context/page/color/orange/secondary/background/normal"
+              "targetVariableName": "context/panel/color/orange/secondary/background/normal"
             }
           },
           "$description": "Смысловой статус. Используйте соответствующие друг другу фон, содержимое и границу."
@@ -7953,7 +7953,7 @@
               0.2714935029,
               3e-10
             ],
-            "alpha": 0.21
+            "alpha": 0.2
           },
           "$extensions": {
             "com.sloyui.variable": {
@@ -7965,7 +7965,7 @@
             },
             "com.figma.aliasData": {
               "targetVariableSetName": "Sloy UI · Theme",
-              "targetVariableName": "context/page/color/orange/secondary/background/hover"
+              "targetVariableName": "context/panel/color/orange/secondary/background/hover"
             }
           },
           "$description": "Смысловой статус. Используйте соответствующие друг другу фон, содержимое и границу."
@@ -7979,7 +7979,7 @@
               0.2714935029,
               3e-10
             ],
-            "alpha": 0.21
+            "alpha": 0.2
           },
           "$extensions": {
             "com.sloyui.variable": {
@@ -7991,7 +7991,7 @@
             },
             "com.figma.aliasData": {
               "targetVariableSetName": "Sloy UI · Theme",
-              "targetVariableName": "context/page/color/orange/secondary/background/hover"
+              "targetVariableName": "context/panel/color/orange/secondary/background/hover"
             }
           },
           "$description": "Смысловой статус. Используйте соответствующие друг другу фон, содержимое и границу."
@@ -8063,11 +8063,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1e-10,
-              0.4382018359,
-              0.8419993445
+              0.2989986071,
+              0.6173211063,
+              0.9999999999
             ],
-            "alpha": 0.15
+            "alpha": 0.21
           },
           "$extensions": {
             "com.sloyui.variable": {
@@ -8082,7 +8082,7 @@
             },
             "com.figma.aliasData": {
               "targetVariableSetName": "Sloy UI · Theme",
-              "targetVariableName": "context/page/color/blue/secondary/background/normal"
+              "targetVariableName": "context/panel/color/blue/secondary/background/normal"
             }
           },
           "$description": "Смысловой статус. Используйте соответствующие друг другу фон, содержимое и границу."
@@ -8092,11 +8092,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              2e-10,
-              0.3838601889,
-              0.7431667405
+              0.2294055269,
+              0.5857835938,
+              1
             ],
-            "alpha": 0.2
+            "alpha": 0.28
           },
           "$extensions": {
             "com.sloyui.variable": {
@@ -8108,7 +8108,7 @@
             },
             "com.figma.aliasData": {
               "targetVariableSetName": "Sloy UI · Theme",
-              "targetVariableName": "context/page/color/blue/secondary/background/hover"
+              "targetVariableName": "context/panel/color/blue/secondary/background/hover"
             }
           },
           "$description": "Смысловой статус. Используйте соответствующие друг другу фон, содержимое и границу."
@@ -8118,11 +8118,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              2e-10,
-              0.3838601889,
-              0.7431667405
+              0.2294055269,
+              0.5857835938,
+              1
             ],
-            "alpha": 0.2
+            "alpha": 0.28
           },
           "$extensions": {
             "com.sloyui.variable": {
@@ -8134,7 +8134,7 @@
             },
             "com.figma.aliasData": {
               "targetVariableSetName": "Sloy UI · Theme",
-              "targetVariableName": "context/page/color/blue/secondary/background/hover"
+              "targetVariableName": "context/panel/color/blue/secondary/background/hover"
             }
           },
           "$description": "Смысловой статус. Используйте соответствующие друг другу фон, содержимое и границу."

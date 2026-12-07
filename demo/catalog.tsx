@@ -132,7 +132,7 @@ export const foundationPages = [
   {id:'behavior',label:'Поведение'},
 ] as const;
 export type FoundationRoute = typeof foundationPages[number]['id'];
-export const overviewPages = [{id:"overview",label:"Обзор компонентов"},{id:"installation",label:"Установка"},{id:"changelog",label:"Changelog"},{id:"agents",label:"Инструкции"}] as const;
+export const overviewPages = [{id:"overview",label:"Обзор компонентов"},{id:"installation",label:"Установка"},{id:"changelog",label:"История изменений"},{id:"agents",label:"Инструкции"}] as const;
 export type OverviewRoute = typeof overviewPages[number]["id"];
 export type CatalogRoute = ComponentName | FoundationRoute | OverviewRoute | 'admin';
 export function isComponentRoute(route: CatalogRoute): route is ComponentName { return Object.hasOwn(componentCatalog,route); }

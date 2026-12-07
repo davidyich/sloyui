@@ -4940,7 +4940,7 @@
     "rawComputedColors": "Palette in the canonical v4 graph; resolved literals in legacy export only"
   },
   "graph": "figma/token-system-v4/graph.json",
-  "sourceHash": "ffa430e165b9324889f96eb275a998f9b3992923e433e4d56619ea6d661e5ed6",
-  "graphHash": "ea9fd3e158957b7fc1f33bc979f5bdcf8a689b0eeb101e2637a4b633a74c84db",
+  "sourceHash": "4a345a672bb5c9b18b92f656725b3eb5aa9e6d194dacebb1ea3ebe986fc35cbe",
+  "graphHash": "37d1ac70f6383cd92c342c9c4e2ba9eb59809d857a15357927e7e2e8709aea46",
   "canonicalExport": "runtime-v4.json"
 }

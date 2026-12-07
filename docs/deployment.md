@@ -1,5 +1,14 @@
 # Devos deployment
 
+## Security response headers
+
+The `sloyui.com` Caddy block and its generator in `scripts/deploy-devos.sh` apply HSTS (`max-age=31536000`, without includeSubDomains/preload), `nosniff`, `SAMEORIGIN`, a default `strict-origin-when-cross-origin` referrer policy and enforced CSP. Preserve stricter upstream referrer headers: the OIDC login redirect requires `no-referrer`. API routes also apply `X-Content-Type-Options` with an explicit `defer` block so upstream values do not produce duplicate headers; the `>` shorthand is unsupported by the installed Caddy 2.6 adapter.
+
+Catalogue CSP permits same-origin scripts/API requests and frames, inline styles used by React controls, HTTPS/data/blob images used by previews, data fonts and blob workers. Inline scripts are allowed only on `/palette-lab`, `/palette-lab/*`, `/develop/palette-lab` and `/develop/palette-lab/*`, matching the generated standalone app; eval and plugin objects remain blocked. When changing resource origins or the standalone build, validate the real browser flows before tightening or widening the policy. Keep the deploy generator and live host block consistent; do not replace unrelated hosts or promote a frontend release for a header-only change.
+
+The catalogue is served at https://sloyui.com by Caddy on `devos` (`138.124.123.40`). Vercel remains the DNS provider. The explicit root A record has TTL 60 and overrides the protected default ALIAS record.
+
+
 The catalogue is served at https://sloyui.com by Caddy on `devos` (`138.124.123.40`). Vercel remains the DNS provider. The explicit root A record has TTL 60 and overrides the protected default ALIAS record.
 
 ## Develop and publication

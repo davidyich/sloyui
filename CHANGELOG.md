@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.19.13 — 2026-10-31
+
+- Keep the navigation/main separator visible against both adjacent surfaces with a single Borders-aware semantic stroke.
+- Animate the right component sidebar when opening and closing, preserving focus, rapid reversal and reduced-motion behavior.
+
+## 0.19.12 — 2026-10-31
+
+- Group Colors and themes and Surfaces and borders under Foundations; keep Palette Lab separate.
+- Localize documentation navigation and reuse shared smooth hover, selection and keyboard behavior.
+- Correct Light/Dimmed Workspace to the existing neutral ramp step matching the verified Codex desktop fallback; preserve semantic surface roles.
+- Show semantic boundaries between painted catalogue surfaces and Glass/Invert examples whenever Borders is enabled, independently of scheme.
+
 ## 0.19.11 — 2026-10-31
 
 - Use Workspace for Palette Lab navigation and inspector panels while the central canvas keeps Content; preserve semantic controls, scheme and border behavior.

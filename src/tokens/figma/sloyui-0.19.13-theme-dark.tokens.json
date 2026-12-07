@@ -1,7 +1,7 @@
 {
   "$extensions": {
     "com.sloyui.export": {
-      "version": "0.19.11",
+      "version": "0.19.13",
       "collection": "Sloy UI · Theme",
       "mode": "Dark"
     }
@@ -2882,6 +2882,88 @@
             }
           }
         },
+        "inset": {
+          "surface": {
+            "background": {
+              "$type": "color",
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.1167714979,
+                  0.1167714979,
+                  0.1167714979
+                ],
+                "alpha": 1
+              },
+              "$extensions": {
+                "com.sloyui.variable": {
+                  "scopes": [],
+                  "visibility": "internal",
+                  "codeSyntax": {}
+                }
+              }
+            }
+          },
+          "border": {
+            "subtle": {
+              "$type": "color",
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.1647146074,
+                  0.1647146074,
+                  0.1647146074
+                ],
+                "alpha": 1
+              },
+              "$extensions": {
+                "com.sloyui.variable": {
+                  "scopes": [],
+                  "visibility": "internal",
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "default": {
+              "$type": "color",
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.1861108446,
+                  0.1861108446,
+                  0.1861108446
+                ],
+                "alpha": 1
+              },
+              "$extensions": {
+                "com.sloyui.variable": {
+                  "scopes": [],
+                  "visibility": "internal",
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "strong": {
+              "$type": "color",
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.264872785,
+                  0.264872785,
+                  0.264872785
+                ],
+                "alpha": 1
+              },
+              "$extensions": {
+                "com.sloyui.variable": {
+                  "scopes": [],
+                  "visibility": "internal",
+                  "codeSyntax": {}
+                }
+              }
+            }
+          }
+        },
         "panel": {
           "surface": {
             "background": {
@@ -3151,29 +3233,6 @@
                   0.3217808795,
                   0.3217808795,
                   0.3217808795
-                ],
-                "alpha": 1
-              },
-              "$extensions": {
-                "com.sloyui.variable": {
-                  "scopes": [],
-                  "visibility": "internal",
-                  "codeSyntax": {}
-                }
-              }
-            }
-          }
-        },
-        "inset": {
-          "border": {
-            "default": {
-              "$type": "color",
-              "$value": {
-                "colorSpace": "srgb",
-                "components": [
-                  0.1861108446,
-                  0.1861108446,
-                  0.1861108446
                 ],
                 "alpha": 1
               },

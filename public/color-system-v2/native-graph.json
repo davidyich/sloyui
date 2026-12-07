@@ -53,8 +53,8 @@
   },
   "bridge": {
     "source": "figma/token-system-v4/graph.json",
-    "sourceHash": "ffa430e165b9324889f96eb275a998f9b3992923e433e4d56619ea6d661e5ed6",
-    "graphSha256": "ea9fd3e158957b7fc1f33bc979f5bdcf8a689b0eeb101e2637a4b633a74c84db",
+    "sourceHash": "4a345a672bb5c9b18b92f656725b3eb5aa9e6d194dacebb1ea3ebe986fc35cbe",
+    "graphSha256": "37d1ac70f6383cd92c342c9c4e2ba9eb59809d857a15357927e7e2e8709aea46",
     "palette": "One shared opaque ramp per hue; semantic colors select a step and an Opacity alias.",
     "legacyLogicalKeys": "Preserved outside Palette; Figma names group by role with context in the leaf."
   },
@@ -3263,112 +3263,64 @@
       "hidden": true,
       "variables": [
         {
-          "name": "standard/shell/surface/bg",
-          "figmaName": "surface/primary/bg-standard-shell",
-          "css": "--sloy-v2-theme-standard-shell-surface-bg",
+          "name": "compiled/shell/surface/bg",
+          "figmaName": "compiled/shell/surface/bg",
+          "css": "--sloy-v2-theme-compiled-shell-surface-bg",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "palette/gray/50"
+              "alias": "scheme/compiled/light/shell/surface/bg"
             },
             "Dark": {
-              "alias": "palette/gray/975"
+              "alias": "scheme/compiled/dark/shell/surface/bg"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "dimmed/shell/surface/bg",
-          "figmaName": "surface/primary/bg-dimmed-shell",
-          "css": "--sloy-v2-theme-dimmed-shell-surface-bg",
+          "name": "compiled/workspace/surface/bg",
+          "figmaName": "compiled/workspace/surface/bg",
+          "css": "--sloy-v2-theme-compiled-workspace-surface-bg",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/25"
             },
             "Dark": {
-              "alias": "palette/gray/875"
+              "alias": "scheme/compiled/dark/workspace/surface/bg"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/workspace/surface/bg",
-          "figmaName": "surface/primary/bg-standard-workspace",
-          "css": "--sloy-v2-theme-standard-workspace-surface-bg",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/25"
-            },
-            "Dark": {
-              "alias": "palette/gray/950"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "standard/content/surface/bg",
-          "figmaName": "surface/primary/bg-standard-content",
-          "css": "--sloy-v2-theme-standard-content-surface-bg",
+          "name": "compiled/content/surface/bg",
+          "figmaName": "compiled/content/surface/bg",
+          "css": "--sloy-v2-theme-compiled-content-surface-bg",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/0"
             },
             "Dark": {
-              "alias": "palette/gray/925"
+              "alias": "scheme/compiled/dark/content/surface/bg"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "dimmed/content/surface/bg",
-          "figmaName": "surface/primary/bg-dimmed-content",
-          "css": "--sloy-v2-theme-dimmed-content-surface-bg",
+          "name": "compiled/overlay/surface/bg",
+          "figmaName": "compiled/overlay/surface/bg",
+          "css": "--sloy-v2-theme-compiled-overlay-surface-bg",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/0"
             },
             "Dark": {
-              "alias": "palette/gray/950"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "standard/overlay/surface/bg",
-          "figmaName": "surface/primary/bg-standard-overlay",
-          "css": "--sloy-v2-theme-standard-overlay-surface-bg",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/0"
-            },
-            "Dark": {
-              "alias": "palette/gray/900"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "dimmed/overlay/surface/bg",
-          "figmaName": "surface/primary/bg-dimmed-overlay",
-          "css": "--sloy-v2-theme-dimmed-overlay-surface-bg",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/0"
-            },
-            "Dark": {
-              "alias": "palette/gray/850"
+              "alias": "scheme/compiled/dark/overlay/surface/bg"
             }
           },
           "scopes": [],
@@ -5999,16 +5951,16 @@
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "dimmed/overlay/content/muted",
-          "figmaName": "content/muted/neutral-dimmed-overlay",
-          "css": "--sloy-v2-theme-dimmed-overlay-content-muted",
+          "name": "compiled/overlay/content/muted",
+          "figmaName": "compiled/overlay/content/muted",
+          "css": "--sloy-v2-theme-compiled-overlay-content-muted",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/700"
             },
             "Dark": {
-              "alias": "palette/gray/125"
+              "alias": "scheme/compiled/dark/overlay/content/muted"
             }
           },
           "scopes": [],
@@ -6031,32 +5983,16 @@
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/shell/content/disabled",
-          "figmaName": "content/disabled/neutral-standard-shell",
-          "css": "--sloy-v2-theme-standard-shell-content-disabled",
+          "name": "compiled/shell/content/disabled",
+          "figmaName": "compiled/shell/content/disabled",
+          "css": "--sloy-v2-theme-compiled-shell-content-disabled",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "palette/gray/675"
+              "alias": "scheme/compiled/light/shell/content/disabled"
             },
             "Dark": {
-              "alias": "palette/gray/225"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "dimmed/shell/content/disabled",
-          "figmaName": "content/disabled/neutral-dimmed-shell",
-          "css": "--sloy-v2-theme-dimmed-shell-content-disabled",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/650"
-            },
-            "Dark": {
-              "alias": "palette/gray/175"
+              "alias": "scheme/compiled/dark/shell/content/disabled"
             }
           },
           "scopes": [],
@@ -6095,32 +6031,16 @@
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/overlay/content/disabled",
-          "figmaName": "content/disabled/neutral-standard-overlay",
-          "css": "--sloy-v2-theme-standard-overlay-content-disabled",
+          "name": "compiled/overlay/content/disabled",
+          "figmaName": "compiled/overlay/content/disabled",
+          "css": "--sloy-v2-theme-compiled-overlay-content-disabled",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/625"
             },
             "Dark": {
-              "alias": "palette/gray/200"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "dimmed/overlay/content/disabled",
-          "figmaName": "content/disabled/neutral-dimmed-overlay",
-          "css": "--sloy-v2-theme-dimmed-overlay-content-disabled",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/625"
-            },
-            "Dark": {
-              "alias": "palette/gray/150"
+              "alias": "scheme/compiled/dark/overlay/content/disabled"
             }
           },
           "scopes": [],
@@ -6383,112 +6303,64 @@
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/shell/border/subtle",
-          "figmaName": "border/subtle-standard-shell",
-          "css": "--sloy-v2-theme-standard-shell-border-subtle",
+          "name": "compiled/shell/border/subtle",
+          "figmaName": "compiled/shell/border/subtle",
+          "css": "--sloy-v2-theme-compiled-shell-border-subtle",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/75"
             },
             "Dark": {
-              "alias": "palette/gray/925"
+              "alias": "scheme/compiled/dark/shell/border/subtle"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/content/border/default",
-          "figmaName": "border/default-standard-content",
-          "css": "--sloy-v2-theme-standard-content-border-default",
+          "name": "compiled/workspace/border/subtle",
+          "figmaName": "compiled/workspace/border/subtle",
+          "css": "--sloy-v2-theme-compiled-workspace-border-subtle",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/75"
             },
             "Dark": {
-              "alias": "palette/gray/850"
+              "alias": "scheme/compiled/dark/workspace/border/subtle"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/workspace/border/subtle",
-          "figmaName": "border/subtle-standard-workspace",
-          "css": "--sloy-v2-theme-standard-workspace-border-subtle",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/75"
-            },
-            "Dark": {
-              "alias": "palette/gray/900"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "standard/content/border/subtle",
-          "figmaName": "border/subtle-standard-content",
-          "css": "--sloy-v2-theme-standard-content-border-subtle",
+          "name": "compiled/content/border/subtle",
+          "figmaName": "compiled/content/border/subtle",
+          "css": "--sloy-v2-theme-compiled-content-border-subtle",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/50"
             },
             "Dark": {
-              "alias": "palette/gray/875"
+              "alias": "scheme/compiled/dark/content/border/subtle"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "dimmed/content/border/subtle",
-          "figmaName": "border/subtle-dimmed-content",
-          "css": "--sloy-v2-theme-dimmed-content-border-subtle",
+          "name": "compiled/overlay/border/subtle",
+          "figmaName": "compiled/overlay/border/subtle",
+          "css": "--sloy-v2-theme-compiled-overlay-border-subtle",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/50"
             },
             "Dark": {
-              "alias": "palette/gray/900"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "standard/overlay/border/subtle",
-          "figmaName": "border/subtle-standard-overlay",
-          "css": "--sloy-v2-theme-standard-overlay-border-subtle",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/50"
-            },
-            "Dark": {
-              "alias": "palette/gray/850"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "dimmed/overlay/border/subtle",
-          "figmaName": "border/subtle-dimmed-overlay",
-          "css": "--sloy-v2-theme-dimmed-overlay-border-subtle",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/50"
-            },
-            "Dark": {
-              "alias": "palette/gray/800"
+              "alias": "scheme/compiled/dark/overlay/border/subtle"
             }
           },
           "scopes": [],
@@ -6511,45 +6383,45 @@
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/shell/border/default",
-          "figmaName": "border/default-standard-shell",
-          "css": "--sloy-v2-theme-standard-shell-border-default",
+          "name": "compiled/shell/border/default",
+          "figmaName": "compiled/shell/border/default",
+          "css": "--sloy-v2-theme-compiled-shell-border-default",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/125"
             },
             "Dark": {
-              "alias": "palette/gray/900"
+              "alias": "scheme/compiled/dark/shell/border/default"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/workspace/border/default",
-          "figmaName": "border/default-standard-workspace",
-          "css": "--sloy-v2-theme-standard-workspace-border-default",
+          "name": "compiled/workspace/border/default",
+          "figmaName": "compiled/workspace/border/default",
+          "css": "--sloy-v2-theme-compiled-workspace-border-default",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/100"
             },
             "Dark": {
-              "alias": "palette/gray/875"
+              "alias": "scheme/compiled/dark/workspace/border/default"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "dimmed/workspace/border/default",
-          "figmaName": "border/default-dimmed-workspace",
-          "css": "--sloy-v2-theme-dimmed-workspace-border-default",
+          "name": "standard/content/border/default",
+          "figmaName": "border/default-standard-content",
+          "css": "--sloy-v2-theme-standard-content-border-default",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "palette/gray/100"
+              "alias": "palette/gray/75"
             },
             "Dark": {
               "alias": "palette/gray/850"
@@ -6559,32 +6431,16 @@
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/overlay/border/default",
-          "figmaName": "border/default-standard-overlay",
-          "css": "--sloy-v2-theme-standard-overlay-border-default",
+          "name": "compiled/overlay/border/default",
+          "figmaName": "compiled/overlay/border/default",
+          "css": "--sloy-v2-theme-compiled-overlay-border-default",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/75"
             },
             "Dark": {
-              "alias": "palette/gray/825"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "dimmed/overlay/border/default",
-          "figmaName": "border/default-dimmed-overlay",
-          "css": "--sloy-v2-theme-dimmed-overlay-border-default",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/75"
-            },
-            "Dark": {
-              "alias": "palette/gray/775"
+              "alias": "scheme/compiled/dark/overlay/border/default"
             }
           },
           "scopes": [],
@@ -6607,112 +6463,64 @@
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/shell/border/strong",
-          "figmaName": "border/strong-standard-shell",
-          "css": "--sloy-v2-theme-standard-shell-border-strong",
+          "name": "compiled/shell/border/strong",
+          "figmaName": "compiled/shell/border/strong",
+          "css": "--sloy-v2-theme-compiled-shell-border-strong",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/200"
             },
             "Dark": {
-              "alias": "palette/gray/800"
+              "alias": "scheme/compiled/dark/shell/border/strong"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "dimmed/shell/border/strong",
-          "figmaName": "border/strong-dimmed-shell",
-          "css": "--sloy-v2-theme-dimmed-shell-border-strong",
+          "name": "compiled/workspace/border/strong",
+          "figmaName": "compiled/workspace/border/strong",
+          "css": "--sloy-v2-theme-compiled-workspace-border-strong",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/200"
             },
             "Dark": {
-              "alias": "palette/gray/725"
+              "alias": "scheme/compiled/dark/workspace/border/strong"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/workspace/border/strong",
-          "figmaName": "border/strong-standard-workspace",
-          "css": "--sloy-v2-theme-standard-workspace-border-strong",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/200"
-            },
-            "Dark": {
-              "alias": "palette/gray/775"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "standard/content/border/strong",
-          "figmaName": "border/strong-standard-content",
-          "css": "--sloy-v2-theme-standard-content-border-strong",
+          "name": "compiled/content/border/strong",
+          "figmaName": "compiled/content/border/strong",
+          "css": "--sloy-v2-theme-compiled-content-border-strong",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/175"
             },
             "Dark": {
-              "alias": "palette/gray/750"
+              "alias": "scheme/compiled/dark/content/border/strong"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "dimmed/content/border/strong",
-          "figmaName": "border/strong-dimmed-content",
-          "css": "--sloy-v2-theme-dimmed-content-border-strong",
+          "name": "compiled/overlay/border/strong",
+          "figmaName": "compiled/overlay/border/strong",
+          "css": "--sloy-v2-theme-compiled-overlay-border-strong",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/175"
             },
             "Dark": {
-              "alias": "palette/gray/775"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "standard/overlay/border/strong",
-          "figmaName": "border/strong-standard-overlay",
-          "css": "--sloy-v2-theme-standard-overlay-border-strong",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/175"
-            },
-            "Dark": {
-              "alias": "palette/gray/725"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "dimmed/overlay/border/strong",
-          "figmaName": "border/strong-dimmed-overlay",
-          "css": "--sloy-v2-theme-dimmed-overlay-border-strong",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/175"
-            },
-            "Dark": {
-              "alias": "palette/gray/700"
+              "alias": "scheme/compiled/dark/overlay/border/strong"
             }
           },
           "scopes": [],
@@ -6735,29 +6543,13 @@
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/shell/border/focus",
-          "figmaName": "border/focus-standard-shell",
-          "css": "--sloy-v2-theme-standard-shell-border-focus",
+          "name": "compiled/shell/border/focus",
+          "figmaName": "compiled/shell/border/focus",
+          "css": "--sloy-v2-theme-compiled-shell-border-focus",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "palette/gray/550"
-            },
-            "Dark": {
-              "alias": "palette/gray/350"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "dimmed/shell/border/focus",
-          "figmaName": "border/focus-dimmed-shell",
-          "css": "--sloy-v2-theme-dimmed-shell-border-focus",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/525"
+              "alias": "scheme/compiled/light/shell/border/focus"
             },
             "Dark": {
               "alias": "palette/gray/350"
@@ -6783,64 +6575,32 @@
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/content/border/focus",
-          "figmaName": "border/focus-standard-content",
-          "css": "--sloy-v2-theme-standard-content-border-focus",
+          "name": "compiled/content/border/focus",
+          "figmaName": "compiled/content/border/focus",
+          "css": "--sloy-v2-theme-compiled-content-border-focus",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/500"
             },
             "Dark": {
-              "alias": "palette/gray/400"
+              "alias": "scheme/compiled/dark/content/border/focus"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "dimmed/content/border/focus",
-          "figmaName": "border/focus-dimmed-content",
-          "css": "--sloy-v2-theme-dimmed-content-border-focus",
+          "name": "compiled/overlay/border/focus",
+          "figmaName": "compiled/overlay/border/focus",
+          "css": "--sloy-v2-theme-compiled-overlay-border-focus",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/500"
             },
             "Dark": {
-              "alias": "palette/gray/425"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "standard/overlay/border/focus",
-          "figmaName": "border/focus-standard-overlay",
-          "css": "--sloy-v2-theme-standard-overlay-border-focus",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/500"
-            },
-            "Dark": {
-              "alias": "palette/gray/275"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "dimmed/overlay/border/focus",
-          "figmaName": "border/focus-dimmed-overlay",
-          "css": "--sloy-v2-theme-dimmed-overlay-border-focus",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/500"
-            },
-            "Dark": {
-              "alias": "palette/gray/325"
+              "alias": "scheme/compiled/dark/overlay/border/focus"
             }
           },
           "scopes": [],
@@ -6895,32 +6655,32 @@
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/overlay/border/neutral-normal",
-          "figmaName": "border/neutral-normal-standard-overlay",
-          "css": "--sloy-v2-theme-standard-overlay-border-neutral-normal",
+          "name": "standard/overlay/border/default",
+          "figmaName": "border/default-standard-overlay",
+          "css": "--sloy-v2-theme-standard-overlay-border-default",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "palette/gray/100"
+              "alias": "palette/gray/75"
             },
             "Dark": {
-              "alias": "palette/gray/675"
+              "alias": "palette/gray/825"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "dimmed/overlay/border/neutral-normal",
-          "figmaName": "border/neutral-normal-dimmed-overlay",
-          "css": "--sloy-v2-theme-dimmed-overlay-border-neutral-normal",
+          "name": "compiled/overlay/border/neutral-normal",
+          "figmaName": "compiled/overlay/border/neutral-normal",
+          "css": "--sloy-v2-theme-compiled-overlay-border-neutral-normal",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/100"
             },
             "Dark": {
-              "alias": "palette/gray/725"
+              "alias": "scheme/compiled/dark/overlay/border/neutral-normal"
             }
           },
           "scopes": [],
@@ -6959,32 +6719,16 @@
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "standard/overlay/border/neutral-hover",
-          "figmaName": "border/neutral-hover-standard-overlay",
-          "css": "--sloy-v2-theme-standard-overlay-border-neutral-hover",
+          "name": "compiled/overlay/border/neutral-hover",
+          "figmaName": "compiled/overlay/border/neutral-hover",
+          "css": "--sloy-v2-theme-compiled-overlay-border-neutral-hover",
           "type": "COLOR",
           "values": {
             "Light": {
               "alias": "palette/gray/125"
             },
             "Dark": {
-              "alias": "palette/gray/650"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "dimmed/overlay/border/neutral-hover",
-          "figmaName": "border/neutral-hover-dimmed-overlay",
-          "css": "--sloy-v2-theme-dimmed-overlay-border-neutral-hover",
-          "type": "COLOR",
-          "values": {
-            "Light": {
-              "alias": "palette/gray/125"
-            },
-            "Dark": {
-              "alias": "palette/gray/675"
+              "alias": "scheme/compiled/dark/overlay/border/neutral-hover"
             }
           },
           "scopes": [],
@@ -7001,6 +6745,22 @@
             },
             "Dark": {
               "alias": "palette/gray/675"
+            }
+          },
+          "scopes": [],
+          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
+        },
+        {
+          "name": "standard/overlay/border/strong",
+          "figmaName": "border/strong-standard-overlay",
+          "css": "--sloy-v2-theme-standard-overlay-border-strong",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "palette/gray/175"
+            },
+            "Dark": {
+              "alias": "palette/gray/725"
             }
           },
           "scopes": [],
@@ -7050,944 +6810,400 @@
       "hidden": true,
       "variables": [
         {
-          "name": "shell/surface/bg",
-          "figmaName": "surface/primary/bg-shell",
-          "css": "--sloy-v2-scheme-shell-surface-bg",
+          "name": "compiled/light/shell/surface/bg",
+          "figmaName": "compiled/light/shell/surface/bg",
+          "css": "--sloy-v2-scheme-compiled-light-shell-surface-bg",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/bg"
+              "alias": "palette/gray/50"
             },
             "Dimmed": {
-              "alias": "theme/dimmed/shell/surface/bg"
+              "alias": "palette/gray/25"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/bg",
-          "figmaName": "surface/primary/bg-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-bg",
+          "name": "compiled/dark/shell/surface/bg",
+          "figmaName": "compiled/dark/shell/surface/bg",
+          "css": "--sloy-v2-scheme-compiled-dark-shell-surface-bg",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/workspace/surface/bg"
+              "alias": "palette/gray/975"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/bg"
+              "alias": "palette/gray/875"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "content/surface/bg",
-          "figmaName": "surface/primary/bg-content",
-          "css": "--sloy-v2-scheme-content-surface-bg",
+          "name": "compiled/dark/workspace/surface/bg",
+          "figmaName": "compiled/dark/workspace/surface/bg",
+          "css": "--sloy-v2-scheme-compiled-dark-workspace-surface-bg",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/content/surface/bg"
+              "alias": "palette/gray/950"
             },
             "Dimmed": {
-              "alias": "theme/dimmed/content/surface/bg"
+              "alias": "palette/gray/925"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "overlay/surface/bg",
-          "figmaName": "surface/primary/bg-overlay",
-          "css": "--sloy-v2-scheme-overlay-surface-bg",
+          "name": "compiled/dark/content/surface/bg",
+          "figmaName": "compiled/dark/content/surface/bg",
+          "css": "--sloy-v2-scheme-compiled-dark-content-surface-bg",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/overlay/surface/bg"
+              "alias": "palette/gray/925"
             },
             "Dimmed": {
-              "alias": "theme/dimmed/overlay/surface/bg"
+              "alias": "palette/gray/950"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/blue/secondary/normal",
-          "figmaName": "surface/secondary/blue-normal-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-blue-secondary-normal",
+          "name": "compiled/dark/overlay/surface/bg",
+          "figmaName": "compiled/dark/overlay/surface/bg",
+          "css": "--sloy-v2-scheme-compiled-dark-overlay-surface-bg",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/blue/secondary/normal"
+              "alias": "palette/gray/900"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/blue/secondary/normal"
+              "alias": "palette/gray/850"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/blue/secondary/active",
-          "figmaName": "surface/secondary/blue-active-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-blue-secondary-active",
+          "name": "compiled/dark/overlay/content/muted",
+          "figmaName": "compiled/dark/overlay/content/muted",
+          "css": "--sloy-v2-scheme-compiled-dark-overlay-content-muted",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/blue/secondary/active"
+              "alias": "palette/gray/150"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/blue/secondary/active"
+              "alias": "palette/gray/125"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/green/secondary/normal",
-          "figmaName": "surface/secondary/green-normal-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-green-secondary-normal",
+          "name": "compiled/light/shell/content/disabled",
+          "figmaName": "compiled/light/shell/content/disabled",
+          "css": "--sloy-v2-scheme-compiled-light-shell-content-disabled",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/green/secondary/normal"
+              "alias": "palette/gray/675"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/green/secondary/normal"
+              "alias": "palette/gray/650"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/green/secondary/active",
-          "figmaName": "surface/secondary/green-active-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-green-secondary-active",
+          "name": "compiled/dark/shell/content/disabled",
+          "figmaName": "compiled/dark/shell/content/disabled",
+          "css": "--sloy-v2-scheme-compiled-dark-shell-content-disabled",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/green/secondary/active"
+              "alias": "palette/gray/225"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/green/secondary/active"
+              "alias": "palette/gray/175"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/red/secondary/normal",
-          "figmaName": "surface/secondary/red-normal-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-red-secondary-normal",
+          "name": "compiled/dark/overlay/content/disabled",
+          "figmaName": "compiled/dark/overlay/content/disabled",
+          "css": "--sloy-v2-scheme-compiled-dark-overlay-content-disabled",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/red/secondary/normal"
+              "alias": "palette/gray/200"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/red/secondary/normal"
+              "alias": "palette/gray/150"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/red/secondary/active",
-          "figmaName": "surface/secondary/red-active-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-red-secondary-active",
+          "name": "compiled/dark/shell/border/subtle",
+          "figmaName": "compiled/dark/shell/border/subtle",
+          "css": "--sloy-v2-scheme-compiled-dark-shell-border-subtle",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/red/secondary/active"
+              "alias": "palette/gray/925"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/red/secondary/active"
+              "alias": "palette/gray/850"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/yellow/secondary/normal",
-          "figmaName": "surface/secondary/yellow-normal-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-yellow-secondary-normal",
+          "name": "compiled/dark/workspace/border/subtle",
+          "figmaName": "compiled/dark/workspace/border/subtle",
+          "css": "--sloy-v2-scheme-compiled-dark-workspace-border-subtle",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/yellow/secondary/normal"
+              "alias": "palette/gray/900"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/yellow/secondary/normal"
+              "alias": "palette/gray/875"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/yellow/secondary/active",
-          "figmaName": "surface/secondary/yellow-active-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-yellow-secondary-active",
+          "name": "compiled/dark/content/border/subtle",
+          "figmaName": "compiled/dark/content/border/subtle",
+          "css": "--sloy-v2-scheme-compiled-dark-content-border-subtle",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/yellow/secondary/active"
+              "alias": "palette/gray/875"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/yellow/secondary/active"
+              "alias": "palette/gray/900"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/orange/secondary/normal",
-          "figmaName": "surface/secondary/orange-normal-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-orange-secondary-normal",
+          "name": "compiled/dark/overlay/border/subtle",
+          "figmaName": "compiled/dark/overlay/border/subtle",
+          "css": "--sloy-v2-scheme-compiled-dark-overlay-border-subtle",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/orange/secondary/normal"
+              "alias": "palette/gray/850"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/orange/secondary/normal"
+              "alias": "palette/gray/800"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/orange/secondary/active",
-          "figmaName": "surface/secondary/orange-active-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-orange-secondary-active",
+          "name": "compiled/dark/shell/border/default",
+          "figmaName": "compiled/dark/shell/border/default",
+          "css": "--sloy-v2-scheme-compiled-dark-shell-border-default",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/orange/secondary/active"
+              "alias": "palette/gray/900"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/orange/secondary/active"
+              "alias": "palette/gray/800"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/purple/secondary/normal",
-          "figmaName": "surface/secondary/purple-normal-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-purple-secondary-normal",
+          "name": "compiled/dark/workspace/border/default",
+          "figmaName": "compiled/dark/workspace/border/default",
+          "css": "--sloy-v2-scheme-compiled-dark-workspace-border-default",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/purple/secondary/normal"
+              "alias": "palette/gray/875"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/purple/secondary/normal"
+              "alias": "palette/gray/850"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/purple/secondary/active",
-          "figmaName": "surface/secondary/purple-active-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-purple-secondary-active",
+          "name": "compiled/dark/overlay/border/default",
+          "figmaName": "compiled/dark/overlay/border/default",
+          "css": "--sloy-v2-scheme-compiled-dark-overlay-border-default",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/purple/secondary/active"
+              "alias": "palette/gray/825"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/purple/secondary/active"
+              "alias": "palette/gray/775"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/pink/secondary/normal",
-          "figmaName": "surface/secondary/pink-normal-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-pink-secondary-normal",
+          "name": "compiled/dark/shell/border/strong",
+          "figmaName": "compiled/dark/shell/border/strong",
+          "css": "--sloy-v2-scheme-compiled-dark-shell-border-strong",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/pink/secondary/normal"
+              "alias": "palette/gray/800"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/pink/secondary/normal"
+              "alias": "palette/gray/725"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/pink/secondary/active",
-          "figmaName": "surface/secondary/pink-active-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-pink-secondary-active",
+          "name": "compiled/dark/workspace/border/strong",
+          "figmaName": "compiled/dark/workspace/border/strong",
+          "css": "--sloy-v2-scheme-compiled-dark-workspace-border-strong",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/pink/secondary/active"
+              "alias": "palette/gray/775"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/pink/secondary/active"
+              "alias": "palette/gray/750"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/blue/tertiary/active",
-          "figmaName": "surface/tertiary/blue-active-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-blue-tertiary-active",
+          "name": "compiled/dark/content/border/strong",
+          "figmaName": "compiled/dark/content/border/strong",
+          "css": "--sloy-v2-scheme-compiled-dark-content-border-strong",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/blue/tertiary/active"
+              "alias": "palette/gray/750"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/blue/tertiary/active"
+              "alias": "palette/gray/775"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/green/tertiary/normal",
-          "figmaName": "surface/tertiary/green-normal-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-green-tertiary-normal",
+          "name": "compiled/dark/overlay/border/strong",
+          "figmaName": "compiled/dark/overlay/border/strong",
+          "css": "--sloy-v2-scheme-compiled-dark-overlay-border-strong",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/green/tertiary/normal"
+              "alias": "palette/gray/725"
             },
             "Dimmed": {
-              "alias": "palette/alpha/green-18-6"
+              "alias": "palette/gray/700"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/green/tertiary/active",
-          "figmaName": "surface/tertiary/green-active-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-green-tertiary-active",
+          "name": "compiled/light/shell/border/focus",
+          "figmaName": "compiled/light/shell/border/focus",
+          "css": "--sloy-v2-scheme-compiled-light-shell-border-focus",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/green/tertiary/active"
+              "alias": "palette/gray/550"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/green/tertiary/active"
+              "alias": "palette/gray/525"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/red/tertiary/normal",
-          "figmaName": "surface/tertiary/red-normal-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-red-tertiary-normal",
+          "name": "compiled/dark/content/border/focus",
+          "figmaName": "compiled/dark/content/border/focus",
+          "css": "--sloy-v2-scheme-compiled-dark-content-border-focus",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/red/tertiary/normal"
+              "alias": "palette/gray/400"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/red/tertiary/normal"
+              "alias": "palette/gray/425"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/red/tertiary/active",
-          "figmaName": "surface/tertiary/red-active-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-red-tertiary-active",
+          "name": "compiled/dark/overlay/border/focus",
+          "figmaName": "compiled/dark/overlay/border/focus",
+          "css": "--sloy-v2-scheme-compiled-dark-overlay-border-focus",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/red/tertiary/active"
+              "alias": "palette/gray/275"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/red/tertiary/active"
+              "alias": "palette/gray/325"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/yellow/tertiary/normal",
-          "figmaName": "surface/tertiary/yellow-normal-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-yellow-tertiary-normal",
+          "name": "compiled/dark/overlay/border/neutral-normal",
+          "figmaName": "compiled/dark/overlay/border/neutral-normal",
+          "css": "--sloy-v2-scheme-compiled-dark-overlay-border-neutral-normal",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/yellow/tertiary/normal"
+              "alias": "palette/gray/675"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/yellow/tertiary/normal"
+              "alias": "palette/gray/725"
             }
           },
           "scopes": [],
           "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
         },
         {
-          "name": "workspace/surface/accent/yellow/tertiary/active",
-          "figmaName": "surface/tertiary/yellow-active-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-yellow-tertiary-active",
+          "name": "compiled/dark/overlay/border/neutral-hover",
+          "figmaName": "compiled/dark/overlay/border/neutral-hover",
+          "css": "--sloy-v2-scheme-compiled-dark-overlay-border-neutral-hover",
           "type": "COLOR",
           "values": {
             "Standard": {
-              "alias": "theme/standard/shell/surface/accent/yellow/tertiary/active"
+              "alias": "palette/gray/650"
             },
             "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/yellow/tertiary/active"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/surface/accent/orange/tertiary/normal",
-          "figmaName": "surface/tertiary/orange-normal-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-orange-tertiary-normal",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/surface/accent/orange/tertiary/normal"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/orange/tertiary/normal"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/surface/accent/orange/tertiary/active",
-          "figmaName": "surface/tertiary/orange-active-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-orange-tertiary-active",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/surface/accent/orange/tertiary/active"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/orange/tertiary/active"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/surface/accent/purple/tertiary/normal",
-          "figmaName": "surface/tertiary/purple-normal-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-purple-tertiary-normal",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/surface/accent/purple/tertiary/normal"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/purple/tertiary/normal"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/surface/accent/purple/tertiary/active",
-          "figmaName": "surface/tertiary/purple-active-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-purple-tertiary-active",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/surface/accent/purple/tertiary/active"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/purple/tertiary/active"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/surface/accent/pink/tertiary/normal",
-          "figmaName": "surface/tertiary/pink-normal-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-pink-tertiary-normal",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/surface/accent/pink/tertiary/normal"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/pink/tertiary/normal"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/surface/accent/pink/tertiary/active",
-          "figmaName": "surface/tertiary/pink-active-workspace",
-          "css": "--sloy-v2-scheme-workspace-surface-accent-pink-tertiary-active",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/surface/accent/pink/tertiary/active"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/surface/accent/pink/tertiary/active"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/content/accent/blue/secondary",
-          "figmaName": "content/secondary/blue-workspace",
-          "css": "--sloy-v2-scheme-workspace-content-accent-blue-secondary",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/content/accent/blue/secondary"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/content/accent/blue/secondary"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/content/accent/green/secondary",
-          "figmaName": "content/secondary/green-workspace",
-          "css": "--sloy-v2-scheme-workspace-content-accent-green-secondary",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/content/accent/green/secondary"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/content/accent/green/secondary"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/content/accent/red/secondary",
-          "figmaName": "content/secondary/red-workspace",
-          "css": "--sloy-v2-scheme-workspace-content-accent-red-secondary",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/content/accent/red/secondary"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/content/accent/red/secondary"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/content/accent/yellow/secondary",
-          "figmaName": "content/secondary/yellow-workspace",
-          "css": "--sloy-v2-scheme-workspace-content-accent-yellow-secondary",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/content/accent/yellow/secondary"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/content/accent/yellow/secondary"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/content/accent/orange/secondary",
-          "figmaName": "content/secondary/orange-workspace",
-          "css": "--sloy-v2-scheme-workspace-content-accent-orange-secondary",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/content/accent/orange/secondary"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/content/accent/orange/secondary"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/content/accent/purple/secondary",
-          "figmaName": "content/secondary/purple-workspace",
-          "css": "--sloy-v2-scheme-workspace-content-accent-purple-secondary",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/content/accent/purple/secondary"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/content/accent/purple/secondary"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/content/accent/pink/secondary",
-          "figmaName": "content/secondary/pink-workspace",
-          "css": "--sloy-v2-scheme-workspace-content-accent-pink-secondary",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/content/accent/pink/secondary"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/content/accent/pink/secondary"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "overlay/content/muted",
-          "figmaName": "content/muted/neutral-overlay",
-          "css": "--sloy-v2-scheme-overlay-content-muted",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/content/muted"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/overlay/content/muted"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "shell/content/disabled",
-          "figmaName": "content/disabled/neutral-shell",
-          "css": "--sloy-v2-scheme-shell-content-disabled",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/content/disabled"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/shell/content/disabled"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/content/disabled",
-          "figmaName": "content/disabled/neutral-workspace",
-          "css": "--sloy-v2-scheme-workspace-content-disabled",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/workspace/content/disabled"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/content/disabled"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "overlay/content/disabled",
-          "figmaName": "content/disabled/neutral-overlay",
-          "css": "--sloy-v2-scheme-overlay-content-disabled",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/overlay/content/disabled"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/overlay/content/disabled"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "shell/border/subtle",
-          "figmaName": "border/subtle-shell",
-          "css": "--sloy-v2-scheme-shell-border-subtle",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/border/subtle"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/border/default"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/border/subtle",
-          "figmaName": "border/subtle-workspace",
-          "css": "--sloy-v2-scheme-workspace-border-subtle",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/workspace/border/subtle"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/border/subtle"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "content/border/subtle",
-          "figmaName": "border/subtle-content",
-          "css": "--sloy-v2-scheme-content-border-subtle",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/content/border/subtle"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/content/border/subtle"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "overlay/border/subtle",
-          "figmaName": "border/subtle-overlay",
-          "css": "--sloy-v2-scheme-overlay-border-subtle",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/overlay/border/subtle"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/overlay/border/subtle"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "shell/border/default",
-          "figmaName": "border/default-shell",
-          "css": "--sloy-v2-scheme-shell-border-default",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/border/default"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/shell/surface/invert/active"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/border/default",
-          "figmaName": "border/default-workspace",
-          "css": "--sloy-v2-scheme-workspace-border-default",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/workspace/border/default"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/workspace/border/default"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "overlay/border/default",
-          "figmaName": "border/default-overlay",
-          "css": "--sloy-v2-scheme-overlay-border-default",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/overlay/border/default"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/overlay/border/default"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "shell/border/strong",
-          "figmaName": "border/strong-shell",
-          "css": "--sloy-v2-scheme-shell-border-strong",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/border/strong"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/shell/border/strong"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/border/strong",
-          "figmaName": "border/strong-workspace",
-          "css": "--sloy-v2-scheme-workspace-border-strong",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/workspace/border/strong"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/border/strong"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "content/border/strong",
-          "figmaName": "border/strong-content",
-          "css": "--sloy-v2-scheme-content-border-strong",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/content/border/strong"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/content/border/strong"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "overlay/border/strong",
-          "figmaName": "border/strong-overlay",
-          "css": "--sloy-v2-scheme-overlay-border-strong",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/overlay/border/strong"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/overlay/border/strong"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "shell/border/focus",
-          "figmaName": "border/focus-shell",
-          "css": "--sloy-v2-scheme-shell-border-focus",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/shell/border/focus"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/shell/border/focus"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "workspace/border/focus",
-          "figmaName": "border/focus-workspace",
-          "css": "--sloy-v2-scheme-workspace-border-focus",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/workspace/border/focus"
-            },
-            "Dimmed": {
-              "alias": "theme/standard/content/border/focus"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "content/border/focus",
-          "figmaName": "border/focus-content",
-          "css": "--sloy-v2-scheme-content-border-focus",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/content/border/focus"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/content/border/focus"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "overlay/border/focus",
-          "figmaName": "border/focus-overlay",
-          "css": "--sloy-v2-scheme-overlay-border-focus",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/overlay/border/focus"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/overlay/border/focus"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "overlay/border/neutral-normal",
-          "figmaName": "border/neutral-normal-overlay",
-          "css": "--sloy-v2-scheme-overlay-border-neutral-normal",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/overlay/border/neutral-normal"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/overlay/border/neutral-normal"
-            }
-          },
-          "scopes": [],
-          "description": "Internal exact RGBA route; public Surface roles and independent modes remain unchanged."
-        },
-        {
-          "name": "overlay/border/neutral-hover",
-          "figmaName": "border/neutral-hover-overlay",
-          "css": "--sloy-v2-scheme-overlay-border-neutral-hover",
-          "type": "COLOR",
-          "values": {
-            "Standard": {
-              "alias": "theme/standard/overlay/border/neutral-hover"
-            },
-            "Dimmed": {
-              "alias": "theme/dimmed/overlay/border/neutral-hover"
+              "alias": "palette/gray/675"
             }
           },
           "scopes": [],
@@ -8013,16 +7229,16 @@
           "type": "COLOR",
           "values": {
             "Shell": {
-              "alias": "scheme/shell/surface/bg"
+              "alias": "theme/compiled/shell/surface/bg"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/bg"
+              "alias": "theme/compiled/workspace/surface/bg"
             },
             "Content": {
-              "alias": "scheme/content/surface/bg"
+              "alias": "theme/compiled/content/surface/bg"
             },
             "Overlay": {
-              "alias": "scheme/overlay/surface/bg"
+              "alias": "theme/compiled/overlay/surface/bg"
             },
             "Invert": {
               "alias": "theme/standard/shell/content/on-invert"
@@ -8548,7 +7764,7 @@
               "alias": "theme/standard/shell/surface/accent/blue/secondary/normal"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/blue/secondary/normal"
+              "alias": "theme/standard/shell/surface/accent/blue/secondary/normal"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/blue/secondary/normal"
@@ -8576,7 +7792,7 @@
               "alias": "theme/standard/shell/surface/accent/blue/secondary/active"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/blue/secondary/active"
+              "alias": "theme/standard/shell/surface/accent/blue/secondary/active"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/blue/secondary/active"
@@ -8604,7 +7820,7 @@
               "alias": "theme/standard/shell/surface/accent/green/secondary/normal"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/green/secondary/normal"
+              "alias": "theme/standard/shell/surface/accent/green/secondary/normal"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/green/secondary/normal"
@@ -8632,7 +7848,7 @@
               "alias": "theme/standard/shell/surface/accent/green/secondary/active"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/green/secondary/active"
+              "alias": "theme/standard/shell/surface/accent/green/secondary/active"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/green/secondary/active"
@@ -8660,7 +7876,7 @@
               "alias": "theme/standard/shell/surface/accent/red/secondary/normal"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/red/secondary/normal"
+              "alias": "theme/standard/shell/surface/accent/red/secondary/normal"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/red/secondary/normal"
@@ -8688,7 +7904,7 @@
               "alias": "theme/standard/shell/surface/accent/red/secondary/active"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/red/secondary/active"
+              "alias": "theme/standard/shell/surface/accent/red/secondary/active"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/red/secondary/active"
@@ -8716,7 +7932,7 @@
               "alias": "theme/standard/shell/surface/accent/yellow/secondary/normal"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/yellow/secondary/normal"
+              "alias": "theme/standard/shell/surface/accent/yellow/secondary/normal"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/yellow/secondary/normal"
@@ -8744,7 +7960,7 @@
               "alias": "theme/standard/shell/surface/accent/yellow/secondary/active"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/yellow/secondary/active"
+              "alias": "theme/standard/shell/surface/accent/yellow/secondary/active"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/yellow/secondary/active"
@@ -8772,7 +7988,7 @@
               "alias": "theme/standard/shell/surface/accent/orange/secondary/normal"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/orange/secondary/normal"
+              "alias": "theme/standard/shell/surface/accent/orange/secondary/normal"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/orange/secondary/normal"
@@ -8800,7 +8016,7 @@
               "alias": "theme/standard/shell/surface/accent/orange/secondary/active"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/orange/secondary/active"
+              "alias": "theme/standard/shell/surface/accent/orange/secondary/active"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/orange/secondary/active"
@@ -8828,7 +8044,7 @@
               "alias": "theme/standard/shell/surface/accent/purple/secondary/normal"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/purple/secondary/normal"
+              "alias": "theme/standard/shell/surface/accent/purple/secondary/normal"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/purple/secondary/normal"
@@ -8856,7 +8072,7 @@
               "alias": "theme/standard/shell/surface/accent/purple/secondary/active"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/purple/secondary/active"
+              "alias": "theme/standard/shell/surface/accent/purple/secondary/active"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/purple/secondary/active"
@@ -8884,7 +8100,7 @@
               "alias": "theme/standard/shell/surface/accent/pink/secondary/normal"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/pink/secondary/normal"
+              "alias": "theme/standard/shell/surface/accent/pink/secondary/normal"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/pink/secondary/normal"
@@ -8912,7 +8128,7 @@
               "alias": "theme/standard/shell/surface/accent/pink/secondary/active"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/pink/secondary/active"
+              "alias": "theme/standard/shell/surface/accent/pink/secondary/active"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/pink/secondary/active"
@@ -9024,7 +8240,7 @@
               "alias": "theme/standard/shell/surface/accent/blue/tertiary/active"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/blue/tertiary/active"
+              "alias": "theme/standard/shell/surface/accent/blue/tertiary/active"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/blue/tertiary/active"
@@ -9052,7 +8268,7 @@
               "alias": "theme/standard/shell/surface/accent/green/tertiary/normal"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/green/tertiary/normal"
+              "alias": "theme/standard/shell/surface/accent/green/tertiary/normal"
             },
             "Content": {
               "alias": "palette/alpha/green-18-6"
@@ -9080,7 +8296,7 @@
               "alias": "theme/standard/shell/surface/accent/green/tertiary/active"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/green/tertiary/active"
+              "alias": "theme/standard/shell/surface/accent/green/tertiary/active"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/green/tertiary/active"
@@ -9108,7 +8324,7 @@
               "alias": "theme/standard/shell/surface/accent/red/tertiary/normal"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/red/tertiary/normal"
+              "alias": "theme/standard/shell/surface/accent/red/tertiary/normal"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/red/tertiary/normal"
@@ -9136,7 +8352,7 @@
               "alias": "theme/standard/shell/surface/accent/red/tertiary/active"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/red/tertiary/active"
+              "alias": "theme/standard/shell/surface/accent/red/tertiary/active"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/red/tertiary/active"
@@ -9164,7 +8380,7 @@
               "alias": "theme/standard/shell/surface/accent/yellow/tertiary/normal"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/yellow/tertiary/normal"
+              "alias": "theme/standard/shell/surface/accent/yellow/tertiary/normal"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/yellow/tertiary/normal"
@@ -9192,7 +8408,7 @@
               "alias": "theme/standard/shell/surface/accent/yellow/tertiary/active"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/yellow/tertiary/active"
+              "alias": "theme/standard/shell/surface/accent/yellow/tertiary/active"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/yellow/tertiary/active"
@@ -9220,7 +8436,7 @@
               "alias": "theme/standard/shell/surface/accent/orange/tertiary/normal"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/orange/tertiary/normal"
+              "alias": "theme/standard/shell/surface/accent/orange/tertiary/normal"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/orange/tertiary/normal"
@@ -9248,7 +8464,7 @@
               "alias": "theme/standard/shell/surface/accent/orange/tertiary/active"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/orange/tertiary/active"
+              "alias": "theme/standard/shell/surface/accent/orange/tertiary/active"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/orange/tertiary/active"
@@ -9276,7 +8492,7 @@
               "alias": "theme/standard/shell/surface/accent/purple/tertiary/normal"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/purple/tertiary/normal"
+              "alias": "theme/standard/shell/surface/accent/purple/tertiary/normal"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/purple/tertiary/normal"
@@ -9304,7 +8520,7 @@
               "alias": "theme/standard/shell/surface/accent/purple/tertiary/active"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/purple/tertiary/active"
+              "alias": "theme/standard/shell/surface/accent/purple/tertiary/active"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/purple/tertiary/active"
@@ -9332,7 +8548,7 @@
               "alias": "theme/standard/shell/surface/accent/pink/tertiary/normal"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/pink/tertiary/normal"
+              "alias": "theme/standard/shell/surface/accent/pink/tertiary/normal"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/pink/tertiary/normal"
@@ -9360,7 +8576,7 @@
               "alias": "theme/standard/shell/surface/accent/pink/tertiary/active"
             },
             "Workspace": {
-              "alias": "scheme/workspace/surface/accent/pink/tertiary/active"
+              "alias": "theme/standard/shell/surface/accent/pink/tertiary/active"
             },
             "Content": {
               "alias": "theme/standard/content/surface/accent/pink/tertiary/active"
@@ -9649,7 +8865,7 @@
               "alias": "theme/standard/shell/content/accent/blue/secondary"
             },
             "Workspace": {
-              "alias": "scheme/workspace/content/accent/blue/secondary"
+              "alias": "theme/standard/shell/content/accent/blue/secondary"
             },
             "Content": {
               "alias": "theme/standard/content/content/accent/blue/secondary"
@@ -9678,7 +8894,7 @@
               "alias": "theme/standard/shell/content/accent/green/secondary"
             },
             "Workspace": {
-              "alias": "scheme/workspace/content/accent/green/secondary"
+              "alias": "theme/standard/shell/content/accent/green/secondary"
             },
             "Content": {
               "alias": "theme/standard/content/content/accent/green/secondary"
@@ -9707,7 +8923,7 @@
               "alias": "theme/standard/shell/content/accent/red/secondary"
             },
             "Workspace": {
-              "alias": "scheme/workspace/content/accent/red/secondary"
+              "alias": "theme/standard/shell/content/accent/red/secondary"
             },
             "Content": {
               "alias": "theme/standard/content/content/accent/red/secondary"
@@ -9736,7 +8952,7 @@
               "alias": "theme/standard/shell/content/accent/yellow/secondary"
             },
             "Workspace": {
-              "alias": "scheme/workspace/content/accent/yellow/secondary"
+              "alias": "theme/standard/shell/content/accent/yellow/secondary"
             },
             "Content": {
               "alias": "theme/standard/content/content/accent/yellow/secondary"
@@ -9765,7 +8981,7 @@
               "alias": "theme/standard/shell/content/accent/orange/secondary"
             },
             "Workspace": {
-              "alias": "scheme/workspace/content/accent/orange/secondary"
+              "alias": "theme/standard/shell/content/accent/orange/secondary"
             },
             "Content": {
               "alias": "theme/standard/content/content/accent/orange/secondary"
@@ -9794,7 +9010,7 @@
               "alias": "theme/standard/shell/content/accent/purple/secondary"
             },
             "Workspace": {
-              "alias": "scheme/workspace/content/accent/purple/secondary"
+              "alias": "theme/standard/shell/content/accent/purple/secondary"
             },
             "Content": {
               "alias": "theme/standard/content/content/accent/purple/secondary"
@@ -9823,7 +9039,7 @@
               "alias": "theme/standard/shell/content/accent/pink/secondary"
             },
             "Workspace": {
-              "alias": "scheme/workspace/content/accent/pink/secondary"
+              "alias": "theme/standard/shell/content/accent/pink/secondary"
             },
             "Content": {
               "alias": "theme/standard/content/content/accent/pink/secondary"
@@ -9887,7 +9103,7 @@
               "alias": "theme/standard/shell/content/muted"
             },
             "Overlay": {
-              "alias": "scheme/overlay/content/muted"
+              "alias": "theme/compiled/overlay/content/muted"
             },
             "Invert": {
               "alias": "theme/standard/invert/content/muted"
@@ -9907,16 +9123,16 @@
           "type": "COLOR",
           "values": {
             "Shell": {
-              "alias": "scheme/shell/content/disabled"
+              "alias": "theme/compiled/shell/content/disabled"
             },
             "Workspace": {
-              "alias": "scheme/workspace/content/disabled"
+              "alias": "theme/standard/workspace/content/disabled"
             },
             "Content": {
               "alias": "theme/standard/content/content/disabled"
             },
             "Overlay": {
-              "alias": "scheme/overlay/content/disabled"
+              "alias": "theme/compiled/overlay/content/disabled"
             },
             "Invert": {
               "alias": "theme/standard/invert/content/disabled"
@@ -10408,16 +9624,16 @@
           "type": "COLOR",
           "values": {
             "Shell": {
-              "alias": "scheme/shell/border/subtle"
+              "alias": "theme/compiled/shell/border/subtle"
             },
             "Workspace": {
-              "alias": "scheme/workspace/border/subtle"
+              "alias": "theme/compiled/workspace/border/subtle"
             },
             "Content": {
-              "alias": "scheme/content/border/subtle"
+              "alias": "theme/compiled/content/border/subtle"
             },
             "Overlay": {
-              "alias": "scheme/overlay/border/subtle"
+              "alias": "theme/compiled/overlay/border/subtle"
             },
             "Invert": {
               "alias": "theme/standard/invert/border/subtle"
@@ -10435,16 +9651,16 @@
           "type": "COLOR",
           "values": {
             "Shell": {
-              "alias": "scheme/shell/border/default"
+              "alias": "theme/compiled/shell/border/default"
             },
             "Workspace": {
-              "alias": "scheme/workspace/border/default"
+              "alias": "theme/compiled/workspace/border/default"
             },
             "Content": {
               "alias": "theme/standard/content/border/default"
             },
             "Overlay": {
-              "alias": "scheme/overlay/border/default"
+              "alias": "theme/compiled/overlay/border/default"
             },
             "Invert": {
               "alias": "theme/standard/invert/border/default"
@@ -10462,16 +9678,16 @@
           "type": "COLOR",
           "values": {
             "Shell": {
-              "alias": "scheme/shell/border/strong"
+              "alias": "theme/compiled/shell/border/strong"
             },
             "Workspace": {
-              "alias": "scheme/workspace/border/strong"
+              "alias": "theme/compiled/workspace/border/strong"
             },
             "Content": {
-              "alias": "scheme/content/border/strong"
+              "alias": "theme/compiled/content/border/strong"
             },
             "Overlay": {
-              "alias": "scheme/overlay/border/strong"
+              "alias": "theme/compiled/overlay/border/strong"
             },
             "Invert": {
               "alias": "theme/standard/invert/border/strong"
@@ -10607,16 +9823,16 @@
           "type": "COLOR",
           "values": {
             "Shell": {
-              "alias": "scheme/shell/border/focus"
+              "alias": "theme/compiled/shell/border/focus"
             },
             "Workspace": {
-              "alias": "scheme/workspace/border/focus"
+              "alias": "theme/standard/workspace/border/focus"
             },
             "Content": {
-              "alias": "scheme/content/border/focus"
+              "alias": "theme/compiled/content/border/focus"
             },
             "Overlay": {
-              "alias": "scheme/overlay/border/focus"
+              "alias": "theme/compiled/overlay/border/focus"
             },
             "Invert": {
               "alias": "theme/standard/invert/border/focus"
@@ -10643,7 +9859,7 @@
               "alias": "theme/standard/overlay/border/default"
             },
             "Overlay": {
-              "alias": "scheme/overlay/border/neutral-normal"
+              "alias": "theme/compiled/overlay/border/neutral-normal"
             },
             "Invert": {
               "alias": "theme/standard/invert/border/neutral-normal"
@@ -10670,7 +9886,7 @@
               "alias": "theme/standard/shell/surface/invert/active"
             },
             "Overlay": {
-              "alias": "scheme/overlay/border/neutral-hover"
+              "alias": "theme/compiled/overlay/border/neutral-hover"
             },
             "Invert": {
               "alias": "theme/standard/shell/surface/primary/active"
@@ -12780,7 +11996,7 @@
   "native": {
     "schemaVersion": 1,
     "generatedFrom": "figma/token-system-v4/source.json",
-    "sourceHash": "ffa430e165b9324889f96eb275a998f9b3992923e433e4d56619ea6d661e5ed6",
+    "sourceHash": "4a345a672bb5c9b18b92f656725b3eb5aa9e6d194dacebb1ea3ebe986fc35cbe",
     "palette": "Only referenced opaque ramp entries and integer-percent RGBA paints.",
     "publicColorCollection": "surface",
     "cssFile": "native.css",
@@ -12802,8 +12018,8 @@
     "routingOptimization": {
       "policy": "minimum-internal-variables-exact-rgba",
       "axisOrder": [
-        "scheme",
-        "theme"
+        "theme",
+        "scheme"
       ],
       "tieBreak": [
         "scheme",
@@ -12815,22 +12031,22 @@
             "scheme",
             "theme"
           ],
-          "theme": 236,
-          "scheme": 59,
-          "routingVariables": 295
+          "theme": 238,
+          "scheme": 23,
+          "routingVariables": 261
         },
         {
           "axisOrder": [
             "theme",
             "scheme"
           ],
-          "theme": 255,
-          "scheme": 64,
-          "routingVariables": 319
+          "theme": 221,
+          "scheme": 25,
+          "routingVariables": 246
         }
       ],
-      "beforeRoutingVariables": 295,
-      "afterRoutingVariables": 295,
+      "beforeRoutingVariables": 261,
+      "afterRoutingVariables": 246,
       "exactPublicContextComparisons": 1920
     }
   }

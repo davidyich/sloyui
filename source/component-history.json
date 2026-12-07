@@ -2,6 +2,16 @@
   "schemaVersion": 1,
   "kit": [
     {
+      "version": "0.19.13",
+      "date": "2026-10-31",
+      "summary": "Makes the navigation/main separator visibly distinct and animates both directions of the right component sidebar with shared presence and reduced motion."
+    },
+    {
+      "version": "0.19.12",
+      "date": "2026-10-31",
+      "summary": "Groups color and surface pages in Foundations, localizes documentation navigation with shared hover motion, corrects Light Dimmed Workspace from Codex source, and completes semantic surface boundaries."
+    },
+    {
       "version": "0.19.11",
       "date": "2026-10-31",
       "summary": "Uses Workspace for Palette Lab navigation and inspector panels and consolidates the latest loading, environment and catalogue appearance changes."

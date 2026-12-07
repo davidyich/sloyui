@@ -13,7 +13,7 @@
     "developIconFile": "sloyui-develop-icon.svg"
   },
   "package": "sloyui",
-  "version": "0.19.11",
+  "version": "0.19.13",
   "framework": "React >=19",
   "module": "ESM",
   "componentCount": 93,
@@ -781,7 +781,7 @@
             "Invert",
             "Glass"
           ],
-          "variables": 944
+          "variables": 780
         },
         {
           "name": "SurfaceScheme",
@@ -790,7 +790,7 @@
             "Dimmed",
             "Inverted"
           ],
-          "variables": 178
+          "variables": 14
         },
         {
           "name": "Theme",
@@ -827,10 +827,10 @@
           "variables": 1
         }
       ],
-      "variableCount": 2161,
+      "variableCount": 1833,
       "source": "figma/token-system-v4/source.json",
       "graph": "figma/token-system-v4/graph.json",
-      "sourceHash": "ffa430e165b9324889f96eb275a998f9b3992923e433e4d56619ea6d661e5ed6",
+      "sourceHash": "4a345a672bb5c9b18b92f656725b3eb5aa9e6d194dacebb1ea3ebe986fc35cbe",
       "includesRuntimeSurfaceContext": true,
       "actualDocumentUpdatedForVersion": true,
       "fileKey": "xRYNECwkEL2UISeHASLa31",

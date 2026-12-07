@@ -2,7 +2,7 @@
   "$extensions": {
     "com.sloyui.export": {
       "schemaVersion": 2,
-      "version": "0.19.11",
+      "version": "0.19.13",
       "kind": "raw-primitives",
       "source": "figma-modes.json",
       "collection": "Primitives",
