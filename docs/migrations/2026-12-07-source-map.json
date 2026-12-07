@@ -1,0 +1,43 @@
+{
+  "capture_date": "2026-12-07",
+  "repository": "https://github.com/davidyich/sloyui",
+  "issue": "https://github.com/davidyich/sloyui/issues/93",
+  "github_main": "2485402faf7faef0bed83651edf81e6ed0ea860d",
+  "snapshots": [
+    {
+      "label": "legacy-local-edits",
+      "branch": "migration/2026-12-07/legacy-local-edits",
+      "base": "8622421dc62da0924eb0d56fa6f964eba6f361fe",
+      "commit": "8e80160d5d70a3e4ff28497178238cd4b4acff31",
+      "package_version": "0.10.0",
+      "file_count": 322
+    },
+    {
+      "label": "deployment-headers",
+      "branch": "migration/2026-12-07/deployment-headers",
+      "base": "2485402faf7faef0bed83651edf81e6ed0ea860d",
+      "commit": "8ce0f4ce48a6e6b0d061a73ce8ba9e7314ea9ce6",
+      "package_version": "0.19.11",
+      "file_count": 736
+    },
+    {
+      "label": "recovered-0.19.13",
+      "branch": "migration/2026-12-07/recovered-0.19.13",
+      "base": "2485402faf7faef0bed83651edf81e6ed0ea860d",
+      "commit": "177d576b6c45a37b8a2e5e1114c9a7658f098c77",
+      "package_version": "0.19.13",
+      "file_count": 741
+    }
+  ],
+  "deployments": {
+    "production": {
+      "release": "20261009T165909Z-46cf94d738d1",
+      "version": "0.11.3"
+    },
+    "develop": {
+      "release": "20261126T092351Z-42b61304cea0",
+      "version": "0.20.4",
+      "full_source_provenance": "unresolved"
+    }
+  }
+}
