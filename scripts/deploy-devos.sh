@@ -179,6 +179,22 @@ for end in range(start,len(lines)):
  if depth==0:break
 block='''sloyui.com {
   encode zstd gzip
+  # Keep the catalogue and standalone Palette Lab compatible with CSP.
+  header {
+    Strict-Transport-Security "max-age=31536000"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "SAMEORIGIN"
+    ?Referrer-Policy "strict-origin-when-cross-origin"
+  }
+  @catalogueApi path /api/* /develop/api/*
+  header @catalogueApi {
+    X-Content-Type-Options "nosniff"
+    defer
+  }
+  @paletteLab path /palette-lab /palette-lab/* /develop/palette-lab /develop/palette-lab/*
+  @catalogue not path /palette-lab /palette-lab/* /develop/palette-lab /develop/palette-lab/*
+  header @paletteLab Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  header @catalogue Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
   redir /develop /develop/ 308
   handle /develop/api/admin/auth/* {
     uri strip_prefix /develop

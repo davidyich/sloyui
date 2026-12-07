@@ -1,5 +1,13 @@
 # Verification — Sloy UI
 
+## Security response headers — 2026-11-02
+
+- Post-reboot verification on kernel `7.0.0-38-generic` passed: both catalogue APIs and the other public hosts respond correctly, SSH/firewall settings persist, and all seven previously running containers are running. API `nosniff` duplication found by the stricter check was corrected using an explicit deferred response operation; HTML, API and 404 now return one value, and OIDC retains `no-referrer`.
+- Applied the reviewed headers only to the live `sloyui.com` block with `caddy validate` and a graceful Caddy reload; production/Develop release pointers, application processes and owner data were unchanged. Updated the deploy generator in the active workspace and recovered WIP; the separate main worktree was not edited.
+- Anonymous Chromium checks on production and Develop covered the root and `#Button`, `#FileCard`, `#RichTextEditor`, `#agents`, `#changelog`, `#admin`: zero CSP violations, page errors, console errors or failed requests. Develop Palette Lab created its real blob worker and started a project export download without errors.
+- Live HTTP checks passed for both channels, health/session endpoints, redirect and 404. The login initiation retained the expected Auth issuer redirect, Secure/HttpOnly/SameSite=Lax state cookie and upstream `no-referrer`; no owner authentication or authenticated mutation was performed. Four package/Figma-token downloads returned 200, retained attachment/MIME headers and matched deployed-file SHA256 values. Other Caddy hosts retained their expected responses.
+- `bash -n`, embedded Python compilation and focused `git diff --check` passed. Evidence is in ignored `artifacts/security-20261102/`; protected host configuration backups are under `/var/backups/devos-security/20261102-fixes`. This infrastructure change did not run a frontend build or alter public component behavior/version.
+
 ## Consolidation and Workspace panels 0.19.11 — 2026-10-31
 
 - Task #67 collects the completed 0.19.8–0.19.10 work on top of main `413c4a8`: stable Palette Lab loading geometry, environment/radius/border cleanup, and direct catalogue scheme/focus controls with publication in site administration. The current source includes all changed Palette Lab authoring files from the separate 0.19.9 checkout byte-for-byte before this correction; Toast/ToastStack sources match the d153 delivery. The original current source is preserved in ignored `artifacts/workspace-release-20261031/`.
