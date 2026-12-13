@@ -64,7 +64,7 @@
     "prepack": "npm run build",
     "verify:package": "node scripts/verify-package.mjs",
     "manifest": "node scripts/build-manifest.mjs",
-    "release:develop": "npm run check && npm run pack:kit && npm run verify:package && bash scripts/deploy-devos.sh devos",
+    "release:develop": "npm run check && npm run pack:kit && npm run verify:package && bash scripts/deploy-devos.sh",
     "verify:custom": "node figma/color-system-v2/export-custom.mjs --out artifacts/custom-verification && node figma/color-system-v2/verify-custom.mjs artifacts/custom-verification/graph.json",
     "verify:alpha": "node --test scripts/verify-alpha-recipes.test.mjs && node scripts/verify-alpha-recipes.mjs --domain native --out artifacts/alpha-recipes/core.json"
   },
