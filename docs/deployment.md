@@ -1,6 +1,6 @@
 # Vox Machina deployment
 
-The migrated catalogue runs on Vox Machina (`45.138.100.46`), reached as `devos` over SSH. The planned Mac SSH alias is `vox-machina`; until it is configured, pass `devos@45.138.100.46` explicitly. `/srv/sloyui` belongs to the dedicated `sloyui` account. Node 24 is `/usr/local/bin/node`. Caddy also serves `devos.run` and `refs.devos.run`; catalogue releases never rewrite its configuration or reload it. Big Rose (`138.124.123.40`) is the previous host, not a deployment target.
+The migrated catalogue runs on Vox Machina (`45.138.100.46`), reached as `devos` over SSH. Both `vox-machina` and `devos` resolve to the new host on the operator Mac. `/srv/sloyui` belongs to the dedicated `sloyui` account. Node 24 is `/usr/local/bin/node`. Caddy also serves `devos.run` and `refs.devos.run`; catalogue releases never rewrite its configuration or reload it. Use `big-rose` only for recovery. See [the cutover record](auth-origin-migration.md) before publishing.
 
 ## Develop and publication
 

@@ -2,11 +2,13 @@
 
 The existing confidential client moves to issuer `https://auth.sloy.me/api/auth`. Preserve the registered `sloyui-admin` credentials, owner subject, role and callback `https://sloyui.com/api/admin/auth/callback`. The provider intentionally preserves the namespaced role claim `https://auth.devos.run/roles`; it is a stable claim identifier, not a discovery URL. Do not replace that claim identifier with the new host.
 
-This document prepares the operator's migration from Big Rose to Vox Machina. No production files, services, DNS or GitHub state were changed by this local work.
+The cutover to Vox Machina completed on 13 December 2026. Both release pointers and the separate SQLite stores were retained. Only the issuer changed in the private client configuration. Existing sessions were preserved and stale ID token hints removed. Caddy, both APIs and the publication watcher are active on Vox. The former APIs and watcher on Big Rose are stopped with autostart disabled.
+
+Both HTTPS catalogue health endpoints returned 200. Production and Develop login initiation use the primary issuer with state, nonce, S256 and the same callback. Live owner login, logout and a real publication remain outside these checks. No catalogue release was rebuilt or promoted during the move.
 
 ## Verified runtime
 
-Read-only inspection on Big Rose found:
+The active release targets match the source inventory on Big Rose.
 
 | Channel | Pointer target | Version | Service |
 | --- | --- | --- | --- |

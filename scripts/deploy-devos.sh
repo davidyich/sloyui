@@ -17,13 +17,19 @@ release="$(date -u +%Y%m%dT%H%M%SZ)-${digest}"
 archive="artifacts/deployment/${release}.tar.gz"
 COPYFILE_DISABLE=1 tar --exclude=node_modules --exclude='.env*' -czf "$archive" site server scripts/verify-site-module-graph.mjs scripts/verify-release-version.mjs source/component-registry.json source/catalog-settings.json source/component-history.json
 ssh_options=(-o StrictHostKeyChecking=yes -o BatchMode=yes)
-upload="/tmp/sloyui-${release}-$$.tar.gz"
 runner=$(mktemp)
-uploaded=false
+upload=
+as_publisher(){
+ if [ "$target" = local ]; then
+  if [ "$(id -un)" = sloyui ]; then "$@"; else sudo -n -u sloyui "$@"; fi
+ else
+  ssh "${ssh_options[@]}" "$target" sudo -n -u sloyui "$@"
+ fi
+}
 cleanup(){
  rm -f "$runner"
- if "$uploaded"; then
-  if [ "$target" = local ]; then rm -f "$upload"; else ssh "${ssh_options[@]}" "$target" rm -f -- "$upload" || echo "Could not remove remote upload: $upload" >&2; fi
+ if [[ "$upload" =~ ^/tmp/sloyui-[a-zA-Z0-9]{12}$ ]]; then
+  as_publisher /usr/bin/rm -f -- "$upload" || echo "Could not remove upload: $upload" >&2
  fi
 }
 trap cleanup EXIT
@@ -84,14 +90,12 @@ trap - ERR
 sha256sum "$base/$pointer/site/index.html"
 printf 'Channel: develop\nRelease: %s\nPrevious: %s\n' "$release" "$previous"
 REMOTE
+upload=$(as_publisher /usr/bin/mktemp /tmp/sloyui-XXXXXXXXXXXX)
+[[ "$upload" =~ ^/tmp/sloyui-[a-zA-Z0-9]{12}$ ]] || { echo 'Invalid upload path' >&2; exit 1; }
 if [ "$target" = local ]; then
- uploaded=true; cp "$archive" "$upload"; chmod 644 "$upload"
- if [ "$(id -un)" = sloyui ]; then bash -s -- "$release" "$version" "$upload" < "$runner"
- else sudo -n -u sloyui /bin/bash -s -- "$release" "$version" "$upload" < "$runner"; fi
+ as_publisher /usr/bin/tee "$upload" < "$archive" >/dev/null
 else
- uploaded=true
- scp "${ssh_options[@]}" "$archive" "$target:$upload"
- ssh "${ssh_options[@]}" "$target" chmod 644 "$upload"
- ssh "${ssh_options[@]}" "$target" sudo -n -u sloyui /bin/bash -s -- "$release" "$version" "$upload" < "$runner"
+ ssh "${ssh_options[@]}" "$target" "sudo -n -u sloyui /usr/bin/tee $upload >/dev/null" < "$archive"
 fi
+as_publisher /bin/bash -s -- "$release" "$version" "$upload" < "$runner"
 printf 'Saved upload archive: %s\n' "$archive"
