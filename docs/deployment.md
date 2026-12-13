@@ -22,7 +22,9 @@ While holding that shared lock, a Develop deployment runs the archived `scripts/
 
 ## Identity and persistent source
 
-Sloy UI uses the existing Devos Auth OIDC provider at `https://auth.devos.run/api/auth`. Devos Auth owns the preserved Refletica password and second factor. Sloy UI does not copy its identity database or encryption key. The registered confidential client `sloyui-admin` requires PKCE and has one callback: `https://sloyui.com/api/admin/auth/callback`.
+The 2026-12-13 origin migration is documented in [auth-origin-migration.md](auth-origin-migration.md). It requires a private client-file change and API restarts; it does not require replacing either published catalogue build.
+
+Sloy UI uses the existing Devos Auth OIDC provider at `https://auth.sloy.me/api/auth`. Devos Auth owns the preserved Refletica password and second factor. Sloy UI does not copy its identity database or encryption key. The registered confidential client `sloyui-admin` requires PKCE and has one callback: `https://sloyui.com/api/admin/auth/callback`.
 
 The protected provider export `/home/devos/projects/devos-auth/state/sloy-client.json` is installed once as `/srv/sloyui/private/oidc-client.json` (0600). Never print or commit it. Changing provider credentials requires coordinated rotation; deployments do not rotate them.
 
