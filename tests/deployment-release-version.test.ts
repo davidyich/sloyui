@@ -1,5 +1,5 @@
 import {afterEach,beforeEach,describe,expect,it} from 'vitest';
-import {mkdtempSync,mkdirSync,readFileSync,readdirSync,rmSync,symlinkSync,writeFileSync,existsSync,readlinkSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,readFileSync,readdirSync,rmSync,symlinkSync,writeFileSync,readlinkSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -60,40 +60,81 @@ describe('Develop deployment version gate',()=>{
  });
 });
 
-/** Execute the real remote pre-mutation block with filesystem/network/service commands isolated. */
-function runRemotePrefix(incoming:string,channel='develop'){
+/** Execute the real worker (or its version-gate prefix) with isolated host commands. */
+function runRemotePrefix(incoming:string,full=false,failHealth=false){
  const script=readFileSync(resolve('scripts/deploy-devos.sh'),'utf8'),remote=script.split("<<'REMOTE'\n")[1].split('\nREMOTE')[0];
- const end=remote.indexOf("\nnode -e 'require(\"fs\").writeFileSync(process.argv[1]");
+ const end=remote.indexOf('\n"$node" "$base/releases/$release/scripts/verify-site-module-graph.mjs"');
  expect(end).toBeGreaterThan(0);
- const prefix=remote.slice(0,end).replace(/^base=\/srv\/sloyui$/m,'base="$RELEASE_TEST_BASE"').replace(/^node=.*$/m,'node="$RELEASE_TEST_NODE"');
+ const prefix=(full?remote:remote.slice(0,end)).replace(/^base=\/srv\/sloyui$/m,'base="$RELEASE_TEST_BASE"').replace(/^node=.*$/m,'node="$RELEASE_TEST_NODE"');
  const base=join(directory,'server'),deployed=join(base,'releases','existing'),trace=join(directory,'trace');
- mkdirSync(deployed,{recursive:true});mkdirSync(join(base,'backups'));
- writeFileSync(join(deployed,'release.json'),JSON.stringify({version:'0.19.1',release:'existing'}));
+ mkdirSync(join(deployed,'server'),{recursive:true});mkdirSync(join(base,'backups'));
+ mkdirSync(join(base,'data','develop-source'),{recursive:true});mkdirSync(join(base,'private'));
+ writeFileSync(join(base,'private','oidc-client.json'),'private-fixture');writeFileSync(join(base,'private','sloyui-develop.env'),'private-fixture');
+ writeFileSync(join(base,'data','develop-source','owner-edit'),'preserved-owner-edit');
+ const candidate=join(directory,'candidate');
+ for(const name of ['scripts','server','site/assets','site/downloads','site/figma-tokens','source'])mkdirSync(join(candidate,name),{recursive:true});
+ writeFileSync(join(candidate,'site','index.html'),'<script src="/assets/main.js"></script>');
+ writeFileSync(join(candidate,'site','assets','main.js'),'Symbol.for("react.transitional.element")');
+ writeFileSync(join(candidate,'site','documents.json'),'{}');
+ writeFileSync(join(candidate,'server','sync-catalog.mjs'),`import {writeFileSync} from 'node:fs'; writeFileSync(process.argv[3]+'/owner-edit','candidate-data');`);
+ for(const script of ['verify-release-version.mjs','verify-site-module-graph.mjs'])writeFileSync(join(candidate,'scripts',script),readFileSync(resolve('scripts',script)));
+ writeFileSync(join(deployed,'release.json'),JSON.stringify({version:'0.20.4',release:'existing'}));
  symlinkSync(deployed,join(base,'current'));symlinkSync(deployed,join(base,'develop'));
- const isolated=`sudo(){ if [ "$1" = -n ] && [ "$2" = install ] && [ "$3" = -d ]; then return 0; fi; printf 'active-sudo\\n' >> "$RELEASE_TEST_TRACE"; }
+ const node=join(directory,'node24');
+ writeFileSync(node,`#!/bin/bash
+if [ "$1" = -p ]; then echo 24; else exec "$RELEASE_TEST_REAL_NODE" "$@"; fi
+`,{mode:0o755});
+ const isolated=`id(){ echo sloyui; }
+systemctl(){ if [ "$1" = show ]; then echo sloyui; elif [ "$1" != is-active ]; then printf '%s\\n' "$*" >> "$RELEASE_TEST_TRACE"; fi; }
+sudo(){ printf 'sudo: %s\\n' "$*" >> "$RELEASE_TEST_TRACE"; shift; "$@"; }
 flock(){ printf 'locked\\n' >> "$RELEASE_TEST_TRACE"; }
-install(){ printf 'active-install\\n' >> "$RELEASE_TEST_TRACE"; }
-tar(){ /bin/mkdir -p "$base/releases/$release/scripts"; /bin/cp "$RELEASE_TEST_HELPER" "$base/releases/$release/scripts/verify-release-version.mjs"; printf 'extracted\\n' >> "$RELEASE_TEST_TRACE"; }
+tar(){ if [ "$1" = -xzf ]; then /bin/cp -R "$RELEASE_TEST_CANDIDATE/." "$base/releases/$release/"; printf 'extracted\\n' >> "$RELEASE_TEST_TRACE"; fi; }
+unzip(){ :; }
+npm(){ :; }
+curl(){ [ "$RELEASE_TEST_FAIL_HEALTH" = false ]; }
+sleep(){ :; }
+mv(){ if [ "$1" = -Tf ]; then "$RELEASE_TEST_REAL_NODE" -e 'require("fs").renameSync(process.argv[1],process.argv[2])' "$2" "$3"; else command mv "$@"; fi; }
 `;
- const result=spawnSync('bash',['-s','--','candidate',channel,incoming],{input:isolated+prefix,encoding:'utf8',env:{...process.env,RELEASE_TEST_BASE:base,RELEASE_TEST_NODE:process.execPath,RELEASE_TEST_TRACE:trace,RELEASE_TEST_HELPER:helper}});
+
+ const result=spawnSync('bash',['-s','--','20261213T120000Z-123456abcdef',incoming,'archive-fixture'],{input:isolated+prefix,encoding:'utf8',env:{...process.env,RELEASE_TEST_BASE:base,RELEASE_TEST_NODE:node,RELEASE_TEST_REAL_NODE:process.execPath,RELEASE_TEST_TRACE:trace,RELEASE_TEST_CANDIDATE:candidate,RELEASE_TEST_FAIL_HEALTH:String(failHealth)}});
  return{result,trace:readFileSync(trace,'utf8'),base,deployed};
 }
 
-describe('Deploy script mutation boundary',()=>{
- it.each(['0.18.18','0.19.1'])('rejects %s under the lock before private/data/service changes',incoming=>{
+describe('Vox deployment mutation boundary',()=>{
+ it.each(['0.19.11','0.19.13','0.20.4'])('rejects %s under the lock before private/data/service changes',incoming=>{
   const {result,trace,base,deployed}=runRemotePrefix(incoming);
   expect(result.status).toBe(1);expect(result.stderr).toContain('strictly newer');
   expect(trace).toBe('locked\nextracted\n');
-  expect(existsSync(join(base,'private'))).toBe(false);expect(existsSync(join(base,'data'))).toBe(false);
+  expect(readFileSync(join(base,'private','oidc-client.json'),'utf8')).toBe('private-fixture');
+  expect(readFileSync(join(base,'data','develop-source','owner-edit'),'utf8')).toBe('preserved-owner-edit');
   expect(readlinkSync(join(base,'develop'))).toBe(deployed);
-  expect(JSON.parse(readFileSync(join(deployed,'release.json'),'utf8')).version).toBe('0.19.1');
+  expect(JSON.parse(readFileSync(join(deployed,'release.json'),'utf8')).version).toBe('0.20.4');
  });
- it('allows the newer release to reach setup after the gate',()=>{
-  const {result,trace}=runRemotePrefix('0.19.2');expect(result.status).toBe(0);
-  expect(trace).toContain('active-install');expect(result.stdout).toContain('0.19.1 -> 0.19.2');
+ it('allows a reconciled newer release past the gate',()=>{
+  const {result,trace}=runRemotePrefix('0.20.5');expect(result.status).toBe(0);
+  expect(trace).toBe('locked\nextracted\n');expect(result.stdout).toContain('0.20.4 -> 0.20.5');
  });
- it('keeps the explicit bootstrap path independent of the Develop version gate',()=>{
-  const {result,trace}=runRemotePrefix('0.18.18','bootstrap');expect(result.status).toBe(0);
-  expect(trace).toContain('active-install');expect(result.stdout).not.toContain('version gate');
+ it('switches only Develop and leaves private configuration and production untouched',()=>{
+  const {result,base,deployed,trace}=runRemotePrefix('0.20.5',true);
+  expect(result.status,result.stderr).toBe(0);
+  expect(readlinkSync(join(base,'current'))).toBe(deployed);
+  expect(readlinkSync(join(base,'develop'))).toBe(join(base,'releases','20261213T120000Z-123456abcdef'));
+  expect(readFileSync(join(base,'data','develop-source','owner-edit'),'utf8')).toBe('candidate-data');
+  expect(readFileSync(join(base,'private','oidc-client.json'),'utf8')).toBe('private-fixture');
+  expect(trace).toContain('sudo: -n systemctl stop sloyui-develop');
+  expect(trace).not.toContain('sloyui-admin');
+ });
+ it('restores Develop pointer and owner data when candidate health fails',()=>{
+  const {result,base,deployed,trace}=runRemotePrefix('0.20.5',true,true);
+  expect(result.status).toBe(1);
+  expect(readlinkSync(join(base,'develop'))).toBe(deployed);
+  expect(readlinkSync(join(base,'current'))).toBe(deployed);
+  expect(readFileSync(join(base,'data','develop-source','owner-edit'),'utf8')).toBe('preserved-owner-edit');
+  expect(readFileSync(join(base,'private','sloyui-develop.env'),'utf8')).toBe('private-fixture');
+  expect(trace.match(/sudo: -n systemctl restart sloyui-develop/g)).toHaveLength(2);
+ });
+ it('rejects bootstrap before packaging or network actions',()=>{
+  const result=spawnSync('bash',['scripts/deploy-devos.sh','local','bootstrap'],{encoding:'utf8'});
+  expect(result.status).toBe(1);expect(result.stderr).toContain('infrastructure is managed separately');
  });
 });
