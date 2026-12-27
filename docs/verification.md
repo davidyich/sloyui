@@ -1,5 +1,12 @@
 # Verification — Sloy UI
 
+## Table columns, inline editing and usage overview — 2026-12-27
+
+- Chromium exercised project column resizing with pointer and keyboard input, Escape, pointer cancellation, reset and restored widths. Checked sticky rows and columns, summary geometry, scrolling and short or empty data in both themes, including a narrow viewport with CSS zoom.
+- Inline Markdown checks compared the left edge of text, headings and the drop marker with the surrounding heading. Repeated menu opening and dismissal, edited empty text, checked drag cancellation and tested CSS zoom at 200%. The menu stays within the viewport. Touch checks used emulation.
+- Switched periods repeatedly in the usage example at 320 and 1000 CSS pixels. Verified the meter, over-limit message, stable header position and absence of horizontal page overflow.
+- These checks used Chromium with synthetic data. Physical touch devices, other engines and browser-level page zoom were outside this check.
+
 ## Consolidation and Workspace panels 0.19.11 — 2026-10-31
 
 - Task #67 collects the completed 0.19.8–0.19.10 work on top of main `413c4a8`: stable Palette Lab loading geometry, environment/radius/border cleanup, and direct catalogue scheme/focus controls with publication in site administration. The current source includes all changed Palette Lab authoring files from the separate 0.19.9 checkout byte-for-byte before this correction; Toast/ToastStack sources match the d153 delivery. The original current source is preserved in ignored `artifacts/workspace-release-20261031/`.

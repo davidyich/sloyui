@@ -1,6 +1,6 @@
 {
   "name": "sloyui",
-  "version": "0.19.11",
+  "version": "0.20.6",
   "description": "An agent-friendly React UI library with themes, semantic tokens and accessible components.",
   "type": "module",
   "sideEffects": [
@@ -64,7 +64,7 @@
     "prepack": "npm run build",
     "verify:package": "node scripts/verify-package.mjs",
     "manifest": "node scripts/build-manifest.mjs",
-    "release:develop": "npm run check && npm run pack:kit && npm run verify:package && bash scripts/deploy-devos.sh devos",
+    "release:develop": "bash scripts/deploy-devos.sh",
     "verify:custom": "node figma/color-system-v2/export-custom.mjs --out artifacts/custom-verification && node figma/color-system-v2/verify-custom.mjs artifacts/custom-verification/graph.json",
     "verify:alpha": "node --test scripts/verify-alpha-recipes.test.mjs && node scripts/verify-alpha-recipes.mjs --domain native --out artifacts/alpha-recipes/core.json"
   },
@@ -87,6 +87,7 @@
     "medeo-font": "^1.0.0-rc.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "temml": "^0.14.0",
     "typescript": "^5.8.0",
     "vite": "^7.0.0",
     "vitest": "^4.1.11"

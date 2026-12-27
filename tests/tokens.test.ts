@@ -93,7 +93,11 @@ describe('Canonical full palette graph',()=>{
     expect(resolve('Semantic/surface/current',mode,[],scheme)).toEqual(canonicalColor('Theme/surface/bg',theme,surface,scheme).value);
    }
    const standard=resolve('Semantic/surface/current',mode,[],'Standard'),dimmed=resolve('Semantic/surface/current',mode,[],'Dimmed');
-   if(theme==='Dark'||surface==='Canvas')expect(dimmed,`${theme}/${surface} has an authored scheme background`).not.toEqual(standard);
+   if(theme==='Dark')expect(dimmed,`${theme}/${surface} has an authored scheme background`).not.toEqual(standard);
+   else if(surface==='Canvas'){
+    expect(dimmed,'Light Workspace schemes share the Codex surface-under step').toEqual(standard);
+    expect((dimmed as RGB).components.map(channel=>Math.round(channel*255))).toEqual([246,246,246]);
+   }
    else if(surface==='Raised'||surface==='Floating')expect(dimmed,`${theme}/${surface} preserves the shared light endpoint`).toEqual(standard);
   }
   // A full scheme changes Shell directly; swapping Workspace/Content cannot

@@ -2,6 +2,71 @@
   "schemaVersion": 1,
   "kit": [
     {
+      "version": "0.20.6",
+      "date": "2026-12-27",
+      "summary": "Adds resizable table columns, inline block editing and a usage overview example."
+    },
+    {
+      "version": "0.20.5",
+      "date": "2026-12-24",
+      "summary": "Adds private point and area feedback with a choice of project for catalogue administrators."
+    },
+    {
+      "version": "0.20.4",
+      "date": "2026-11-26",
+      "summary": "Opens editor block action menus to the right of their handles."
+    },
+    {
+      "version": "0.20.3",
+      "date": "2026-11-05",
+      "summary": "Matches the contextual block handle, empty-line insertion and block-specific menus to Quiet.md."
+    },
+    {
+      "version": "0.20.2",
+      "date": "2026-11-05",
+      "summary": "Refines Markdown context menus, combined color and paragraph controls, fixed note titles, block glyphs and the file editing example."
+    },
+    {
+      "version": "0.20.1",
+      "date": "2026-11-05",
+      "summary": "Adds document covers, heading navigation, find and replace, editable code highlighting and callout emoji selection. Escape closes the deepest pointer-open menu level."
+    },
+    {
+      "version": "0.20.0",
+      "date": "2026-11-05",
+      "summary": "Adds editable Markdown assets, structured and time-based blocks, portable rich block metadata and a cascading block menu with optional style labels."
+    },
+    {
+      "version": "0.19.17",
+      "date": "2026-11-05",
+      "summary": "Synchronizes ParameterSlider rendered values, fill and native range when switching from continuous movement to a numeric step; Playground snaps its value when movement mode or step changes."
+    },
+    {
+      "version": "0.19.16",
+      "date": "2026-11-05",
+      "summary": "Keeps nested text/icon parameter values transparent through hover, press and focus so the full inspector row owns one paint; translates continuous movement and documents its slider API."
+    },
+    {
+      "version": "0.19.15",
+      "date": "2026-11-05",
+      "summary": "Removes a late catalogue CSS override so logo navigation actions retain the intended lighter local neutral fill in Dark Dimmed."
+    },
+    {
+      "version": "0.19.14",
+      "date": "2026-11-05",
+      "summary": "Refines administration spacing and release scrolling, restores local Invert reactions and inherited panel/chart paints, fixes continuous sidebar collapse and Dimmed navigation fills, and adds continuous ParameterSlider movement with centered optional ticks."
+    },
+    {
+      "version": "0.19.13",
+      "date": "2026-10-31",
+      "summary": "Makes the navigation/main separator visibly distinct and animates both directions of the right component sidebar with shared presence and reduced motion."
+    },
+    {
+      "version": "0.19.12",
+      "date": "2026-10-31",
+      "summary": "Groups color and surface pages in Foundations, localizes documentation navigation with shared hover motion, corrects Light Dimmed Workspace from Codex source, and completes semantic surface boundaries."
+    },
+    {
       "version": "0.19.11",
       "date": "2026-10-31",
       "summary": "Uses Workspace for Palette Lab navigation and inspector panels and consolidates the latest loading, environment and catalogue appearance changes."
@@ -2200,8 +2265,14 @@
     },
     "cp-052": {
       "name": "SidebarPanel",
-      "version": "0.12.5",
+      "version": "0.12.6",
       "entries": [
+        {
+          "version": "0.12.6",
+          "kitVersion": "0.19.14",
+          "date": "2026-11-05",
+          "summary": "Inherits its parent surface by default, including Invert; explicit surface overrides remain available."
+        },
         {
           "version": "0.12.5",
           "kitVersion": "0.18.15",
@@ -2506,8 +2577,14 @@
     },
     "cp-063": {
       "name": "TreeView",
-      "version": "0.12.6",
+      "version": "0.12.7",
       "entries": [
+        {
+          "version": "0.12.7",
+          "kitVersion": "0.19.14",
+          "date": "2026-11-05",
+          "summary": "Coordinates row height with density and animates the complete row footprint, including leading/trailing margins, to prevent collapse removal jumps."
+        },
         {
           "version": "0.12.6",
           "kitVersion": "0.18.13",
@@ -2866,8 +2943,14 @@
     },
     "cp-069": {
       "name": "RadioGroup",
-      "version": "0.12.6",
+      "version": "0.12.7",
       "entries": [
+        {
+          "version": "0.12.7",
+          "kitVersion": "0.19.14",
+          "date": "2026-11-05",
+          "summary": "Unchecked hover and pressed paints follow local control roles; cards preserve the parent block backing, including both Invert polarities."
+        },
         {
           "version": "0.12.6",
           "kitVersion": "0.18.13",
@@ -2926,8 +3009,14 @@
     },
     "cp-070": {
       "name": "ColorPicker",
-      "version": "0.12.4",
+      "version": "0.12.5",
       "entries": [
+        {
+          "version": "0.12.5",
+          "kitVersion": "0.19.14",
+          "date": "2026-11-05",
+          "summary": "Alpha checker and swatch hover backings use the current local surface instead of absolute Content/Overlay colors."
+        },
         {
           "version": "0.12.4",
           "kitVersion": "0.18.13",
@@ -3052,8 +3141,44 @@
     },
     "cp-073": {
       "name": "RichTextEditor",
-      "version": "0.12.6",
+      "version": "0.13.5",
       "entries": [
+        {
+          "version": "0.13.5",
+          "kitVersion": "0.20.6",
+          "date": "2026-12-27",
+          "summary": "Opt-in inline layout aligns first-level text with the surrounding column and places the block handle in its leading gutter."
+        },
+        {
+          "version": "0.13.4",
+          "kitVersion": "0.20.4",
+          "date": "2026-11-26",
+          "summary": "Positions the block action menu beside the handle with viewport-aware placement."
+        },
+        {
+          "version": "0.13.3",
+          "kitVersion": "0.20.3",
+          "date": "2026-11-05",
+          "summary": "Shows one contextual block handle, combines the optional type glyph and grip, inserts in place from empty lines, and adapts actions to the block type."
+        },
+        {
+          "version": "0.13.2",
+          "kitVersion": "0.20.2",
+          "date": "2026-11-05",
+          "summary": "Pins the first root H1 during reordering, shows an optional colored type glyph, and groups selection and block colors, alignment, indentation and formatting into compact panels."
+        },
+        {
+          "version": "0.13.1",
+          "kitVersion": "0.20.1",
+          "date": "2026-11-05",
+          "summary": "Adds document covers, heading navigation, find and replace, editable code highlighting and callout emoji selection. Escape closes the deepest pointer-open menu level."
+        },
+        {
+          "version": "0.13.0",
+          "kitVersion": "0.20.0",
+          "date": "2026-11-05",
+          "summary": "Adds editable Markdown assets, structured and time-based blocks, portable rich block metadata and a cascading block menu with optional style labels."
+        },
         {
           "version": "0.12.6",
           "kitVersion": "0.18.15",
@@ -3112,8 +3237,14 @@
     },
     "cp-074": {
       "name": "DataTable",
-      "version": "0.12.2",
+      "version": "0.12.3",
       "entries": [
+        {
+          "version": "0.12.3",
+          "kitVersion": "0.20.6",
+          "date": "2026-12-27",
+          "summary": "Opt-in column resizing adds live pointer previews, keyboard adjustment, cancellation, reset, and a consumer-owned width map."
+        },
         {
           "version": "0.12.2",
           "kitVersion": "0.18.13",
@@ -3423,8 +3554,14 @@
     },
     "cp-086": {
       "name": "Streamgraph",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "entries": [
+        {
+          "version": "0.12.2",
+          "kitVersion": "0.19.14",
+          "date": "2026-11-05",
+          "summary": "Separators and active-point backing inherit the current surface, including Invert."
+        },
         {
           "version": "0.12.1",
           "kitVersion": "0.17.0",
@@ -3441,8 +3578,14 @@
     },
     "cp-087": {
       "name": "BrushChart",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "entries": [
+        {
+          "version": "0.12.2",
+          "kitVersion": "0.19.14",
+          "date": "2026-11-05",
+          "summary": "Overview backing and range-handle edges inherit the current surface, including Invert."
+        },
         {
           "version": "0.12.1",
           "kitVersion": "0.17.0",
@@ -3459,8 +3602,14 @@
     },
     "cp-088": {
       "name": "WaffleChart",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "entries": [
+        {
+          "version": "0.12.2",
+          "kitVersion": "0.19.14",
+          "date": "2026-11-05",
+          "summary": "Empty cells inherit the current surface, including Invert."
+        },
         {
           "version": "0.12.1",
           "kitVersion": "0.17.0",
@@ -3495,8 +3644,14 @@
     },
     "cp-090": {
       "name": "Sparkline",
-      "version": "0.12.0",
+      "version": "0.12.1",
       "entries": [
+        {
+          "version": "0.12.1",
+          "kitVersion": "0.19.14",
+          "date": "2026-11-05",
+          "summary": "Active-point backing follows the current surface, including Invert."
+        },
         {
           "version": "0.12.0",
           "kitVersion": "0.12.0",
@@ -3554,8 +3709,14 @@
     },
     "cp-095": {
       "name": "Treemap",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "entries": [
+        {
+          "version": "0.12.2",
+          "kitVersion": "0.19.14",
+          "date": "2026-11-05",
+          "summary": "Tile separator strokes inherit the current surface, including Invert."
+        },
         {
           "version": "0.12.1",
           "kitVersion": "0.17.0",
@@ -3776,8 +3937,44 @@
     },
     "cp-102": {
       "name": "MarkdownEditorV2",
-      "version": "0.12.2",
+      "version": "0.13.5",
       "entries": [
+        {
+          "version": "0.13.5",
+          "kitVersion": "0.20.6",
+          "date": "2026-12-27",
+          "summary": "Opt-in inline layout aligns first-level text with the surrounding column and places the block handle in its leading gutter."
+        },
+        {
+          "version": "0.13.4",
+          "kitVersion": "0.20.4",
+          "date": "2026-11-26",
+          "summary": "Positions the block action menu beside the handle with viewport-aware placement."
+        },
+        {
+          "version": "0.13.3",
+          "kitVersion": "0.20.3",
+          "date": "2026-11-05",
+          "summary": "Uses the contextual block grip, empty-paragraph picker and block actions from RichTextEditor."
+        },
+        {
+          "version": "0.13.2",
+          "kitVersion": "0.20.2",
+          "date": "2026-11-05",
+          "summary": "Uses the shared selection palette, paragraph controls, concentric selection toolbar and document title behavior."
+        },
+        {
+          "version": "0.13.1",
+          "kitVersion": "0.20.1",
+          "date": "2026-11-05",
+          "summary": "Adds document covers, heading navigation, find and replace, editable code highlighting and callout emoji selection. Escape closes the deepest pointer-open menu level."
+        },
+        {
+          "version": "0.13.0",
+          "kitVersion": "0.20.0",
+          "date": "2026-11-05",
+          "summary": "Shares the file-capable Markdown adapter and editor block views, including rich images, timers, tables and nested menus."
+        },
         {
           "version": "0.12.2",
           "kitVersion": "0.18.13",
@@ -3902,8 +4099,20 @@
     },
     "cp-105": {
       "name": "ParameterSlider",
-      "version": "1.0.9",
+      "version": "1.0.11",
       "entries": [
+        {
+          "version": "1.0.11",
+          "kitVersion": "0.19.17",
+          "date": "2026-11-05",
+          "summary": "Synchronizes ParameterSlider rendered values, fill and native range when switching from continuous movement to a numeric step; Playground snaps its value when movement mode or step changes."
+        },
+        {
+          "version": "1.0.10",
+          "kitVersion": "0.19.14",
+          "date": "2026-11-05",
+          "summary": "Centers step marks on the handle axis and accepts step='any' for continuous pointer/native range movement without ticks; numeric step and optional marks remain available in Playground."
+        },
         {
           "version": "1.0.9",
           "kitVersion": "0.18.13",
@@ -4007,6 +4216,48 @@
       ],
       "name": "OTPInput",
       "version": "1.0.0"
+    },
+    "cp-108": {
+      "name": "CascadingMenu",
+      "entries": [
+        {
+          "version": "0.2.3",
+          "kitVersion": "0.20.6",
+          "date": "2026-12-27",
+          "summary": "Keeps root and nested menus aligned and within the viewport when their portal has CSS zoom."
+        },
+        {
+          "version": "0.2.2",
+          "kitVersion": "0.20.4",
+          "date": "2026-11-26",
+          "summary": "Fits side-anchored root menus into the available horizontal space without covering their triggers."
+        },
+        {
+          "version": "0.2.1",
+          "kitVersion": "0.20.3",
+          "date": "2026-11-05",
+          "summary": "Supports side placement and configurable trigger clearance, and constrains tall root menus to their available space."
+        },
+        {
+          "version": "0.2.0",
+          "kitVersion": "0.20.2",
+          "date": "2026-11-05",
+          "summary": "Adds labeled swatch and icon groups, independent checks, persistent actions, spaced rows and visibly separated nested menus."
+        },
+        {
+          "version": "0.1.1",
+          "kitVersion": "0.20.1",
+          "date": "2026-11-05",
+          "summary": "Closes the deepest visible level first on Escape or ArrowLeft after pointer and keyboard navigation."
+        },
+        {
+          "version": "0.1.0",
+          "kitVersion": "0.20.0",
+          "date": "2026-11-05",
+          "summary": "Adds independent pointer- and keyboard-accessible menu levels with anchor or context-point positioning and optional glass backing."
+        }
+      ],
+      "version": "0.2.3"
     }
   }
 }

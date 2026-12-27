@@ -18,3 +18,9 @@ Visual references include Capacities by Capacities Labs; Sloy UI is not affiliat
 [beUI](https://beui.dev/) informed CodeBlock composition, BottomSheet, FileTree, PreviewRail, selection and navigation. Existing implementation records describe local React/CSS implementations without importing beUI source, Shiki or Motion. This credits a design/composition reference and does not assert a license to beUI assets or source.
 
 [shadcn/ui Resizable](https://ui.shadcn.com/docs/components/resizable), [shadcn.io Scroll Fade](https://www.shadcn.io/components/visual-effects/scroll-fade) and [Kobra Toast](https://kobra.systems/components/toast) are interaction/API references. Their registry components and resizing/animation dependencies are not installed. shadcn/ui's MIT license must not be assumed to cover unrelated registries, shadcn.io or Kobra. Future source imports require verified licenses and notices.
+
+## Markdown editor
+
+Quiet.md by s1dashu (MIT, revision `e53b14237f13c0c374dae7478412c3e0319204de`) provided the block interaction reference. Sloy UI implements these interactions in React. See [the upstream editor](https://github.com/s1dashu/quiet-md/tree/e53b14237f13c0c374dae7478412c3e0319204de/src/editor) and `licenses/quiet-md-MIT.txt`. Contextual block handles and their menus also follow the [editor overlay source at 52afb284](https://github.com/s1dashu/quiet-md/blob/52afb284d7132dba1a1efb2944a456aaed9d44f3/src/editor/overlays.rs).
+
+Temml converts LaTeX to browser MathML. Its complete license and bundled notices are in `licenses/temml-MIT.txt`. [Temml](https://github.com/ronkok/Temml)

@@ -258,13 +258,13 @@ export interface SidebarPanelProps extends HTMLAttributes<HTMLElement> {
   footer?: ReactNode;
   footerAlign?: 'start' | 'center' | 'end' | 'stretch';
   width?: CSSProperties['width'];
-  surface?: Surface;
+  surface?: Surface | 'inherit';
 }
-export function SidebarPanel({ label, header, footer, footerAlign = 'start', width, surface = 'canvas', className, children, style, ...props }: SidebarPanelProps) {
+export function SidebarPanel({ label, header, footer, footerAlign = 'start', width, surface = 'inherit', className, children, style, ...props }: SidebarPanelProps) {
   const t = useTranslate();
 
   const hoverRoot = useRef<HTMLDivElement>(null);
-  return <aside aria-label={label} className={cx('cap-sidebar-panel', className)} data-surface={surface} style={{ ...style, ...(width !== undefined ? { width } : {}) }} {...props}>
+  return <aside aria-label={label} className={cx('cap-sidebar-panel', className)} data-surface={surface === 'inherit' ? undefined : surface} style={{ ...style, ...(width !== undefined ? { width } : {}) }} {...props}>
     {header && <div className="cap-sidebar-panel-header">{header}</div>}
     <ScrollArea label={`${label}${t(": содержимое", ": content")}`} className="cap-sidebar-panel-scroll" contentClassName="cap-sidebar-panel-content"><div ref={hoverRoot} className="cap-sidebar-panel-items cap-shared-hover"><MovingHighlight root={hoverRoot} hover target=".cap-sidebar-item:not(:disabled),.cap-accordion[data-variant=navigation] > summary"/>{children}</div></ScrollArea>
     {footer && <div className="cap-sidebar-panel-footer" data-align={footerAlign}>{footer}</div>}

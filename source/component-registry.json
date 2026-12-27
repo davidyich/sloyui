@@ -1131,6 +1131,16 @@
       ],
       "primaryGroup": "fields",
       "introduced": "0.19.0"
+    },
+    "CascadingMenu": {
+      "id": "cp-108",
+      "status": "needs-review",
+      "groups": [
+        "actions",
+        "overlays"
+      ],
+      "primaryGroup": "overlays",
+      "introduced": "0.19.15"
     }
   }
 }

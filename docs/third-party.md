@@ -58,3 +58,7 @@ The following local components used the credited Arc revision as code or interac
 | AnimatedCounter | [animated-counter.tsx](https://github.com/kuratlielia/arc-library/blob/439ed0ddc86d39babcfe97738f633fb361a892a5/registry/components/animated-counter/animated-counter.tsx) |
 | Ridgeline | [ridgeline.tsx](https://github.com/kuratlielia/arc-library/blob/439ed0ddc86d39babcfe97738f633fb361a892a5/registry/components/ridgeline/ridgeline.tsx) |
 | Treemap | [treemap.tsx](https://github.com/kuratlielia/arc-library/blob/439ed0ddc86d39babcfe97738f633fb361a892a5/registry/components/treemap/treemap.tsx) |
+
+## Markdown editing
+
+The editor uses Quiet.md's block menu and editing behavior as a reference at revision `e53b14237f13c0c374dae7478412c3e0319204de`. Temml is bundled for LaTeX-to-MathML rendering. The distribution includes both notices under `licenses/`.

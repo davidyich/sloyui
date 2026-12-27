@@ -14,15 +14,16 @@ try {
   execFileSync('tar', ['-xzf', tarball, '--strip-components=1', '-C', target]);
   for (const name of ['react', 'react-dom', '@types']) await symlink(join(root, 'node_modules', name), join(temp, 'node_modules', name));
   await writeFile(join(temp, 'package.json'), '{"type":"module"}');
-  const examples = ['ProjectBoard', 'WorkspaceV2', 'IntegratedWorkspace', 'CalendarSchedule'];
+  const examples = ['ProjectBoard', 'WorkspaceV2', 'IntegratedWorkspace', 'CalendarSchedule', 'UsageOverview'];
   for (const example of examples) await copyFile(join(target, `examples/${example}.tsx`), join(temp, `${example}.tsx`));
+  for (const file of ['usage.ts', 'usage-overview.css']) await copyFile(join(target, 'examples', file), join(temp, file));
   const packedPackage = JSON.parse(await readFile(join(target, 'package.json'), 'utf8'));
   if (packedPackage.name !== 'sloyui' || packedPackage.version !== version || packedPackage.license !== 'MIT') throw new Error('Public package identity or license is inconsistent');
   if (Object.keys(packedPackage.dependencies ?? {}).length) throw new Error('The package must not add runtime dependencies');
   const entries = execFileSync('tar', ['-tzf', tarball], {encoding:'utf8'}).trim().split('\n');
   const forbidden = /(?:^|\/)(?:versions|artifacts|node_modules|instructions)\/|source-tokens\.css|(?:colors-(?:light|dark)|(?:light|dark)-css|loaded-stylesheets|token-rules)\.json|(?:^|\/)\.env(?:\.|$)/;
   if (entries.some(path => forbidden.test(path))) throw new Error('Package contains private, captured or historical material');
-  for (const path of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/third-party.md', 'licenses/lucide-ISC-MIT.txt', 'licenses/inter-OFL-1.1.txt', 'licenses/overpass-mono-OFL-1.1.txt', 'licenses/arc-library-MIT.txt', 'licenses/react-MIT.txt', 'licenses/react-dom-MIT.txt']) {
+  for (const path of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/third-party.md', 'licenses/temml-MIT.txt', 'licenses/quiet-md-MIT.txt', 'licenses/lucide-ISC-MIT.txt', 'licenses/inter-OFL-1.1.txt', 'licenses/overpass-mono-OFL-1.1.txt', 'licenses/arc-library-MIT.txt', 'licenses/react-MIT.txt', 'licenses/react-dom-MIT.txt']) {
     if ((await readFile(join(target,path),'utf8')).length < 200) throw new Error('Missing or incomplete notice: '+path);
   }
   const packedGraph = JSON.parse(await readFile(join(target, 'dist/tokens/runtime-v4.json'), 'utf8'));
@@ -45,7 +46,7 @@ import {
   ContentCard, ContentLayout, ResizableCard, ResizablePanelGroup, ResizablePanel, ResizableHandle, DataTable, Dialog, Field, FileCard, FloatingField, FileTree, Input, OTPInput, KanbanBoard, KanbanColumn, LocaleProvider, ScrollArea, useLocale, useTranslate,
   Popover, PopupSelect, PreviewRail, MarkdownEditorV2, Tabs, RichTextEditor, Slider, StatusBar, Toast, ToastStack,
   markdownToRichText, richTextToMarkdown, preserveMarkdownSourceEdit,
-  type OTPInputProps, type Surface, type MarkdownEditorV2Props, type TabsProps, type ButtonGroupProps, type KanbanBoardProps, type KanbanColumnProps, type DataTableProps, type DataTableColumn,
+  type OTPInputProps, type Surface, type MarkdownEditorV2Props, type TabsProps, type ButtonGroupProps, type KanbanBoardProps, type KanbanColumnProps, type DataTableProps, type DataTableColumn, type DataTableColumnResize, type DataTableColumnWidths,
   type BottomSheetProps, type ChipProps, type Color, type ContentLayoutProps,
   type FeedbackStyleProps, type FileTreeNode, type PreviewRailItem, type Size,
   type SliderProps, type ToastStackItem, type Locale, type ScrollAreaProps, type ScrollFadeDirection, type ScrollFadeSize,
@@ -79,13 +80,15 @@ const group = { label: 'Archive workspace', layout: [30, 70], onLayoutChange: (s
 const panel = { label: 'Outline', defaultSize: 30, minSize: 10, maxSize: 60, surface: 'canvas' } satisfies ResizablePanelProps;
 const handle = { withHandle: true, label: 'Resize outline', disabled: false } satisfies ResizableHandleProps;
 const editor = { label: 'Markdown note', value: document, onValueChange: (next: typeof document) => { const source: string = richTextToMarkdown(next); void source; }, showToolbar: true, toolbarSize: 'sm' } satisfies RichTextEditorProps;
-const markdownV2 = { label: 'Context note', value: markdown, onValueChange: (source: string) => { void source; }, toolbarSize: 'xs' } satisfies MarkdownEditorV2Props;
+const markdownV2 = { label: 'Context note', value: markdown, onValueChange: (source: string) => { void source; }, toolbarSize: 'xs', layout: 'inline' } satisfies MarkdownEditorV2Props;
 const workspaceTabs = { label: 'Workspace tabs', variant: 'workspace', value: 'note', onValueChange: (value: string) => { void value; }, items: [{ value: 'note', label: 'Note', icon: 'page', content: <p>Note body</p> }], trailing: <Button>Add tab</Button> } satisfies TabsProps;
 const framedGroup = { label: 'Actions', appearance: 'framed', size: 'sm' } satisfies ButtonGroupProps;
 const dragBoard = { label: 'Archive board', columns: [{ id: 'todo', title: 'Todo' }], items: [{ id: 'task', columnId: 'todo', title: 'Task' }], dragActivation: 'card', onMove: (id: string, columnId: string, index: number) => { void id; void columnId; void index; }, renderCard: (item, context) => <ContentCard title={item.title} actions={<span>{context.menuItems.length}</span>}/> } satisfies KanbanBoardProps;
 const framedColumn = { title: 'Active', variant: 'framed', icon: 'folder', footer: <Button>Add task</Button> } satisfies KanbanColumnProps;
-const pinnedColumns = [{ id: 'title', header: 'Title', value: (row: typeof rows[number]) => row.title, width: 180, pin: 'left', footer: (all: readonly typeof rows[number][]) => all.length }, { id: 'id', header: 'ID', value: (row: typeof rows[number]) => row.id, pin: 'right', footer: 'Archive total' }] satisfies DataTableColumn<typeof rows[number]>[];
-const pinnedTable = { label: 'Pinned rows', rows, columns: pinnedColumns, rowId: (row: typeof rows[number]) => row.id, maxHeight: 240, minWidth: 720, stickyHeader: true, pinnedRows: { top: ['task'], bottom: [] }, selectable: true, pinSelection: false } satisfies DataTableProps<typeof rows[number]>;
+const titleResize: DataTableColumnResize = { minWidth: 120, maxWidth: 300 };
+const savedWidths: DataTableColumnWidths = { title: 200 };
+const pinnedColumns = [{ id: 'title', header: 'Title', value: (row: typeof rows[number]) => row.title, width: 180, resize: titleResize, pin: 'left', footer: (all: readonly typeof rows[number][]) => all.length }, { id: 'id', header: 'ID', value: (row: typeof rows[number]) => row.id, pin: 'right', footer: 'Archive total' }] satisfies DataTableColumn<typeof rows[number]>[];
+const pinnedTable = { label: 'Pinned rows', rows, columns: pinnedColumns, rowId: (row: typeof rows[number]) => row.id, columnWidths: savedWidths, onColumnWidthsChange: (widths: DataTableColumnWidths) => { void widths; }, maxHeight: 240, minWidth: 720, stickyHeader: true, pinnedRows: { top: ['task'], bottom: [] }, selectable: true, pinSelection: false } satisfies DataTableProps<typeof rows[number]>;
 function LocaleProbe() { const current: Locale = useLocale(), t = useTranslate(); return <span data-locale={current}>{t('Локализовано', 'Localized')}</span>; }
 
 export const demo = <Dialog size="xl" open={false} onOpenChange={() => {}} title="Test"><Field label="Title">{props => <Input {...props} size={size}/>}</Field><Button variant="outline" size={size}>{color}</Button></Dialog>;
@@ -127,14 +130,14 @@ void preserved;
   const markdownBridgeExports = ['markdownToRichText', 'richTextToMarkdown', 'preserveMarkdownSourceEdit'];
   await writeFile(join(temp, 'render.mjs'), String.raw`
 import React from 'react';
-import { renderToString } from 'react-dom/server';
+import { renderToString, renderToReadableStream } from 'react-dom/server';
 import { fileURLToPath } from 'node:url';
 import { resolve, sep } from 'node:path';
 import {
   Alert, AnnouncementBar, BarChart, BottomSheet, Button, ButtonGroup, CardStack, Chip, ColorPicker,
   ComboBox, PopupSelect, ContentCard, ContentLayout, ResizableCard, ResizablePanelGroup, ResizablePanel, ResizableHandle, DataTable, DailyHeader, FileCard, FloatingField, FileTree, HoverPanel, KanbanColumn, LocaleProvider, ScrollArea, useLocale, useTranslate,
   LineChart, MultiSelect, NavigationMenu, NumberField, OTPInput, PreviewRail, RadioGroup,
-  MarkdownEditorV2, Tabs, RichTextEditor, Slider, StatusBar, TagInput, Toast, ToastStack, TreeView, ValueScrubber,
+  CascadingMenu, MarkdownRichTextEditor, MarkdownEditorV2, Tabs, RichTextEditor, Slider, StatusBar, TagInput, Toast, ToastStack, TreeView, ValueScrubber,
   markdownToRichText, richTextToMarkdown, preserveMarkdownSourceEdit,
 } from 'sloyui';
 const packageEntry = fileURLToPath(import.meta.resolve('sloyui'));
@@ -221,6 +224,10 @@ const english = renderToString(node(LocaleProvider,{locale:'en'},
 for (const marker of ['data-locale="en"','Localized','>Previous<','>Next<','>Undo<','Не переводить этот текст','Donnerstag','Week','cap-rich-editor-tools','Archive note: formatting','aria-label="New block"','cap-resizable-group','cap-resizable-panel','cap-resizable-handle','aria-label="Resize panels"','data-with-handle="true"','data-orientation="vertical"','cap-scroll-viewport','data-fade="end"','--cap-scroll-fade-size:24px']) {
   if (!english.includes(marker)) throw Error('Localized compound SSR contract missing '+marker);
 }
+const formula = await renderToReadableStream(node(MarkdownRichTextEditor, { label:'Math', readOnly:true, value:'$$\n\\frac{1}{2}\n$$', onValueChange:noop }));
+await formula.allReady;
+if (!(await new Response(formula).text()).includes('<mfrac>')) throw Error('Packed lazy formula module failed to render a fraction');
+if (renderToString(node(CascadingMenu, { open:false, onOpenChange:noop, items:[], label:'Closed menu', anchorRef:{current:null} })).includes('role="menu"')) throw Error('A closed cascading menu rendered its panel');
 console.log('Archive dist SSR, localization, compound resize, optional toolbar and Markdown bridge passed, including closed BottomSheet');
 `);
   execFileSync(process.execPath, [join(temp, 'render.mjs')], { stdio: 'pipe' });
@@ -232,7 +239,9 @@ console.log('Archive dist SSR, localization, compound resize, optional toolbar a
   const archivedCharts = Object.entries(manifest.components).filter(([,record]) => record.primaryGroup === 'charts');
   if (archivedCharts.length !== 12 || archivedCharts.some(([name,record]) => record.status !== 'archived' || record.catalogueRoute !== '#' + name)) throw new Error('Chart archive metadata missing');
   const packed = await build({ stdin: { contents: "export { Button } from 'sloyui';", resolveDir: temp }, bundle: true, write: false, minify: true, format: 'esm', external: ['react','react-dom','react/jsx-runtime'] });
-  const report = { package: manifest.package, componentCount: manifest.componentCount, isolatedArchiveConsumer: true, nodeNextTypes: true, exampleTypecheck: examples, serverRenderImport: true, serverRenderedExports, markdownBridgeExports, closedBottomSheet: true, packageEntryInsideArchiveDist: true, verticalContentLayout: true, sliderNumericCallbacks: true, feedbackStyleApi: true, localeProviderEnglish: true, defaultLocaleRussian: true, explicitIntlOverride: true, localeHooks: ['useLocale','useTranslate'], compoundResizablePanels: true, scrollFadeApi: true, richToolbarOptIn: true, markdownEditorV2ControlledSource: true, markdownExtensionsTableColorRoundtrip: true, workspaceTabsIconTrailing: true, framedButtonGroup: true, fileCardIndependentActions: true, floatingFieldCompatibility: true, toastStackPlacement: true, framedKanbanFooter: true, kanbanOrderedMoveApi: true, archivedChartPages: archivedCharts.length, dataTablePinnedColumnsRowsSummary: true, dataTableStickyOptOut: true, fontAssets: fontPaths.length, buttonGzipBytes: gzipSync(packed.outputFiles[0].contents).length };
+  const buttonBundle = packed.outputFiles[0];
+  if (buttonBundle.text.includes('mfrac') || gzipSync(buttonBundle.contents).length > 12 * 1024) throw new Error('Button-only import includes editor code or exceeds its 12 KiB JavaScript budget');
+  const report = { archiveEditorMathAndMenu: true, package: manifest.package, componentCount: manifest.componentCount, isolatedArchiveConsumer: true, nodeNextTypes: true, exampleTypecheck: examples, serverRenderImport: true, serverRenderedExports, markdownBridgeExports, closedBottomSheet: true, packageEntryInsideArchiveDist: true, verticalContentLayout: true, sliderNumericCallbacks: true, feedbackStyleApi: true, localeProviderEnglish: true, defaultLocaleRussian: true, explicitIntlOverride: true, localeHooks: ['useLocale','useTranslate'], compoundResizablePanels: true, scrollFadeApi: true, richToolbarOptIn: true, markdownEditorV2ControlledSource: true, markdownExtensionsTableColorRoundtrip: true, workspaceTabsIconTrailing: true, framedButtonGroup: true, fileCardIndependentActions: true, floatingFieldCompatibility: true, toastStackPlacement: true, framedKanbanFooter: true, kanbanOrderedMoveApi: true, archivedChartPages: archivedCharts.length, dataTablePinnedColumnsRowsSummary: true, dataTableStickyOptOut: true, fontAssets: fontPaths.length, buttonGzipBytes: gzipSync(packed.outputFiles[0].contents).length };
   await writeFile(join(root, 'docs/package-validation.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(report);
 } catch (error) {

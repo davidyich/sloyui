@@ -67,9 +67,9 @@
 .cap-button-group[data-attached] .cap-icon-button[data-size]{width:var(--cap-control-height);}
 .cap-segmented{--cap-segment-inset:calc(var(--cap-space-detail-3) * var(--cap-radius-enabled));gap:calc((var(--cap-segment-inset) + var(--cap-border-width)) * var(--cap-radius-enabled));}
 .cap-tab-list:is([data-variant=segment],[data-variant=outline],[data-variant=accent]){padding:calc(var(--cap-space-1) * var(--cap-radius-enabled));gap:calc(var(--cap-space-1) * var(--cap-radius-enabled));}
-.cap-tree-item{height:var(--cap-component-tree-row-height);min-height:var(--cap-component-tree-row-height);}
+.cap-tree-item{--cap-disclosure-row-height:var(--cap-component-tree-row-height);height:var(--cap-disclosure-row-height);min-height:var(--cap-disclosure-row-height);}
 
-@media(pointer:coarse){.cap-floating-action-bar{--cap-floating-control-height:max(var(--cap-touch-target),var(--cap-toolbar-control-height,var(--cap-size-control-md)));}.cap-button-group[data-attached]{--cap-group-control-height:max(calc(var(--cap-touch-target) + 2 * var(--cap-group-inset)),var(--cap-toolbar-control-height,var(--cap-size-control-md)));}.cap-tree-item{height:max(var(--cap-touch-target),var(--cap-size-control-md));min-height:max(var(--cap-touch-target),var(--cap-size-control-md));}}
+@media(pointer:coarse){.cap-floating-action-bar{--cap-floating-control-height:max(var(--cap-touch-target),var(--cap-toolbar-control-height,var(--cap-size-control-md)));}.cap-button-group[data-attached]{--cap-group-control-height:max(calc(var(--cap-touch-target) + 2 * var(--cap-group-inset)),var(--cap-toolbar-control-height,var(--cap-size-control-md)));}.cap-tree-item{--cap-disclosure-row-height:max(var(--cap-touch-target),var(--cap-size-control-md));height:var(--cap-disclosure-row-height);min-height:var(--cap-disclosure-row-height);}}
 
 /* Visual shells use the same geometry collection; explicit icons and type stay readable. */
 .cap-avatar[data-size=xs]{width:var(--cap-component-avatar-size-xs);height:var(--cap-component-avatar-size-xs);}
@@ -115,7 +115,8 @@
 .cap-floating-action-bar[data-variant=divided] .cap-floating-items > :not(.cap-moving-highlight){padding:calc(var(--cap-floating-inset) * var(--cap-radius-enabled));}
 
 /* Corner geometry follows the visible control, independent of its touch target. */
-:is(.cap-button,.cap-input)[data-size]{--cap-control-radius:round(nearest,min(calc(var(--cap-control-height) * .375),calc(var(--cap-control-height) * .25 * var(--cap-radius-scale))),1px);border-radius:var(--cap-control-radius);}
+:is(.cap-button,.cap-input,.cap-markdown-v2-toolbar)[data-size]{--cap-control-radius:round(nearest,min(calc(var(--cap-control-height) * .375),calc(var(--cap-control-height) * .25 * var(--cap-radius-scale))),1px);}
+:is(.cap-button,.cap-input)[data-size]{border-radius:var(--cap-control-radius);}
 .cap-labeled-field[data-size=xs]{--cap-control-height:var(--cap-size-control-xs);}
 .cap-labeled-field[data-size=sm]{--cap-control-height:var(--cap-size-control-sm);}
 .cap-labeled-field[data-size=md]{--cap-control-height:var(--cap-size-control-md);}

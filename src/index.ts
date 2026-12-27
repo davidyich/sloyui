@@ -34,10 +34,10 @@ export { PopupSelect } from './components/popup-select.js';
 export type { PopupSelectProps, PopupSelectOption } from './components/popup-select.js';
 
 export { createRichTextBlock, richTextPlainText, RichTextEditor } from './components/rich-text-editor.js';
-export type { RichTextMark, RichTextRun, RichTextBlockType, RichTextJson, RichTextBlock, RichTextDocument, RichTextPreset, RichTextEditorProps } from './components/rich-text-editor.js';
+export type { RichTextInline, RichTextMark, RichTextRun, RichTextBlockType, RichTextJson, RichTextBlock, RichTextDocument, RichTextPreset, RichTextEditorProps } from './components/rich-text-editor.js';
 
 export { DataTable, FilterToolbar, stringifyJsonViewerValue, JsonViewer } from './components/data-table.js';
-export type { DataTableSort, DataTableColumn, DataTableProps, FilterOption, FilterField, ActiveFilter, FilterToolbarProps, JsonValueType, JsonViewerCopyDetail, JsonViewerProps } from './components/data-table.js';
+export type { DataTableSort, DataTableColumn, DataTableColumnResize, DataTableColumnWidths, DataTableProps, FilterOption, FilterField, ActiveFilter, FilterToolbarProps, JsonValueType, JsonViewerCopyDetail, JsonViewerProps } from './components/data-table.js';
 
 export { ToastStack, AnnouncementBar, clearAnnouncementDismissal, CardStack, TextShimmer } from './components/messages.js';
 export type { ToastStackItem, ToastStackProps, AnnouncementAction, Announcement, AnnouncementBarProps, CardDecision, CardReviewDecision, CardStackProps, TextShimmerProps } from './components/messages.js';
@@ -91,3 +91,11 @@ export type { ParameterSliderProps, Slider2DProps, Slider2DAxis, Slider2DValue }
 
 export { OTPInput } from './components/otp-input.js';
 export type { OTPInputProps } from './components/otp-input.js';
+
+export { CascadingMenu } from './components/cascading-menu.js';
+export type { CascadingMenuItem, CascadingMenuProps } from './components/cascading-menu.js';
+export { MarkdownRichTextEditor } from './components/markdown-rich-text-editor.js';
+export type { MarkdownRichTextEditorProps } from './components/markdown-rich-text-editor.js';
+export type { RichTextBlockOptions, RichTextSubpage, RichTextButtonAction } from './components/rich-text-blocks.js';
+export { richTextFilesToBlocks } from './components/rich-text-media.js';
+export type { RichTextMediaData, RichTextAssetResolver } from './components/rich-text-media.js';

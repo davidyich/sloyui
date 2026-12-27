@@ -1,0 +1,55 @@
+/* Administration owns its content sizing; the catalogue remains the page scroller. */
+.catalog-admin-layout {
+  container: catalog-admin / inline-size;
+  min-width: 0;
+}
+.catalog-admin-layout > .cap-card {
+  min-width: 0;
+  padding: calc(var(--cap-space-5) + var(--cap-radius-inset));
+}
+.catalog-admin-layout :is(.catalog-admin-develop, .catalog-admin-exit) {
+  display: grid;
+  justify-items: start;
+  gap: var(--cap-space-4);
+}
+.catalog-admin-layout > .cap-card h2 {
+  margin: 0;
+  font-size: var(--cap-font-size-lg);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.catalog-admin-layout .catalog-announcement-editor,
+.catalog-admin-layout .catalog-announcement-editor form {
+  gap: max(16px, var(--cap-space-5));
+}
+.catalog-admin-layout .catalog-announcement-action-fields {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cap-space-4);
+}
+.catalog-admin-layout .catalog-release-fields[data-kit-release] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.catalog-admin-layout :is(.catalog-announcement-editor-actions, .catalog-history-actions) > .cap-button {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--cap-size-control-md);
+  white-space: normal;
+}
+.catalog-kit-release-scroll {
+  min-width: 0;
+  max-height: min(360px, 60dvh);
+  border-radius: 0;
+}
+.catalog-kit-release-scroll > .cap-scroll-viewport {
+  max-height: min(360px, 60dvh);
+  padding: var(--cap-space-2);
+  scroll-padding-block: var(--cap-space-2);
+}
+.catalog-kit-release-scroll .catalog-history-list {
+  margin: 0;
+}
+@container catalog-admin (min-width: 640px) {
+  .catalog-admin-layout .catalog-announcement-action-fields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+}

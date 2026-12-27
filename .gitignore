@@ -16,3 +16,6 @@ docs/instructions/
 .env.*
 !.env.example
 *.tsbuildinfo
+
+# Personal workspace preferences
+/t3.json

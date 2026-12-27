@@ -44,8 +44,8 @@
 .cap-chart-layer { transition:opacity calc(180ms * var(--cap-chart-motion,1)) cubic-bezier(.16,1,.3,1); }
 .cap-stream-label { fill:var(--cap-content-primary); font-size:calc(12px * var(--cap-chart-text-scale,1)); font-weight:600; pointer-events:none; }
 .cap-stream-label-leader { stroke:var(--cap-content-muted); stroke-width:1; stroke-dasharray:2 2; vector-effect:non-scaling-stroke; }
-.cap-stream-active-point { stroke:var(--cap-surface-raised); stroke-width:2; pointer-events:none; }
-.cap-chart-area { fill-opacity:.8; stroke:var(--cap-surface-raised); stroke-width:.6; }
+.cap-stream-active-point { stroke:var(--cap-surface-current); stroke-width:2; pointer-events:none; }
+.cap-chart-area { fill-opacity:.8; stroke:var(--cap-surface-current); stroke-width:.6; }
 .cap-chart-ridge-area { fill-opacity:.38; stroke-width:1.5; }
 .cap-chart-ridge { transform-box:fill-box; transition:opacity calc(180ms * var(--cap-chart-motion,1)) cubic-bezier(.16,1,.3,1),transform calc(180ms * var(--cap-chart-motion,1)) cubic-bezier(.16,1,.3,1); }
 .cap-chart-ridge[data-active=true] { transform:translateY(-3px); }
@@ -56,11 +56,11 @@
 .cap-brush-main { min-width:0; }
 .cap-brush-overview { margin:2px 0; }
 .cap-brush-overview svg { display:block; width:100%; height:58px; overflow:visible; touch-action:none; }
-.cap-brush-track { fill:var(--cap-surface-raised); stroke:var(--cap-control-border); stroke-width:1; }
+.cap-brush-track { fill:var(--cap-surface-current); stroke:var(--cap-control-border); stroke-width:1; }
 .cap-brush-track,.cap-brush-selection,.cap-brush-handle { rx:var(--cap-radius-sm); }
 .cap-brush-selection { fill:var(--cap-accent-solid-normal); fill-opacity:.28; stroke:var(--cap-accent-solid-normal); stroke-width:1.5; cursor:grab; }
 .cap-brush-selection:active { cursor:grabbing; }
-.cap-brush-handle { fill:var(--cap-accent-solid-normal); stroke:var(--cap-surface-raised); stroke-width:2; cursor:ew-resize; touch-action:none; }
+.cap-brush-handle { fill:var(--cap-accent-solid-normal); stroke:var(--cap-surface-current); stroke-width:2; cursor:ew-resize; touch-action:none; }
 .cap-brush-controls { display:flex; flex-wrap:wrap; gap:var(--cap-space-3); margin-top:4px; }
 .cap-brush-controls label { display:inline-flex; align-items:center; gap:var(--cap-space-2); color:var(--cap-content-muted); font-size:12px; }
 .cap-brush-controls input { width:min(28vw,180px); accent-color:var(--cap-accent-solid-normal); }
@@ -77,7 +77,7 @@
 .cap-sparkline-wrap { display:inline-flex; position:relative; max-width:100%; align-items:center; gap:var(--cap-space-detail-6); vertical-align:middle; }
 .cap-sparkline { display:inline-block; max-width:100%; overflow:visible; vertical-align:middle; }
 .cap-sparkline-area { fill-opacity:.16; stroke:none; }
-.cap-sparkline-active { stroke:var(--cap-surface-raised); stroke-width:2; pointer-events:none; }
+.cap-sparkline-active { stroke:var(--cap-surface-current); stroke-width:2; pointer-events:none; }
 .cap-sparkline-readout { color:var(--cap-content-secondary); font-size:var(--cap-font-size-xs); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .cap-sparkline polyline { stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
 .cap-animated-counter { display:inline-block; width:var(--cap-counter-width,1ch); overflow:hidden; vertical-align:bottom; font-variant-numeric:tabular-nums; transition:width calc(180ms * var(--cap-chart-motion,1)) cubic-bezier(.16,1,.3,1); }

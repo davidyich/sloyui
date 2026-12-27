@@ -51,8 +51,19 @@ describe('Reference surface schemes', () => {
  it('keeps distinct primary and secondary ink for blue, indigo and sapphire on Dark Glass', () => {
   for(const SurfaceScheme of ['Standard','Dimmed'])for(const hue of ['blue','indigo','sapphire'])expect(resolve('Theme/content/'+hue,{Theme:'Dark',Surface:'Glass',SurfaceScheme})).not.toEqual(resolve('Theme/content/secondary/'+hue,{Theme:'Dark',Surface:'Glass',SurfaceScheme}));
  });
- it('changes Shell and Overlay in Dark and Workspace in Light', () => {
-  for (const [Theme, Surface] of [['Dark', 'Shell'], ['Dark', 'Overlay'], ['Light', 'Workspace']]) expect(resolve('Theme/surface/bg', { Theme, Surface, SurfaceScheme: 'Dimmed' })).not.toEqual(resolve('Theme/surface/bg', { Theme, Surface, SurfaceScheme: 'Standard' }));
+ it('maps the Light Dimmed sidebar to the Codex surface-under target without collapsing into white Content', () => {
+  const selection={Theme:'Light',Surface:'Workspace',SurfaceScheme:'Dimmed'};
+  const workspace=resolve('Theme/surface/bg',selection);
+  // Source-derived Codex desktop fallback is #F6F6F6. Keep the shared ramp,
+  // whose gray/25 is nearest; the editor preset sideBar #FCFCFC is not chrome.
+  expect(pigmentPath('Theme/surface/bg',selection)).toBe('Palette/gray/25');
+  expect(workspace.r*255).toBeCloseTo(246,0);
+  expect(workspace.r).toBeLessThan(resolve('Theme/surface/bg',{...selection,Surface:'Content'}).r);
+  expect(workspace).toEqual(resolve('Theme/surface/bg',{...selection,SurfaceScheme:'Standard'}));
+  for(const Surface of ['Content','Overlay'])expect(resolve('Theme/surface/bg',{...selection,Surface})).toEqual(resolve('Palette/white',selection));
+ });
+ it('changes Shell and Overlay in Dark', () => {
+  for (const Surface of ['Shell', 'Overlay']) expect(resolve('Theme/surface/bg', { Theme:'Dark', Surface, SurfaceScheme: 'Dimmed' })).not.toEqual(resolve('Theme/surface/bg', { Theme:'Dark', Surface, SurfaceScheme: 'Standard' }));
  });
  it('keeps Inverted equivalent to the complete Dimmed context', () => {
   for (const Theme of themes) for (const Surface of graph.axes.Surface.values) for (const token of graph.collections.find((c: any) => c.key === 'Theme').variables) expect(resolve('Theme/' + token.name, { Theme, Surface, SurfaceScheme: 'Inverted' })).toEqual(resolve('Theme/' + token.name, { Theme, Surface, SurfaceScheme: 'Dimmed' }));

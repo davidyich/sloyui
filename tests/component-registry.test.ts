@@ -87,7 +87,7 @@ describe('Persistent component registry',()=>{
      expect(new Set(versions).size,id).toBe(versions.length);
      for(const entry of record.entries)expect(kitVersions,`${id}@${entry.version}`).toContain(entry.kitVersion);
    }
-   const changelogVersions=Array.from(readFileSync('CHANGELOG.md','utf8').matchAll(/^## (\d+\.\d+\.\d+)\b/gm),match=>match[1]);
+   const changelogVersions=Array.from(readFileSync('CHANGELOG.md','utf8').matchAll(/^## (\d+\.\d+\.\d+(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)(?=\s|$)/gm),match=>match[1]);
    expect(new Set(changelogVersions).size).toBe(changelogVersions.length);
    expect(changelogVersions).toEqual(kitVersions);
  });

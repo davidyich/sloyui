@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AdvancedTableExample } from '../../demo/AdvancedTableExample';
+import { DataTable } from '../../src/components/data-table';
 import { Button } from '../../src/components/primitives';
 import '../../src/styles/styles.css';
 import '../../src/styles/fonts.css';
@@ -27,4 +28,14 @@ function Fixture() {
   }
   return <main><h1>Advanced DataTable</h1><AdvancedTableExample/><Button onClick={check}>Run geometry checks</Button><output data-testid="geometry-report">{report}</output></main>;
 }
-createRoot(document.getElementById('root')!).render(<Fixture/>);
+const shortRows = [{ id: 'one', name: 'One project' }];
+function ShortFixture() {
+  const [empty, setEmpty] = useState(false);
+  return <main>
+    <Button onClick={() => setEmpty(!empty)}>Toggle empty table</Button>
+    <DataTable label="Short table" rows={empty ? [] : shortRows} rowId={row => row.id}
+      columns={[{ id: 'name', header: 'Project', value: row => row.name, width: 180, pin: 'left', resize: {} }]}
+      maxHeight={240}/>
+  </main>;
+}
+createRoot(document.getElementById('root')!).render(location.search === '?short' ? <ShortFixture/> : <Fixture/>);

@@ -95,6 +95,7 @@ export const componentCatalog = {
   Dialog: entry('Окна и меню','Модальное окно для одного законченного действия.',Overlays.DialogStory),
   Drawer: entry('Окна и меню','Боковое или нижнее окно для связанных настроек и свойств.',Overlays.DrawerStory),
   Tooltip: entry('Окна и меню','Подсказка при наведении и фокусе, включая сочетания клавиш.',Overlays.TooltipStory),
+  CascadingMenu: entry('Окна и меню','Вложенные команды рядом с кнопкой или точкой вызова.',Overlays.CascadingMenuStory),
   Menu: entry('Окна и меню','Контекстные команды с иконками, разделителями и состояниями.',Overlays.MenuStory),
   Popover: entry('Окна и меню','Небольшая панель рядом с действием, которое её открыло.',Overlays.PopoverStory),
   CommandPalette: entry('Окна и меню','Поиск по командам с выбором результата с клавиатуры.',Overlays.CommandPaletteStory),
@@ -132,7 +133,7 @@ export const foundationPages = [
   {id:'behavior',label:'Поведение'},
 ] as const;
 export type FoundationRoute = typeof foundationPages[number]['id'];
-export const overviewPages = [{id:"overview",label:"Обзор компонентов"},{id:"installation",label:"Установка"},{id:"changelog",label:"Changelog"},{id:"agents",label:"Инструкции"}] as const;
+export const overviewPages = [{id:"overview",label:"Обзор компонентов"},{id:"installation",label:"Установка"},{id:"changelog",label:"История изменений"},{id:"agents",label:"Инструкции"}] as const;
 export type OverviewRoute = typeof overviewPages[number]["id"];
 export type CatalogRoute = ComponentName | FoundationRoute | OverviewRoute | 'admin';
 export function isComponentRoute(route: CatalogRoute): route is ComponentName { return Object.hasOwn(componentCatalog,route); }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { LocaleProvider } from '../src/components/locale';
@@ -204,11 +204,11 @@ it('opens the menu on a single grip click and provides type, block formatting, m
   const handle = screen.getByRole('button', { name: 'Действия с блоком 2' });
   await user.click(handle);
   expect(screen.getByRole('menu', { name: 'Действия с блоком' })).toBeInTheDocument();
-  await user.click(screen.getByRole('menuitem', { name: 'Иерархия' })); await user.click(screen.getByRole('menuitemradio', { name: 'Заголовок 2' }));
+  await user.click(screen.getByRole('menuitemradio', { name: 'Заголовок 2' }));
   expect(model().blocks[1]).toMatchObject({ id: 'b', type: 'heading2', content: [{ text: 'Beta' }] });
-  await user.click(handle); await user.click(screen.getByRole('menuitem', { name: 'Формат' })); await user.click(screen.getByRole('menuitem', { name: 'Курсив' }));
+  await user.click(handle); await user.click(screen.getByRole('menuitem', { name: 'Формат' })); await user.click(screen.getByRole('menuitemcheckbox', { name: 'Курсив' }));
   expect(model().blocks[1].content).toEqual([{ text: 'Beta', marks: ['italic'] }]);
-  await user.click(handle); await user.click(screen.getByRole('menuitem', { name: 'Удалить блок' }));
+  await user.keyboard('{Escape}'); await user.click(screen.getByRole('menuitem', { name: 'Удалить блок' }));
   expect(model().blocks.map(block => block.id)).toEqual(['a', 'c']);
   await user.click(screen.getByRole('button', { name: 'Отменить' })); expect(model().blocks[1].id).toBe('b');
 });
@@ -219,7 +219,7 @@ it('formats only a saved selection from the block menu and keeps it after reorde
   const selection = window.getSelection()!, range = document.createRange(); range.setStart(textbox.firstChild!, 1); range.setEnd(textbox.firstChild!, 3); selection.removeAllRanges(); selection.addRange(range);
   const handle = screen.getByRole('button', { name: 'Действия с блоком 2' });
   await user.click(handle); expect(screen.getByRole('group', { name: 'Формат выделения' })).toBeInTheDocument();
-  await user.click(screen.getByRole('menuitem', { name: 'Формат' })); await user.click(screen.getByRole('menuitem', { name: 'Курсив' }));
+  await user.click(screen.getByRole('menuitem', { name: 'Формат' })); await user.click(screen.getByRole('menuitemcheckbox', { name: 'Курсив' }));
   expect(model().blocks[1].content).toEqual([{ text: 'B' }, { text: 'et', marks: ['italic'] }, { text: 'a' }]);
   pointer(handle, 'pointerdown', 45); pointer(handle, 'pointermove', 0); pointer(handle, 'pointerup', 0);
   expect(model().blocks[0].id).toBe('b'); expect(selection.toString()).toBe('et');
@@ -231,9 +231,9 @@ it('supports keyboard grip moves, menu navigation, Escape focus restore and loca
   const handle = screen.getByRole('button', { name: 'Действия с блоком 2' }); handle.focus();
   await user.keyboard('{Alt>}{ArrowUp}{/Alt}'); expect(model().blocks.map(block => block.id)).toEqual(['b', 'a', 'c']); expect(handle).toHaveFocus();
   await user.keyboard('{Enter}');
-  const menu = screen.getByRole('menu'); expect(menu).toHaveAttribute('data-theme', 'dark'); expect(menu).toHaveAttribute('data-accent', 'purple'); expect(menu).toHaveAttribute('data-surface', 'floating'); expect(menu).toHaveAttribute('data-radius', 'rounded');
-  await user.keyboard('{End}'); expect(screen.getByRole('menuitem', { name: 'Удалить блок' })).toHaveFocus();
-  await user.keyboard('{Home}'); expect(screen.getByRole('menuitem', { name: 'Иерархия' })).toHaveFocus();
+  const menu = screen.getByRole('menu'); expect(menu).toHaveAttribute('data-theme', 'dark'); expect(menu).toHaveAttribute('data-accent', 'purple'); expect(menu).toHaveAttribute('data-surface', 'glass'); expect(menu).toHaveAttribute('data-radius', 'rounded');
+  await user.keyboard('{End}'); expect(screen.getByRole('menuitem', { name: 'Переместить вниз' })).toHaveFocus();
+  await user.keyboard('{Home}'); expect(screen.getByRole('menuitemradio', { name: 'Текст' })).toHaveFocus();
   await user.keyboard('{Escape}'); expect(screen.queryByRole('menu')).toBeNull(); expect(handle).toHaveFocus();
 });
 
@@ -242,7 +242,7 @@ it('keeps literal slash text when converting via menu, supports empty documents 
   const view = render(<Editor initial={{ blocks: [] }}/>);
   const textbox = screen.getByRole('textbox', { name: 'Заметка, блок 1' }); await user.click(textbox); await user.type(textbox, '/literal'); await user.keyboard('{Escape}');
   expect(richTextPlainText(model())).toBe('/literal');
-  await user.click(screen.getByRole('button', { name: 'Действия с блоком 1' })); await user.click(screen.getByRole('menuitem', { name: 'Иерархия' })); await user.click(screen.getByRole('menuitemradio', { name: 'Заголовок 1' }));
+  await user.click(screen.getByRole('button', { name: 'Действия с блоком 1' })); await user.click(screen.getByRole('menuitemradio', { name: 'Заголовок 1' }));
   expect(model().blocks[0].content).toEqual([{ text: '/literal' }]);
   view.rerender(<Editor readOnly/>); expect(screen.queryByRole('button', { name: /Действия с блоком/ })).toBeNull();
 });
@@ -260,10 +260,10 @@ it('does not reseed a custom block when its existing type is chosen', async () =
 
 it('can set the first block type before typing into an empty controlled document', async () => {
   const user = userEvent.setup(); render(<Editor initial={{ blocks: [] }}/>);
-  await user.click(screen.getByRole('button', { name: 'Действия с блоком 1' }));
-  await user.click(screen.getByRole('menuitem', { name: 'Иерархия' })); await user.click(screen.getByRole('menuitemradio', { name: 'Заголовок 2' }));
+  await user.click(screen.getByRole('button', { name: 'Добавить блок 1' }));
+  await user.click(screen.getByRole('menuitem', { name: 'Заголовок 2' }));
   expect(model().blocks).toHaveLength(1); expect(model().blocks[0].type).toBe('heading2');
-  expect(screen.getByRole('textbox', { name: 'Заметка, блок 1' })).toHaveFocus();
+  await waitFor(() => expect(screen.getByRole('textbox', { name: 'Заметка, блок 1' })).toHaveFocus());
 });
 
 
@@ -363,7 +363,29 @@ it('opens only submenus with ArrowRight and keeps root menu captions hidden', as
   const remove = screen.getByRole('menuitem', { name: 'Удалить блок' }); remove.focus();
   await user.keyboard('{ArrowRight}');
   expect(model().blocks).toHaveLength(3); expect(remove).toHaveFocus(); expect(menu).toBeInTheDocument();
-  screen.getByRole('menuitem', { name: 'Иерархия' }).focus(); await user.keyboard('{ArrowRight}');
-  expect(screen.getByRole('menuitemradio', { name: 'Заголовок 1' })).toBeInTheDocument();
-  expect(menu.querySelector('.cap-rich-editor-menu-caption')).toHaveTextContent('Иерархия');
+  screen.getByRole('menuitem', { name: 'Выравнивание и отступ' }).focus(); await user.keyboard('{ArrowRight}');
+  expect(screen.getByRole('menuitemradio', { name: 'По левому краю' })).toBeInTheDocument();
+  expect(screen.getByRole('menu', { name: 'Выравнивание и отступ' })).toBeInTheDocument();
+});
+
+it('wraps a block in a nested quote and unwraps it without changing the child ID', async () => {
+  const user = userEvent.setup(), block = createRichTextBlock('paragraph', [{text:'A quotation'}]);
+  render(<Editor initial={{blocks:[block]}}/>);
+  await user.click(screen.getByRole('button', {name:'Действия с блоком 1'}));
+  await user.click(screen.getByRole('menuitemradio', {name:'Цитата'}));
+  expect(model().blocks[0]).toMatchObject({type:'quote',data:{children:[{id:block.id,content:[{text:'A quotation'}]}]}});
+  const outer = document.querySelector<HTMLElement>('[data-block-type="quote"]')!;
+  await user.click(outer.querySelector<HTMLButtonElement>(':scope > .cap-rich-editor-row-actions button')!);
+  await user.click(screen.getByRole('menuitemradio', {name:'Текст'}));
+  expect(model().blocks).toEqual([block]);
+});
+
+it('wraps a cross-block selection through the context toolbar as one quote', async () => {
+  const a = createRichTextBlock('paragraph',[{text:'Alpha'}]), b = createRichTextBlock('heading2',[{text:'Beta'}]);
+  function ContextEditor() { const [value,setValue]=useState<RichTextDocument>({blocks:[a,b]}); return <><RichTextEditor label="Note" uiVariant="context" value={value} onValueChange={setValue}/><output data-testid="model">{JSON.stringify(value)}</output></>; }
+  const user=userEvent.setup(); render(<ContextEditor/>);
+  const first=screen.getByRole('textbox',{name:'Note, блок 1'}), second=screen.getByRole('textbox',{name:'Note, блок 2'}); first.focus();
+  const range=document.createRange(); range.setStart(first.firstChild!,1); range.setEnd(second.firstChild!,2); const selection=window.getSelection()!; selection.removeAllRanges(); selection.addRange(range); fireEvent(document,new Event('selectionchange'));
+  await user.click(screen.getByRole('button',{name:'Текст'})); await user.click(screen.getByRole('menuitemradio',{name:'Цитата'}));
+  expect(model().blocks).toMatchObject([{type:'quote',data:{children:[{id:a.id},{id:b.id}]}}]);
 });

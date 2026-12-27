@@ -1,5 +1,5 @@
 import { useCatalogText, localizeCatalogueFixture } from './catalog-locale';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import * as UI from '../src';
 import { StorySection, type StoryProps } from './stories-controls';
 export function DialogStory({notify}:StoryProps){
@@ -20,3 +20,24 @@ const [open,setOpen]=useState(false),[accent,setAccent]=useState<UI.Color>('purp
 export function CommandPaletteStory({notify}:StoryProps){
  const ct=useCatalogText();
 const [open,setOpen]=useState(false);return <StorySection><UI.Button leading={<UI.Icon name="search"/>} onClick={()=>setOpen(true)}>{ct("Открыть поиск команд")}</UI.Button><UI.CommandPalette open={open} onOpenChange={setOpen} items={[{id:'new-note',label:ct('Новая заметка'),description:ct('Создать пустую страницу'),icon:'page',shortcut:'⌘ N',onSelect:()=>notify(ct('Заметка создана'))},{id:'new-project',label:ct('Новый проект'),description:ct('Собрать идеи в одном месте'),icon:'cube',onSelect:()=>notify(ct('Проект создан'))},{id:'calendar',label:ct('Открыть календарь'),description:ct('Задачи и события дня'),icon:'calendar',onSelect:()=>notify(ct('Календарь открыт'))},{id:'settings',label:ct('Настройки'),description:ct('Внешний вид и поведение'),icon:'settings',onSelect:()=>notify(ct('Настройки открыты'))} ]}/></StorySection>;}
+
+export function CascadingMenuExample({notify, translucent = false, unavailable = false, compact = false, placement = 'bottom-start', anchorGap = 8}:{notify:(message:string)=>void; translucent?:boolean; unavailable?:boolean; compact?:boolean; placement?: 'bottom-start'|'right-start'; anchorGap?:number}) {
+ const ct=useCatalogText(), t=UI.useTranslate(), anchor=useRef<HTMLButtonElement>(null);
+ const [open,setOpen]=useState(false), [color,setColor]=useState<'blue'|'orange'|'green'>('blue');
+ const items:UI.CascadingMenuItem[]=[
+   {id:'open',label:ct('Открыть'),icon:'page',onSelect:()=>notify(ct('Объект открыт'))},
+   {id:'move',label:ct('Переместить'),icon:'folder',children:[
+     {id:'projects',label:ct('Проекты'),onSelect:()=>notify(ct('Проекты'))},
+     {id:'collections',label:ct('Коллекции'),onSelect:()=>notify(ct('Коллекции'))}
+   ]},
+   {id:'copy',label:ct('Копировать'),icon:'copy',disabled:unavailable,onSelect:()=>notify(ct('Копия создана'))}
+ ];
+ if(compact) {
+   const colors=[['blue',t('Синий','Blue')],['orange',t('Оранжевый','Orange')],['green',t('Зелёный','Green')]] as const;
+   items.push({id:'color',label:t('Цвет метки','Tag color'),children:colors.map(([hue,label])=>({
+     id:hue,group:t('Цвет метки','Tag color'),label,presentation:'swatch',swatchRole:'background',color:hue,checked:color===hue,keepOpen:true,onSelect:()=>setColor(hue)
+   }))});
+ }
+ return <>{compact && <UI.Tag color={color}>{ct('Проекты')}</UI.Tag>}<UI.Button ref={anchor} aria-haspopup="menu" aria-expanded={open} onClick={()=>setOpen(!open)}>{ct('Действия')}</UI.Button><UI.CascadingMenu placement={placement} anchorGap={anchorGap} anchorRef={anchor} open={open} onOpenChange={setOpen} label={ct('Действия объекта')} items={items} translucent={translucent}/></>;
+}
+export function CascadingMenuStory({notify}:StoryProps){const ct=useCatalogText();return <StorySection title={ct('Действия объекта')}><CascadingMenuExample notify={notify}/></StorySection>;}

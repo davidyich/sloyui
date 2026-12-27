@@ -116,6 +116,29 @@ export function attachRuntimeV4(architecture, legacy) {
   const branch=themeName=>runtimeV4Graph.axes.SurfaceScheme.values.map(scheme=>`var(${gate('SurfaceScheme',scheme)}, ${colorCSS(resolveV4('Theme/surface/bg',{Theme:themeName,Surface:surface,SurfaceScheme:scheme}))})`).join(' ');
   css+=`  --cap-surface-${legacySurface}:var(${gate('Theme','Light')}, ${branch('Light')}) var(${gate('Theme','Dark')}, ${branch('Dark')});\n}\n`;
  }
+ // Structural dividers use context-aware border pigments, without the
+ // optional decorative border opacity switch.
+ for(const [name,role]of Object.entries({subtle:'subtle',default:'default',strong:'strong',panel:'subtle',control:'neutral-normal'})) {
+  aliases[`--cap-divider-${name}`]=v4CSSName('Theme/border/'+role);
+  css+=boundary+` { --cap-divider-${name}:var(${v4CSSName('Theme/border/'+role)}); }\n`;
+ }
+ // Reactions belong to local polarity, independently of the document's
+ // color-scheme. Invert swaps the pair; an explicit child surface restores it.
+ const localPolarity=(light,dark)=>{
+  const branch=themeName=>runtimeV4Graph.axes.Surface.values.map(surface=>{
+   const localDark=(themeName==='Dark')!==(surface==='Invert');
+   return `var(${gate('Surface',surface)}, ${localDark?dark:light})`;
+  }).join(' ');
+  return `var(${gate('Theme','Light')}, ${branch('Light')}) var(${gate('Theme','Dark')}, ${branch('Dark')})`;
+ };
+ css+=boundary+' {\n';
+ for(const [state,lightStep,darkStep]of [['normal','00','00'],['hover','04','06'],['pressed','08','10']]) {
+  css+=`  --cap-reaction-${state}:${localPolarity(`var(--cap-alpha-black-${lightStep})`,`var(--cap-alpha-white-${darkStep})`)};\n`;
+  if(state!=='normal')css+=`  --cap-reaction-${state}-opacity:${localPolarity(`calc(var(--cap-number-opacity-${lightStep}) / 100)`,`calc(var(--cap-number-opacity-${darkStep}) / 100)`)};\n`;
+ }
+ css+=`  --cap-parameter-fill-ink:${localPolarity('8%','20%')};\n  --cap-parameter-fill-ink-hover:${localPolarity('12%','24%')};\n`;
+ css+=`  --cap-reaction-base:${localPolarity('var(--cap-palette-black)','var(--cap-palette-white)')};\n`;
+ css+='}\n';
  // Extension roles (dividers/reactions/effects) use existing compatibility
  // routing. New surface spellings set those routing gates too.
  for(const [name,surface]of Object.entries(surfaceCompatibility)) {

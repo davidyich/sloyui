@@ -10,7 +10,7 @@ The current rebuild target is [SloyUI V2](https://www.figma.com/design/E6Qw912qU
 - `color-system-v2/build-native.mjs` exports `color-system-v2/native-graph.json` for the compact native library. This is the native rebuild input; do not replace it with the dense runtime graph or historical v2 importer.
 - [Surface contract](../docs/surface-context.md) defines paint, independent context axes, Invert, Custom and alpha. [Designer guide](color-system-v2/designer-guide.md) maps roles to recipes. [Controls](controls/README.md) records reusable coverage and migration status.
 
-Default scope is neutral plus Blue, Green, Orange, Red, Pink and Purple. Runtime keeps one opaque ramp per hue. Native Palette keeps only referenced RGBA values, with alpha in whole percentages. Native FLOAT geometry uses integers; fractional alpha/ratios/calculation intermediates and a duplicate Opacity collection do not belong in native variables. Apply translucency to color paint, never an entire component layer.
+Default scope is neutral plus Blue, Green, Yellow, Orange, Red, Pink and Purple. Runtime keeps one opaque ramp per hue. Native Palette keeps only referenced RGBA values, with alpha in whole percentages. Native FLOAT geometry uses integers; fractional alpha/ratios/calculation intermediates and a duplicate Opacity collection do not belong in native variables. Apply translucency to color paint, never an entire component layer.
 
 ## Designer contract
 
@@ -18,7 +18,7 @@ Use **V2 · Surface** for color picking. Internal Palette, Theme and Scheme rout
 
 Theme has Light/Dark; Scheme has Standard/Dimmed; native Surface has Shell/Workspace/Content/Overlay/Invert. Invert establishes its complete opposite-polarity context without changing Theme. Glass remains a runtime material. Custom backgrounds require explicit generator recalculation and a coherent export; native variables do not sense arbitrary frame backgrounds.
 
-Accent modes are Neutral (default), Blue, Green, Orange, Red, Pink and Purple. Set independent modes on the containing frame; leave instances on Auto. Density, Radius and Borders inherit independently. Use semantic bindings, editable text, Lucide vectors and Auto Layout in components and layouts. Explicit hue roles allow multiple colors in one composition.
+Accent offers Neutral (default), Blue, Green, Yellow, Orange, Red, Pink and Purple. Set independent modes on the containing frame; leave instances on Auto. Density, Radius and Borders inherit independently. Use semantic bindings, editable text, Lucide vectors and Auto Layout in components and layouts. Explicit hue roles allow multiple colors in one composition.
 
 ## Verification and recovery
 
@@ -29,6 +29,7 @@ The rebuilt V2 now contains the controls and editable guide pages:
 - [Start](https://www.figma.com/design/E6Qw912qUU0h9JDplYzQsp?node-id=164-498)
 - [Colors and Invert](https://www.figma.com/design/E6Qw912qUU0h9JDplYzQsp?node-id=161-4037)
 - [Controls showcase](https://www.figma.com/design/E6Qw912qUU0h9JDplYzQsp?node-id=162-468)
+- [Develop 0.20.3: OTPInput, CascadingMenu and RichTextEditor](https://www.figma.com/design/E6Qw912qUU0h9JDplYzQsp?node-id=239-2629) — editable instances with Medeo Sans and Medeo Mono. See the [native variable and typography checks](../docs/verification.md#sloyui-v2-native-file-vs-develop-0203--2026-11-06).
 - [Composition components](https://www.figma.com/design/E6Qw912qUU0h9JDplYzQsp?node-id=163-2)
 - [Project board and settings](https://www.figma.com/design/E6Qw912qUU0h9JDplYzQsp?node-id=164-2)
 - [Exact Custom backgrounds](https://www.figma.com/design/E6Qw912qUU0h9JDplYzQsp?node-id=161-4299)

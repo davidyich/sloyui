@@ -1,0 +1,20 @@
+.cap-markdown-rich-editor { position: relative; }
+.cap-rich-cover { position: relative; }
+.cap-rich-cover:not([data-has-cover]) { height: 0; z-index: 1; }
+.cap-rich-cover-frame { height: min(27vh, 400px); min-height: 120px; overflow: hidden; border-radius: var(--cap-radius-base); background: var(--cap-surface-block); margin-block-end: 16px; }
+.cap-rich-cover-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cap-rich-cover-frame[data-positioning] { cursor: grab; touch-action: none; }
+.cap-rich-cover-frame[data-positioning] img { pointer-events: none; user-select: none; }
+.cap-rich-cover-action { position: absolute; right: 8px; top: 8px; opacity: 0; pointer-events: none; z-index: 2; }
+.cap-markdown-rich-editor:hover .cap-rich-cover-action, .cap-markdown-rich-editor:focus-within .cap-rich-cover-action { opacity: 1; pointer-events: auto; }
+.cap-rich-cover-settings { display: grid; gap: 8px; width: min(340px, calc(100vw - 48px)); padding: calc(8px + var(--cap-radius-inset, 0px)); }
+.cap-rich-cover-actions, .cap-rich-cover-position { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.cap-rich-cover-position { padding-block-end: 12px; }
+.cap-rich-cover-error { color: var(--cap-content-muted); }
+@media (hover: none) { .cap-rich-cover-action { opacity: 1; pointer-events: auto; } }
+.cap-rich-cover-preset { width: 100%; height: 100%; background: var(--cap-accent-solid); }
+.cap-rich-document-emoji { display: inline-block; font-size: 32px; line-height: 1.25; margin-block-end: 8px; }
+.cap-rich-cover:has(.cap-rich-document-emoji):not([data-has-cover]) { height: auto; }
+.cap-rich-cover-swatches { display: flex; flex-wrap: wrap; gap: 4px; }
+.cap-rich-cover-swatches .cap-button { padding-inline: 8px; }
+.cap-rich-cover:not([data-has-cover]) .cap-rich-cover-action { right: 48px; }
