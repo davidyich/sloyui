@@ -15,6 +15,36 @@ function Fixture({ changed = () => {} }: { changed?: (value: string) => void }) 
   return <MarkdownEditorV2 label="Note v2" value={value} onValueChange={next => {setValue(next);changed(next);}}/>;
 }
 
+it('opts into inline layout without remounting the focused Markdown block', () => {
+  const changed = vi.fn();
+  const props = { label: 'Note', value: 'Draft', onValueChange: changed };
+  const view = render(<MarkdownEditorV2 {...props}/>);
+  const editor = screen.getByRole('region', { name: 'Note' });
+  const textbox = screen.getByRole('textbox');
+  expect(editor).not.toHaveAttribute('data-layout');
+  textbox.focus();
+
+  view.rerender(<MarkdownEditorV2 {...props} layout="inline"/>);
+
+  expect(editor).toHaveAttribute('data-layout', 'inline');
+  expect(textbox).toHaveFocus();
+  expect(textbox).toHaveTextContent('Draft');
+  expect(changed).not.toHaveBeenCalled();
+});
+
+it('keeps the inline grip description without opening a tooltip over nearby blocks', async () => {
+  const user = userEvent.setup();
+  render(<MarkdownEditorV2 label="Note" layout="inline" value={'First\n\nSecond\n'} onValueChange={vi.fn()}/>);
+  const firstGrip = screen.getByRole('button', {name:'Действия с блоком 1'});
+
+  act(() => screen.getByRole('button', {name:'Навигация по документу'}).focus());
+  await user.tab();
+
+  expect(firstGrip).toHaveFocus();
+  expect(firstGrip).toHaveAccessibleDescription(/Escape/);
+  expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+});
+
 describe('MarkdownEditorV2 contextual tools', () => {
   it('changes both colors in one palette without losing the range or its other marks', async () => {
     const user = userEvent.setup(), changed = vi.fn(); render(<Fixture changed={changed}/>);

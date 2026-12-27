@@ -13,7 +13,7 @@
     "developIconFile": "sloyui-develop-icon.svg"
   },
   "package": "sloyui",
-  "version": "0.20.5",
+  "version": "0.20.6",
   "framework": "React >=19",
   "module": "ESM",
   "componentCount": 94,
@@ -11085,14 +11085,14 @@
         "date": "2026-10-07",
         "record": "docs/revision-2026-10-07.md"
       },
-      "version": "0.13.4",
+      "version": "0.13.5",
       "changelogSource": "source/component-history.json",
       "purpose": "Controlled block editor with grip-only drag, insertion marker, block menu, marks and slash presets",
-      "props": "label: string; value: RichTextDocument {blocks:RichTextBlock[]}; onValueChange: (document:RichTextDocument)=>void; presets?:RichTextPreset[] {type,label,keywords?,icon?,create?,render?}; showBlockStyle?:boolean(false); blockOptions?:RichTextBlockOptions; resolveAssetUrl?:(source:string)=>string|undefined; MarkdownRichTextEditor accepts value:string and extensions?:boolean(true); uiVariant?:classic|context(classic); onCommentRequest?:(selectedText:string)=>void; placeholder?,disabled?,readOnly?,toolbarSize?:xs|sm|md|lg|xl,className?; source bridge exports: markdownToRichText, richTextToMarkdown, preserveMarkdownSourceEdit; RichTextBlock.markdown? preserves exact source; showToolbar?:boolean(false)",
+      "props": "label: string; value: RichTextDocument {blocks:RichTextBlock[]}; onValueChange: (document:RichTextDocument)=>void; presets?:RichTextPreset[] {type,label,keywords?,icon?,create?,render?}; showBlockStyle?:boolean(false); blockOptions?:RichTextBlockOptions; resolveAssetUrl?:(source:string)=>string|undefined; MarkdownRichTextEditor accepts value:string and extensions?:boolean(true); uiVariant?:classic|context(classic); onCommentRequest?:(selectedText:string)=>void; placeholder?,disabled?,readOnly?,toolbarSize?:xs|sm|md|lg|xl,className?; source bridge exports: markdownToRichText, richTextToMarkdown, preserveMarkdownSourceEdit; RichTextBlock.markdown? preserves exact source; showToolbar?:boolean(false); layout?:document|inline (document)",
       "example": "<RichTextEditor label=\"Note\" value={document} onValueChange={setDocument} />",
       "catalogueRoute": "#RichTextEditor",
       "catalogueGroup": "Редактирование",
-      "behavior": "uiVariant=context opts into contextual selection formatting. Hover a block to reveal its handle; showBlockStyle adds the type glyph. Empty paragraphs show an insertion button. Controlled blocks with stable IDs and Markdown-source metadata. showToolbar defaults false; enable it explicitly for the top toolbar. Native mouse and Shift selection can span text blocks; copy/cut/type/paste/delete replace only the selected text range. Grip-only block reorder has keyboard/menu alternatives and cancellation. Selection and document edits remain available without the top toolbar. Code/source blocks retain their editable source; unsupported Markdown is never silently normalized.",
+      "behavior": "uiVariant=context opts into contextual selection formatting. layout=inline aligns with the surrounding text column and uses its leading gutter. Hover a block to reveal its handle; showBlockStyle adds the type glyph. Empty paragraphs show an insertion button. Controlled blocks with stable IDs and Markdown-source metadata. showToolbar defaults false; enable it explicitly for the top toolbar. Native mouse and Shift selection can span text blocks; copy/cut/type/paste/delete replace only the selected text range. Grip-only block reorder has keyboard/menu alternatives and cancellation. Selection and document edits remain available without the top toolbar. Code/source blocks retain their editable source; unsupported Markdown is never silently normalized.",
       "source": "src/components/rich-text-editor.tsx",
       "instruction": "docs/components/cp-073.md",
       "api": [
@@ -11188,6 +11188,13 @@
           "description": "Настройка uiVariant; допустимые значения указаны в типе."
         },
         {
+          "name": "layout",
+          "type": "\"document\" | \"inline\"",
+          "required": false,
+          "default": "'document'",
+          "description": "Inline aligns the text column with its host. Reserve space for the grip in the leading gutter."
+        },
+        {
           "name": "onCommentRequest",
           "type": "((text: string) => void)",
           "required": false,
@@ -11210,7 +11217,7 @@
         }
       ],
       "usage": "Храните JSON-блоки и стабильные ID. showToolbar=true явно включает верхнюю панель; по умолчанию она скрыта. Mouse/Shift selection может охватывать несколько блоков; copy/cut/replace сохраняют границы остальных блоков. Для Markdown сохраняйте metadata и используйте bridge; неподдерживаемый синтаксис остаётся исходником.",
-      "agentNotes": "uiVariant=context opts into contextual selection formatting. Hover a block to reveal its handle; showBlockStyle adds the type glyph. Empty paragraphs show an insertion button. Controlled blocks with stable IDs and Markdown-source metadata. showToolbar defaults false; enable it explicitly for the top toolbar. Native mouse and Shift selection can span text blocks; copy/cut/type/paste/delete replace only the selected text range. Grip-only block reorder has keyboard/menu alternatives and cancellation. Selection and document edits remain available without the top toolbar. Code/source blocks retain their editable source; unsupported Markdown is never silently normalized.",
+      "agentNotes": "uiVariant=context opts into contextual selection formatting. layout=inline aligns with the surrounding text column and uses its leading gutter. Hover a block to reveal its handle; showBlockStyle adds the type glyph. Empty paragraphs show an insertion button. Controlled blocks with stable IDs and Markdown-source metadata. showToolbar defaults false; enable it explicitly for the top toolbar. Native mouse and Shift selection can span text blocks; copy/cut/type/paste/delete replace only the selected text range. Grip-only block reorder has keyboard/menu alternatives and cancellation. Selection and document edits remain available without the top toolbar. Code/source blocks retain their editable source; unsupported Markdown is never silently normalized.",
       "related": [
         "CodeBlock",
         "CommentThread",
@@ -11229,10 +11236,10 @@
         "date": "2026-10-07",
         "record": "docs/revision-2026-10-07.md"
       },
-      "version": "0.12.2",
+      "version": "0.12.3",
       "changelogSource": "source/component-history.json",
       "purpose": "Typed sortable and selectable table with optional pagination",
-      "props": "label: string; rows: readonly T[]; columns: readonly DataTableColumn<T>[]; rowId: (row:T)=>string; sort?,defaultSort?,onSortChange?,selectable?,selectedIds?,defaultSelectedIds?,onSelectedIdsChange?,page?,defaultPage?,pageSize?,onPageChange?,emptyMessage?,className?; maxHeight?,minWidth?:number|string; stickyHeader?:boolean(true); pinSelection?:boolean(true); pinnedRows?:{top?:readonly string[],bottom?:readonly string[]}; column.pin?:left|right; column.footer?:ReactNode|((rows:readonly T[])=>ReactNode); surface?:Surface (shell|workspace|content|overlay; legacy aliases accepted) (omitted: inherit)",
+      "props": "label: string; rows: readonly T[]; columns: readonly DataTableColumn<T>[]; rowId: (row:T)=>string; sort?,defaultSort?,onSortChange?,selectable?,selectedIds?,defaultSelectedIds?,onSelectedIdsChange?,page?,defaultPage?,pageSize?,onPageChange?,emptyMessage?,className?; maxHeight?,minWidth?:number|string; stickyHeader?:boolean(true); pinSelection?:boolean(true); pinnedRows?:{top?:readonly string[],bottom?:readonly string[]}; column.pin?:left|right; column.resize?:{minWidth?:number,maxWidth?:number}; columnWidths?,defaultColumnWidths?:DataTableColumnWidths; onColumnWidthsChange?:(widths:DataTableColumnWidths)=>void; column.footer?:ReactNode|((rows:readonly T[])=>ReactNode); surface?:Surface (shell|workspace|content|overlay; legacy aliases accepted) (omitted: inherit)",
       "example": "<DataTable label=\"Projects\" rows={rows} columns={columns} rowId={row => row.id} selectable />",
       "catalogueRoute": "#DataTable",
       "catalogueGroup": "Данные",
@@ -11266,6 +11273,27 @@
           "required": true,
           "default": null,
           "description": "Настройка rowId; допустимые значения указаны в типе."
+        },
+        {
+          "name": "columnWidths",
+          "type": "Readonly<Record<string, number>>",
+          "required": false,
+          "default": null,
+          "description": "Committed pixel widths keyed by column ID. Omit to manage widths internally."
+        },
+        {
+          "name": "defaultColumnWidths",
+          "type": "Readonly<Record<string, number>>",
+          "required": false,
+          "default": "{}",
+          "description": "Начальное значение ColumnWidths."
+        },
+        {
+          "name": "onColumnWidthsChange",
+          "type": "((widths: DataTableColumnWidths) => void)",
+          "required": false,
+          "default": null,
+          "description": "Receives the complete override map after a resize or reset."
         },
         {
           "name": "sort",
@@ -13885,14 +13913,14 @@
       ],
       "primaryGroup": "content",
       "introduced": "0.7.0",
-      "version": "0.13.4",
+      "version": "0.13.5",
       "changelogSource": "source/component-history.json",
       "purpose": "Controlled Markdown editor with contextual selection toolbar and block menus",
-      "props": "label:string; value:string; onValueChange:(value:string)=>void; onCommentRequest?:(selection:RichTextCommentRequest)=>void; placeholder?,disabled?,readOnly?,className?",
+      "props": "label:string; value:string; onValueChange:(value:string)=>void; onCommentRequest?:(text:string)=>void; layout?:document|inline (document); placeholder?,disabled?,readOnly?,className?",
       "example": "<MarkdownEditorV2 label=\"Note\" value={markdown} onValueChange={setMarkdown} />",
       "catalogueRoute": "#MarkdownEditorV2",
       "catalogueGroup": "Контент и карточки",
-      "behavior": "Controlled Markdown string wrapper; contextual editing is the default. Unsupported source stays editable. onCommentRequest delegates selected text to the consumer without persistence.",
+      "behavior": "Controlled Markdown string wrapper; contextual editing is the default. layout=inline aligns with the surrounding text column and uses its leading gutter. Unsupported source stays editable. onCommentRequest delegates selected text to the consumer without persistence.",
       "source": "src/components/markdown-editor-v2.tsx",
       "instruction": "docs/components/cp-102.md",
       "api": [
@@ -13974,6 +14002,13 @@
           "description": "Настройка blockOptions; допустимые значения указаны в типе."
         },
         {
+          "name": "layout",
+          "type": "\"document\" | \"inline\"",
+          "required": false,
+          "default": null,
+          "description": "Inline aligns the text column with its host. Reserve space for the grip in the leading gutter."
+        },
+        {
           "name": "onCommentRequest",
           "type": "((text: string) => void)",
           "required": false,
@@ -14003,7 +14038,7 @@
         }
       ],
       "usage": "Храните Markdown в value/onValueChange. Контекстное форматирование появляется при выделении; onCommentRequest передаёт выделенный текст приложению. Неподдерживаемый синтаксис сохраняется в исходнике.",
-      "agentNotes": "Controlled Markdown string wrapper; contextual editing is the default. Unsupported source stays editable. onCommentRequest delegates selected text to the consumer without persistence.",
+      "agentNotes": "Controlled Markdown string wrapper; contextual editing is the default. layout=inline aligns with the surrounding text column and uses its leading gutter. Unsupported source stays editable. onCommentRequest delegates selected text to the consumer without persistence.",
       "related": [
         "RichTextEditor",
         "MarkdownPreview",

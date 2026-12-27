@@ -139,7 +139,24 @@ export const playgrounds = {
  Table: make([text('label','Подпись','Проекты'),number('rows','Строки',3,0,8)],(p,c)=><UI.Table caption={s(p,'label')} columns={[c.t('Название'),c.t('Статус')]} rows={Array.from({length:n(p,'rows')},(_,i)=>[`Проект ${i+1}`,<UI.Tag key={i}>{c.t("В работе")}</UI.Tag>])}/>),
  CodeBlock: make([option('density','Плотность',['compact','comfortable'],'compact'),toggle('editable','Редактировать код в превью'),text('source','Исходный код','// Счётчик проекта\nconst count = 99;\n<Tag size="sm" count={count}>Проект</Tag>'),option('headerVariant','Шапка',['separated','unified'],'separated'),toggle('tabs','Выбор команды'),option('optionKind','Пример опций',['commands','stacks','platforms'],'commands'),text('optionsLabel','Подпись группы опций',''),text('optionLabels','Названия опций через запятую',''),option('variant','Стиль',['auto','surface','outline','filled-outline'],'surface'),option('language','Язык',['text','tsx','ts','js','json','css','bash']),option('color','Цвет',['neutral','inherit',...UI.colors.filter(color=>color!=='neutral')]),text('filename','Название файла','example.tsx'),toggle('lineNumbers','Номера строк',true),toggle('languageSelector','Выбор языка в блоке',true),toggle('copyable','Копирование',true),toggle('wrap','Перенос строк'),toggle('actions','Действия с кодом',true),toggle('customAction','Дополнительное действие')],renderCodeBlock),
  MarkdownPreview: make([text('value','Markdown',markdown),number('headingOffset','Сдвиг заголовков',1,0,3)],(p,c)=><UI.MarkdownPreview value={s(p,'value')} headingOffset={n(p,'headingOffset') as 0|1|2|3}/>),
-  MarkdownEditorV2: make([option('toolbarSize','Размер панели',['xs','sm','md','lg','xl'],'xs'),text('label','Подпись','Заметка'),text('value','Markdown','# Сад идей\n\nЗапишите следующий шаг.'),text('placeholder','Placeholder','Начните писать или введите /'),toggle('comments','Запрос комментария',true),toggle('readOnly','Только чтение'),disabled],(p,c)=><UI.MarkdownEditorV2 toolbarSize={s(p,'toolbarSize') as UI.Size} label={s(p,'label')} value={s(p,'value')} onValueChange={value=>c.set('value',value)} placeholder={s(p,'placeholder')} readOnly={b(p,'readOnly')} disabled={b(p,'disabled')} onCommentRequest={b(p,'comments')?()=>c.notify(c.t('Комментарий запрошен')):undefined}/>),
+  MarkdownEditorV2: make([
+    option('layout','Компоновка',['inline','document']),
+    option('toolbarSize','Размер панели',['xs','sm','md','lg','xl'],'xs'),
+    text('label','Подпись','Заметка'),text('value','Markdown','Запишите следующий шаг.'),
+    text('placeholder','Placeholder','Что здесь важно?'),toggle('comments','Запрос комментария',true),
+    toggle('readOnly','Только чтение'),disabled,
+  ], (p,c) => {
+    const layout = s(p,'layout') as UI.MarkdownEditorV2Props['layout'];
+    const editor = <UI.MarkdownEditorV2 layout={layout} toolbarSize={s(p,'toolbarSize') as UI.Size}
+      label={s(p,'label')} value={s(p,'value')} onValueChange={value=>c.set('value',value)}
+      placeholder={s(p,'placeholder')} readOnly={b(p,'readOnly')} disabled={b(p,'disabled')}
+      onCommentRequest={b(p,'comments')?()=>c.notify(c.t('Комментарий запрошен')):undefined}/>;
+    return layout === 'inline'
+      ? <div style={{ paddingInlineStart: 'calc(var(--cap-touch-target, 44px) + 8px)', minWidth: 0 }}>
+        <h3 style={{ margin: 0 }}>{s(p,'label')}</h3>{editor}
+      </div>
+      : editor;
+  }),
  MarkdownEditor: make([text('value','Markdown',markdown),option('mode','Режим',['edit','preview','split']),disabled,toggle('readOnly','Read only')],(p,c)=><UI.MarkdownEditor key={s(p,'mode')} label={c.t("Редактор в песочнице")} value={s(p,'value')} onValueChange={v=>c.set('value',v)} defaultMode={s(p,'mode') as 'edit'|'preview'|'split'} disabled={b(p,'disabled')} readOnly={b(p,'readOnly')} onSave={event(c,c.t('Заметка сохранена'))}/>),
  ContentCard: make(cardControls.filter(control=>control.key!=='description'),(p,c)=><CardComposer {...cardProps(p,c)}/>),
  ReorderableList: make([disabled,toggle('cards','Карточки',true)],(p,c)=><ReorderExample disabled={b(p,'disabled')} cards={b(p,'cards')}/>),

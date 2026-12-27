@@ -1,7 +1,7 @@
 import { DisclosureChevron } from './disclosure-chevron.js';
 import type { Surface } from './surface.js';
 import { useTranslate, useLocale } from './locale.js';
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties, type KeyboardEvent } from 'react';
+import { useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Copy, Link2, Search } from 'lucide-react';
 import { Button, Icon, IconButton, Tag, type IconSource } from './primitives.js';
 import { Checkbox, Input } from './forms.js';
@@ -9,6 +9,11 @@ import { Popover } from './overlays.js';
 import { useDisclosurePresence } from './disclosure.js';
 
 export interface DataTableSort { id: string; direction: 'asc' | 'desc' }
+export type DataTableColumnWidths = Readonly<Record<string, number>>;
+export interface DataTableColumnResize {
+  minWidth?: number;
+  maxWidth?: number;
+}
 export interface DataTableColumn<T> {
   id: string;
   header: string;
@@ -17,6 +22,8 @@ export interface DataTableColumn<T> {
   sortable?: boolean;
   numeric?: boolean;
   width?: string | number;
+  /** Enable resizing. Use a numeric width as the reset value (default 160 px). */
+  resize?: DataTableColumnResize;
   /** Freeze this column at the corresponding viewport edge. */
   pin?: 'left' | 'right';
   /** Summary of all supplied rows, rendered in the sticky table footer. */
@@ -27,6 +34,11 @@ export interface DataTableProps<T> {
   rows: readonly T[];
   columns: readonly DataTableColumn<T>[];
   rowId: (row: T) => string;
+  /** Committed pixel widths keyed by column ID. Omit to manage widths internally. */
+  columnWidths?: DataTableColumnWidths;
+  defaultColumnWidths?: DataTableColumnWidths;
+  /** Receives the complete override map after a resize or reset. */
+  onColumnWidthsChange?: (widths: DataTableColumnWidths) => void;
   sort?: DataTableSort | null;
   defaultSort?: DataTableSort | null;
   onSortChange?: (sort: DataTableSort | null) => void;
@@ -51,6 +63,31 @@ export interface DataTableProps<T> {
   /** Omit to inherit the composition's painted surface. */
   surface?: Surface;
 }
+function columnPixels(value: unknown, fallback: number) {
+  return typeof value === 'number' && Number.isFinite(value) ? Math.round(value) : fallback;
+}
+
+function resizeBounds(resize: DataTableColumnResize, width: string | number | undefined) {
+  const min = Math.max(48, columnPixels(resize.minWidth, 80));
+  const max = Math.max(min, columnPixels(resize.maxWidth, 640));
+  const clamp = (value: number) => Math.min(max, Math.max(min, value));
+  return { min, max, initial: clamp(columnPixels(width, 160)), clamp };
+}
+
+type ColumnDrag = {
+  id: string;
+  pointerId: number;
+  origin: number;
+  width: number;
+  max: number;
+  direction: 1 | -1;
+  handle: HTMLDivElement;
+};
+
+function scrollLaneWidth(viewportWidth: number) {
+  return Math.min(240, Math.max(160, viewportWidth * .35));
+}
+
 function compareValues(a: string | number | Date | null | undefined, b: string | number | Date | null | undefined, direction: 'asc' | 'desc', collator: Intl.Collator) {
   const emptyA = a === null || a === undefined || a === '', emptyB = b === null || b === undefined || b === '';
   if (emptyA || emptyB) return emptyA === emptyB ? 0 : emptyA ? 1 : -1;
@@ -58,11 +95,124 @@ function compareValues(a: string | number | Date | null | undefined, b: string |
   const result = typeof left === 'number' && typeof right === 'number' ? left - right : collator.compare(String(left), String(right));
   return direction === 'asc' ? result : -result;
 }
-export function DataTable<T>({ label, rows, columns, rowId, sort: controlledSort, defaultSort = null, onSortChange, selectable = false, selectedIds, defaultSelectedIds = [], onSelectedIdsChange, page: controlledPage, defaultPage = 1, pageSize, onPageChange, emptyMessage: suppliedEmptyMessage, className, surface, maxHeight, minWidth, stickyHeader = true, pinnedRows, pinSelection = true }: DataTableProps<T>) {
+export function DataTable<T>({ label, rows, columns, rowId, columnWidths, defaultColumnWidths = {}, onColumnWidthsChange, sort: controlledSort, defaultSort = null, onSortChange, selectable = false, selectedIds, defaultSelectedIds = [], onSelectedIdsChange, page: controlledPage, defaultPage = 1, pageSize, onPageChange, emptyMessage: suppliedEmptyMessage, className, surface, maxHeight, minWidth, stickyHeader = true, pinnedRows, pinSelection = true }: DataTableProps<T>) {
   const locale = useLocale();
   const collator = useMemo(() => new Intl.Collator(locale, { numeric: true, sensitivity: 'base' }), [locale]);
   const t = useTranslate();
   const emptyMessage = suppliedEmptyMessage === undefined ? (t("Нет данных", "No data")) : suppliedEmptyMessage;
+
+  const resizeHelpId = useId();
+  const [internalWidths, setInternalWidths] = useState(defaultColumnWidths);
+  const [preview, setPreview] = useState<{ id: string; width: number } | null>(null);
+  const drag = useRef<ColumnDrag | null>(null);
+  const sizes = columnWidths ?? internalWidths;
+  const sizing = columns.map(column => {
+    if (!column.resize) return null;
+    const bounds = resizeBounds(column.resize, column.width);
+    const saved = Object.hasOwn(sizes, column.id) ? sizes[column.id] : undefined;
+    const committed = bounds.clamp(columnPixels(saved, bounds.initial));
+    return { ...bounds, committed, width: preview?.id === column.id ? bounds.clamp(preview.width) : committed };
+  });
+  const resizable = sizing.some(Boolean);
+  const widths = columns.map((column, index) => sizing[index]?.width ?? column.width ?? 160);
+  const tableWidth = resizable ? `calc(${[...(selectable ? [40] : []), ...widths].map(width => typeof width === 'number' ? `${width}px` : width).join(' + ')})` : undefined;
+
+  const commitWidth = (id: string, width?: number) => {
+    if (width === undefined && !Object.hasOwn(sizes, id)) return;
+    const next = width === undefined ? { ...sizes } : { ...sizes, [id]: width };
+    if (width === undefined) delete next[id];
+    if (columnWidths === undefined) setInternalWidths(next);
+    onColumnWidthsChange?.(next);
+  };
+
+  const finishDrag = () => {
+    const active = drag.current;
+    drag.current = null;
+    setPreview(null);
+    if (active?.handle.hasPointerCapture(active.pointerId)) active.handle.releasePointerCapture(active.pointerId);
+  };
+
+  const resizeHandle = (column: DataTableColumn<T>, index: number) => {
+    const size = sizing[index];
+    if (!size) return null;
+    const widthAtPointer = (event: PointerEvent<HTMLDivElement>, active: ColumnDrag) =>
+      size.clamp(Math.min(active.max, Math.round(active.width + (event.clientX - active.origin) * active.direction)));
+    const cancelPointer = (event: PointerEvent<HTMLDivElement>) => {
+      if (drag.current?.pointerId === event.pointerId) finishDrag();
+    };
+
+    return <div role="separator" tabIndex={0} className="cap-data-table-resize"
+      aria-label={`${t('Ширина столбца', 'Column width')}: ${column.header}`}
+      aria-describedby={resizeHelpId} aria-orientation="vertical"
+      aria-valuemin={size.min} aria-valuemax={size.max} aria-valuenow={size.width}
+      aria-valuetext={`${size.width} ${t('пикселей', 'pixels')}`}
+      data-resizing={preview?.id === column.id || undefined}
+      onPointerDown={event => {
+        if (event.button !== 0 || !event.isPrimary || drag.current) return;
+        const handle = event.currentTarget;
+        event.preventDefault();
+        handle.focus({ preventScroll: true });
+        handle.setPointerCapture(event.pointerId);
+        const cell = handle.parentElement!;
+        const pin = cell.dataset.pinActive;
+        const root = viewport.current!;
+        // A pinned divider must stay under the pointer even at the scroll-lane limit.
+        const offset = pin ? parseFloat(getComputedStyle(cell).getPropertyValue(pin)) || 0 : 0;
+        const leftWidth = pin === 'right' ? parseFloat(root.style.getPropertyValue('--cap-table-pinned-left')) || 0 : 0;
+        const max = pin ? Math.max(size.committed, Math.floor(root.clientWidth - scrollLaneWidth(root.clientWidth) - offset - leftWidth)) : size.max;
+        drag.current = {
+          id: column.id, pointerId: event.pointerId, origin: event.clientX,
+          width: size.committed, max, direction: pin === 'right' ? -1 : 1,
+          handle,
+        };
+        setPreview({ id: column.id, width: size.committed });
+      }}
+      onPointerMove={event => {
+        const active = drag.current;
+        if (active?.id !== column.id || active.pointerId !== event.pointerId) return;
+        const width = widthAtPointer(event, active);
+        setPreview(current => current?.width === width ? current : { id: column.id, width });
+      }}
+      onPointerUp={event => {
+        const active = drag.current;
+        if (active?.id !== column.id || active.pointerId !== event.pointerId) return;
+        const width = widthAtPointer(event, active);
+        finishDrag();
+        if (width !== active.width) commitWidth(column.id, width);
+      }}
+      onPointerCancel={cancelPointer} onLostPointerCapture={cancelPointer}
+      onDoubleClick={() => commitWidth(column.id)}
+      onKeyDown={event => {
+        if (event.key === 'Escape' && drag.current) {
+          event.preventDefault();
+          event.stopPropagation();
+          finishDrag();
+          return;
+        }
+        if (drag.current) return;
+        const step = event.shiftKey ? 1 : 8;
+        let next: number;
+        switch (event.key) {
+          case 'ArrowLeft': next = size.width - step; break;
+          case 'ArrowRight': next = size.width + step; break;
+          case 'Home': next = size.min; break;
+          case 'End': next = size.max; break;
+          case 'Enter':
+            event.preventDefault();
+            commitWidth(column.id);
+            return;
+          default: return;
+        }
+        event.preventDefault();
+        const width = size.clamp(next);
+        if (width !== size.width) commitWidth(column.id, width);
+      }}
+    />;
+  };
+
+  useLayoutEffect(() => {
+    if (drag.current && !drag.current.handle.isConnected) finishDrag();
+  });
 
   const [internalSort, setInternalSort] = useState<DataTableSort | null>(defaultSort);
   const [internalSelected, setInternalSelected] = useState<string[]>([...defaultSelectedIds]);
@@ -92,33 +242,33 @@ export function DataTable<T>({ label, rows, columns, rowId, sort: controlledSort
     const measure = () => {
       const header = root.querySelector<HTMLTableRowElement>('thead tr');
       const headers = [...root.querySelectorAll<HTMLTableCellElement>('thead th')];
-      let left = 0, right = 0;
-      // Reserve a useful scrolling lane; discard trailing left pins, then right pins,
-      // rather than letting frozen columns cover the entire narrow viewport.
-      let budget = Math.max(0, root.clientWidth - Math.min(240, Math.max(160, root.clientWidth * .35)));
+      const budget = Math.max(0, root.clientWidth - scrollLaneWidth(root.clientWidth));
       const active = new Map<number, 'left' | 'right'>();
-      headers.forEach((cell, index) => {
-        const width = cell.getBoundingClientRect().width;
-        if (cell.dataset.pin === 'left' && width <= budget) { active.set(index, 'left'); budget -= width; }
-      });
-      headers.slice().reverse().forEach(cell => {
-        const index = headers.indexOf(cell), width = cell.getBoundingClientRect().width;
-        if (cell.dataset.pin === 'right' && width <= budget) { active.set(index, 'right'); budget -= width; }
-      });
-      const leftIndices = [...active].filter(([, pin]) => pin === 'left').map(([index]) => index);
-      const rightIndices = [...active].filter(([, pin]) => pin === 'right').map(([index]) => index);
-      headers.forEach((cell, index) => {
-        if (active.get(index) === 'left') { root.style.setProperty(`--cap-table-col-${index}`, `${left}px`); left += cell.getBoundingClientRect().width; }
-      });
-      headers.slice().reverse().forEach(cell => {
-        const index = headers.indexOf(cell);
-        if (active.get(index) === 'right') { root.style.setProperty(`--cap-table-col-${index}`, `${right}px`); right += cell.getBoundingClientRect().width; }
-      });
+      const measured = headers.map((cell, index) => ({ pin: cell.dataset.pin, width: cell.getBoundingClientRect().width, index }));
+      let left = 0, right = 0;
+      let leftEdge = -1, rightEdge = -1;
+      for (const { pin, width, index } of measured) {
+        if (pin !== 'left' || left + width > budget) continue;
+        active.set(index, 'left');
+        root.style.setProperty(`--cap-table-col-${index}`, `${left}px`);
+        left += width;
+        leftEdge = index;
+      }
+      for (const { pin, width, index } of measured.reverse()) {
+        if (pin !== 'right' || left + right + width > budget) continue;
+        active.set(index, 'right');
+        root.style.setProperty(`--cap-table-col-${index}`, `${right}px`);
+        right += width;
+        rightEdge = index;
+      }
+      root.style.setProperty('--cap-table-pinned-left', `${left}px`);
+      root.style.setProperty('--cap-table-pinned-right', `${right}px`);
       root.querySelectorAll<HTMLTableRowElement>('tr').forEach(row => {
+        if (row.cells[0]?.classList.contains('cap-data-table-empty')) return;
         [...row.cells].forEach((cell, index) => {
           const pin = active.get(index);
           if (pin) cell.dataset.pinActive = pin; else delete cell.dataset.pinActive;
-          if (pin === 'left' && index === Math.max(...leftIndices) || pin === 'right' && index === Math.min(...rightIndices)) cell.dataset.pinActiveEdge = 'true';
+          if (index === leftEdge || index === rightEdge) cell.dataset.pinActiveEdge = 'true';
           else delete cell.dataset.pinActiveEdge;
         });
       });
@@ -127,6 +277,8 @@ export function DataTable<T>({ label, rows, columns, rowId, sort: controlledSort
       const bodyRows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr[data-row-id]')];
       bodyRows.forEach(row => { if (row.dataset.rowPin === 'top') { row.style.setProperty('--cap-table-row-offset', `${top}px`); top += row.getBoundingClientRect().height; } });
       bodyRows.slice().reverse().forEach(row => { if (row.dataset.rowPin === 'bottom') { row.style.setProperty('--cap-table-row-offset', `${bottom}px`); bottom += row.getBoundingClientRect().height; } });
+      root.style.setProperty('--cap-table-pinned-top', `${top}px`);
+      root.style.setProperty('--cap-table-pinned-bottom', `${bottom}px`);
     };
     measure();
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
@@ -138,7 +290,7 @@ export function DataTable<T>({ label, rows, columns, rowId, sort: controlledSort
     const pin = column?.pin ?? (!column && pinSelection ? 'left' : undefined);
     const neighbors = columns.filter(c => c.pin === pin);
     const edge = pin === 'left' ? (column ? neighbors.at(-1)?.id === column.id : !neighbors.length) : pin === 'right' && neighbors[0]?.id === column?.id;
-    return { 'data-pin': pin, 'data-pin-edge': edge || undefined, style: { width: column?.width, ...(pin ? { [pin]: `var(--cap-table-col-${index}, 0px)` } : {}) } as CSSProperties };
+    return { 'data-pin': pin, 'data-pin-edge': edge || undefined, style: { width: resizable ? undefined : column?.width, ...(pin ? { '--cap-table-pin-offset': `var(--cap-table-col-${index}, 0px)` } : {}) } as CSSProperties };
   };
   const visibleIds = visible.map(rowId);
   const selectedVisible = visibleIds.filter(id => selection.has(id)).length;
@@ -165,23 +317,38 @@ export function DataTable<T>({ label, rows, columns, rowId, sort: controlledSort
   };
   const setPage = (next: number) => { const clamped = Math.min(pages, Math.max(1, next)); if (controlledPage === undefined) setInternalPage(clamped); onPageChange?.(clamped); };
   return <div className={`cap-data-table${className ? ` ${className}` : ''}`} data-surface={surface}>
-    <div ref={viewport} className="cap-data-table-scroll cap-surface-boundary" data-sticky-header={stickyHeader || undefined} style={{ maxHeight }} role="region" aria-label={label} tabIndex={0}>
-      <table style={{ minWidth }}><caption className="cap-sr-only">{label}</caption><thead><tr>
+    <div ref={viewport} className="cap-data-table-scroll cap-surface-boundary" data-sticky-header={stickyHeader || undefined} data-column-resize={resizable || undefined} style={{ maxHeight }} role="region" aria-label={label} tabIndex={0}>
+      <table style={{ minWidth: minWidth ?? (resizable ? 0 : undefined), width: tableWidth }}><caption className="cap-sr-only">{label}</caption>
+        {resizable && <colgroup>{selectable && <col style={{ width: 40 }}/>}
+          {columns.map((column, index) => <col key={column.id} style={{ width: widths[index] }}/>)}
+        </colgroup>}
+        <thead><tr>
         {selectable && <th className="cap-data-table-select" scope="col" {...cellProps(null, 0)}><span className="cap-sr-only">{t("Выбор строк", "Row selection")}</span><Checkbox label={t("Выбрать все строки на странице", "Select all rows on this page")} aria-label={t("Выбрать все строки на странице", "Select all rows on this page")} size="sm" checked={allVisible} indeterminate={selectedVisible > 0 && !allVisible} disabled={!visible.length} onChange={() => { const next = new Set(selection); visibleIds.forEach(id => allVisible ? next.delete(id) : next.add(id)); applySelection(next); }}/></th>}
-        {columns.map((column, index) => <th key={column.id} scope="col" {...cellProps(column, index + Number(selectable))} aria-sort={sort?.id === column.id ? sort.direction === 'asc' ? 'ascending' : 'descending' : 'none'} data-numeric={column.numeric || undefined}>
-          {column.sortable === false ? column.header : <button type="button" className="cap-data-table-sort" onClick={() => setSort(column)}>{column.header}{sort?.id === column.id ? sort.direction === 'asc' ? <ArrowUp size={14}/> : <ArrowDown size={14}/> : <span className="cap-data-table-sort-hint" aria-hidden="true">↕</span>}</button>}
+        {columns.map((column, index) => <th key={column.id} scope="col" {...cellProps(column, index + Number(selectable))} aria-sort={sort?.id === column.id ? sort.direction === 'asc' ? 'ascending' : 'descending' : 'none'} data-numeric={column.numeric || undefined} data-resizable={Boolean(sizing[index]) || undefined}>
+          {column.sortable === false ? resizable ? <span className="cap-data-table-cell-content">{column.header}</span> : column.header : <button type="button" className="cap-data-table-sort" onClick={() => setSort(column)}>{resizable ? <span className="cap-data-table-cell-content">{column.header}</span> : column.header}{sort?.id === column.id ? sort.direction === 'asc' ? <ArrowUp size={14}/> : <ArrowDown size={14}/> : <span className="cap-data-table-sort-hint" aria-hidden="true">↕</span>}</button>}
+          {resizeHandle(column, index)}
         </th>)}
       </tr></thead><tbody>
         {visible.map(row => { const id = rowId(row); return <tr key={id} data-row-id={id} data-row-pin={topIds.has(id) ? 'top' : bottomIds.has(id) ? 'bottom' : undefined} data-selected={selection.has(id) || undefined}>
           {selectable && <td className="cap-data-table-select" {...cellProps(null, 0)}><Checkbox label={`${t("Выбрать строку ", "Select row ")}${id}`} aria-label={`${t("Выбрать строку ", "Select row ")}${id}`} size="sm" checked={selection.has(id)} onChange={event => toggleRow(id, (event.nativeEvent as MouseEvent).shiftKey === true)}/></td>}
-          {columns.map((column, index) => <td key={column.id} {...cellProps(column, index + Number(selectable))} data-numeric={column.numeric || undefined}>{column.cell ? column.cell(row) : String(column.value(row) ?? '')}</td>)}
+          {columns.map((column, index) => {
+            const content = column.cell ? column.cell(row) : String(column.value(row) ?? '');
+            return <td key={column.id} {...cellProps(column, index + Number(selectable))} data-numeric={column.numeric || undefined}>{resizable ? <div className="cap-data-table-cell-content">{content}</div> : content}</td>;
+          })}
         </tr>; })}
         {!visible.length && <tr><td colSpan={columns.length + Number(selectable)} className="cap-data-table-empty">{emptyMessage}</td></tr>}
-      </tbody>{hasSummary && <tfoot><tr>{selectable && <td className="cap-data-table-select" {...cellProps(null, 0)}/>}{columns.map((column, index) => <td key={column.id} {...cellProps(column, index + Number(selectable))} data-numeric={column.numeric || undefined}>{typeof column.footer === 'function' ? column.footer(rows) : column.footer}</td>)}</tr></tfoot>}</table>
+      </tbody>{hasSummary && <tfoot><tr>{selectable && <td className="cap-data-table-select" {...cellProps(null, 0)}/>}{columns.map((column, index) => {
+        const content = typeof column.footer === 'function' ? column.footer(rows) : column.footer;
+        return <td key={column.id} {...cellProps(column, index + Number(selectable))} data-numeric={column.numeric || undefined}>{resizable ? <div className="cap-data-table-cell-content">{content}</div> : content}</td>;
+      })}</tr></tfoot>}</table>
     </div>
     <div className="cap-data-table-footer"><span>{rows.length ? `${size ? (page-1)*size+1 : 1}–${size ? Math.min(page*size,sorted.length) : sorted.length}${t(" из ", " of ")}${sorted.length}` : t("0 строк", "0 rows")}{selectable && selection.size ? ` · ${selection.size}${t(" выбрано", " selected")}` : ''}</span>
       {size > 0 && pages > 1 && <nav aria-label={`${label}${t(": страницы", ": pages")}`} className="cap-data-table-pagination"><IconButton label={t("Предыдущая страница", "Previous page")} icon={ChevronLeft} size="sm" variant="ghost" disabled={page===1} onClick={()=>setPage(page-1)}/><span>{t("Страница", "Page")} {page} {t("из", "of")} {pages}</span><IconButton label={t("Следующая страница", "Next page")} icon={ChevronRight} size="sm" variant="ghost" disabled={page===pages} onClick={()=>setPage(page+1)}/></nav>}
     </div>
+    {resizable && <span className="cap-sr-only" id={resizeHelpId}>{t(
+      'Измените ширину стрелками влево и вправо. Shift — шаг в один пиксель. Home и End — границы. Enter или двойное нажатие — сброс. Escape отменяет перетаскивание.',
+      'Use Left and Right arrows to resize, with Shift for one-pixel steps. Home and End set the limits. Enter or double-click resets. Escape cancels a drag.',
+    )}</span>}
     <span className="cap-sr-only" role="status">{announcement}</span>
   </div>;
 }

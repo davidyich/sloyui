@@ -147,3 +147,36 @@ it('uses distinct story region labels for table, filter, and JSON examples', asy
   rerender(<JsonViewerStory/>);
   expect((await axe.run(container, { rules: { 'color-contrast': { enabled: false } } })).violations).toEqual([]);
 });
+
+it('keeps controlled overrides, row focus and selection across data refresh', () => {
+  const change = vi.fn();
+  const resizeColumns = [
+    { ...columns[0], width: 180, resize: { minWidth: 100, maxWidth: 220 } },
+    { ...columns[1], cell: (row: typeof rows[number]) => <button type="button">{row.name}</button> },
+  ];
+  const props = {
+    label: 'Scores', columns: resizeColumns, selectable: true, rowId: (row: typeof rows[number]) => row.id,
+    selectedIds: ['a'], columnWidths: { name: 999, score: 120 }, onColumnWidthsChange: change,
+  };
+  const { rerender } = render(<DataTable {...props} rows={rows}/>);
+  const resize = screen.getByRole('separator', { name: 'Ширина столбца: Имя' });
+  expect(resize).toHaveAttribute('aria-valuenow', '220');
+  fireEvent.keyDown(resize, { key: 'End' });
+  expect(change).not.toHaveBeenCalled();
+  fireEvent.keyDown(resize, { key: 'ArrowLeft' });
+  expect(change).toHaveBeenLastCalledWith({ name: 212, score: 120 });
+  expect(resize).toHaveAttribute('aria-valuenow', '220');
+
+  const action = screen.getByRole('button', { name: 'Alpha' });
+  action.focus();
+  const viewport = screen.getByRole('region');
+  viewport.scrollLeft = 30;
+  viewport.scrollTop = 50;
+  rerender(<DataTable {...props} rows={rows.map(row => ({ ...row }))} columnWidths={{ name: 212, score: 120 }}/>);
+  expect(resize).toHaveAttribute('aria-valuenow', '212');
+  expect(action).toHaveFocus();
+  expect(screen.getByRole('checkbox', { name: 'Выбрать строку a' })).toBeChecked();
+  expect([viewport.scrollLeft, viewport.scrollTop]).toEqual([30, 50]);
+  fireEvent.keyDown(resize, { key: 'Enter' });
+  expect(change).toHaveBeenLastCalledWith({ score: 120 });
+});

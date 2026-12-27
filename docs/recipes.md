@@ -184,6 +184,38 @@ export function ProjectForm({ save }: { save: (title: string) => Promise<void> }
 
 Полная компилируемая композиция — `examples/ProjectBoard.tsx`: поиск, карточки, списки, empty state, диалог и создание объекта. Состояние остаётся в React и легко заменяется собственным API.
 
+## Usage by period
+
+[UsageOverview](../examples/UsageOverview.tsx) combines a Card, a SegmentedControl and a static Tag. Copy [the styles](../examples/usage-overview.css) and [the calculation](../examples/usage.ts) alongside it. Import `sloyui/styles.css` once in the application.
+
+```tsx
+import { useState } from 'react';
+import { UsageOverview } from './UsageOverview.js';
+import type { UsagePeriod } from './usage.js';
+
+const periods: UsagePeriod[] = [
+  { id: 'nov', label: 'Ноябрь', state: 'ready', limit: 1000, items: [
+    { id: 'search', label: 'Поиск', amount: 650, accent: 'purple' },
+    { id: 'audio', label: 'Расшифровка аудио', amount: 475, accent: 'orange' },
+  ] },
+  { id: 'dec', label: 'Декабрь', state: 'ready', limit: 1000, items: [
+    { id: 'search', label: 'Поиск', amount: 225, accent: 'purple' },
+    { id: 'audio', label: 'Расшифровка аудио', amount: 135, accent: 'orange' },
+  ] },
+];
+const currency = new Intl.NumberFormat('ru', { style: 'currency', currency: 'USD' });
+
+export function Spending() {
+  const [period, setPeriod] = useState('dec');
+  return <UsageOverview title="Расходы на ИИ" periods={periods} value={period}
+    onValueChange={setPeriod} formatValue={cents => currency.format(cents / 100)} />;
+}
+```
+
+Supply a valid selected ID and two or three short period labels. Keep category IDs, order and accents stable. The application owns fetching and selection. Each period has a `loading`, `error` or `ready` state. For ready periods use a positive limit and nonnegative amounts in whole units. Empty items mean no observations. Use explicit zeroes for measured inactivity.
+
+The meter shows usage against the limit. Row percentages show shares of actual usage. Above the limit the bar fills, preserving the proportions, and the label gives the overage. For Vue, reuse `summarizeUsage` in a computed value and bind period selection through a prop and an update event.
+
 ## Кнопка с контекстными действиями
 
 ```tsx

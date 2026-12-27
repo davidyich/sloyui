@@ -37,7 +37,7 @@ export { createRichTextBlock, richTextPlainText, RichTextEditor } from './compon
 export type { RichTextInline, RichTextMark, RichTextRun, RichTextBlockType, RichTextJson, RichTextBlock, RichTextDocument, RichTextPreset, RichTextEditorProps } from './components/rich-text-editor.js';
 
 export { DataTable, FilterToolbar, stringifyJsonViewerValue, JsonViewer } from './components/data-table.js';
-export type { DataTableSort, DataTableColumn, DataTableProps, FilterOption, FilterField, ActiveFilter, FilterToolbarProps, JsonValueType, JsonViewerCopyDetail, JsonViewerProps } from './components/data-table.js';
+export type { DataTableSort, DataTableColumn, DataTableColumnResize, DataTableColumnWidths, DataTableProps, FilterOption, FilterField, ActiveFilter, FilterToolbarProps, JsonValueType, JsonViewerCopyDetail, JsonViewerProps } from './components/data-table.js';
 
 export { ToastStack, AnnouncementBar, clearAnnouncementDismissal, CardStack, TextShimmer } from './components/messages.js';
 export type { ToastStackItem, ToastStackProps, AnnouncementAction, Announcement, AnnouncementBarProps, CardDecision, CardReviewDecision, CardStackProps, TextShimmerProps } from './components/messages.js';

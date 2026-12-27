@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "kit": [
     {
+      "version": "0.20.6",
+      "date": "2026-12-27",
+      "summary": "Adds resizable table columns, inline block editing and a usage overview example."
+    },
+    {
       "version": "0.20.5",
       "date": "2026-12-24",
       "summary": "Adds private point and area feedback with a choice of project for catalogue administrators."
@@ -3136,8 +3141,14 @@
     },
     "cp-073": {
       "name": "RichTextEditor",
-      "version": "0.13.4",
+      "version": "0.13.5",
       "entries": [
+        {
+          "version": "0.13.5",
+          "kitVersion": "0.20.6",
+          "date": "2026-12-27",
+          "summary": "Opt-in inline layout aligns first-level text with the surrounding column and places the block handle in its leading gutter."
+        },
         {
           "version": "0.13.4",
           "kitVersion": "0.20.4",
@@ -3226,8 +3237,14 @@
     },
     "cp-074": {
       "name": "DataTable",
-      "version": "0.12.2",
+      "version": "0.12.3",
       "entries": [
+        {
+          "version": "0.12.3",
+          "kitVersion": "0.20.6",
+          "date": "2026-12-27",
+          "summary": "Opt-in column resizing adds live pointer previews, keyboard adjustment, cancellation, reset, and a consumer-owned width map."
+        },
         {
           "version": "0.12.2",
           "kitVersion": "0.18.13",
@@ -3920,8 +3937,14 @@
     },
     "cp-102": {
       "name": "MarkdownEditorV2",
-      "version": "0.13.4",
+      "version": "0.13.5",
       "entries": [
+        {
+          "version": "0.13.5",
+          "kitVersion": "0.20.6",
+          "date": "2026-12-27",
+          "summary": "Opt-in inline layout aligns first-level text with the surrounding column and places the block handle in its leading gutter."
+        },
         {
           "version": "0.13.4",
           "kitVersion": "0.20.4",

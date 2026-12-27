@@ -1,0 +1,82 @@
+.cap-usage {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--cap-space-4);
+  font-size: var(--cap-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.cap-usage-header, .cap-usage-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cap-space-2);
+}
+
+.cap-usage-header h2 {
+  margin: 0;
+  font-size: var(--cap-font-size-lg);
+  font-weight: 600;
+}
+
+.cap-usage-body {
+  display: grid;
+  align-content: start;
+  gap: var(--cap-space-3);
+  min-block-size: calc(4 * var(--cap-size-control-md) + var(--cap-space-4));
+}
+
+.cap-usage-summary, .cap-usage-message, .cap-usage-list dd:last-child {
+  color: var(--cap-content-muted);
+}
+
+.cap-usage-message { margin-block: var(--cap-space-4); }
+.cap-usage-summary strong {
+  font-size: var(--cap-font-size-3xl);
+  color: var(--cap-content-primary);
+  font-weight: 600;
+}
+
+.cap-usage-meter {
+  display: flex;
+  height: var(--cap-space-3);
+  overflow: hidden;
+  border-radius: var(--cap-radius-base);
+  background: var(--cap-control-bg);
+}
+
+.cap-usage-meter span, .cap-usage-list dt span { background: var(--cap-accent-solid); }
+
+.cap-usage-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, auto);
+  gap: var(--cap-space-2) var(--cap-space-4);
+  margin: var(--cap-space-2) 0 0;
+}
+
+.cap-usage-list > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.cap-usage-list dt { display: flex; align-items: center; gap: var(--cap-space-2); }
+.cap-usage-list dt span {
+  width: var(--cap-space-2);
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: var(--cap-radius-full);
+}
+
+.cap-usage-list dd { margin: 0; text-align: end; }
+
+@container (width < 22rem) {
+  .cap-usage-summary { flex-direction: column; align-items: start; }
+  .cap-usage-body { min-block-size: calc(4 * var(--cap-size-control-md) + 4 * var(--cap-space-4) + var(--cap-space-2)); }
+}
+
+@container (width < 18rem) {
+  .cap-usage-header { flex-direction: column; align-items: start; }
+  .cap-usage-list { column-gap: var(--cap-space-2); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cap-usage-meter span { transition: width 150ms ease-out; }
+}

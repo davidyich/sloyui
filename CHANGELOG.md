@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.6 — 2026-12-27
+
+- Resize DataTable columns by pointer or keyboard, with bounds, cancellation, reset and consumer-owned width overrides.
+- Align RichTextEditor and MarkdownEditorV2 with adjacent text using the optional inline layout. Keep block actions in the leading gutter.
+- Compose a usage overview from existing controls with a period selector, a breakdown and explicit loading, error, empty and over-limit states.
+
 ## 0.20.5 — 2026-12-24
 
 - Let catalogue administrators select an element or a region, choose a project and submit a private comment. Retry an unconfirmed submission without changing its request ID.

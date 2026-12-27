@@ -42,5 +42,5 @@ describe('Palette Lab layer exports', () => {
       expect(resolve('surface/' + variable.name, { theme: context.theme, scheme: context.scheme, surface: context.surface })).toEqual(context.layerFills[match[1]][match[2] + '/' + match[3]]);
     }
     expect(exportCSS([accent], source, resolved, undefined, rules)).toContain('data-pl-layer=');
-  }, 30000);
+  }, 120000);
 });

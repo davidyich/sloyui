@@ -195,3 +195,45 @@
   padding-block-start: 0;
   transform: translateY(-30px);
 }
+
+/* Extend only the outer editable row into the host gutter. Keeping the lane
+   in the grid preserves the hover path between the text and its actions. */
+.cap-rich-editor[data-layout='inline'] > .cap-rich-editor-document > .cap-rich-editor-row {
+  --cap-rich-inline-size: 28px;
+  --cap-rich-inline-gap: 4px;
+  --cap-rich-inline-offset: calc(var(--cap-rich-inline-size) + var(--cap-rich-inline-gap));
+}
+.cap-rich-editor[data-layout='inline'] > .cap-rich-editor-document > .cap-rich-editor-row[data-show-style] {
+  --cap-rich-inline-size: 44px;
+}
+.cap-rich-editor[data-layout='inline'] > .cap-rich-editor-document > .cap-rich-editor-row[data-editable] {
+  grid-template-columns: var(--cap-rich-inline-size) minmax(0, 1fr);
+  gap: var(--cap-rich-inline-gap);
+  margin-inline-start: calc(-1 * var(--cap-rich-inline-offset));
+}
+.cap-rich-editor[data-layout='inline'] > .cap-rich-editor-document > .cap-rich-editor-row > .cap-rich-editor-row-actions > .cap-rich-editor-rail {
+  height: 28px;
+  max-height: none;
+}
+.cap-rich-editor[data-layout='inline'] > .cap-rich-editor-document > .cap-rich-editor-row > .cap-rich-editor-block
+  > :is([data-block-type='paragraph'], [data-block-type^='heading']) {
+  padding-inline: 0;
+}
+.cap-rich-editor[data-layout='inline'] > .cap-rich-editor-document > .cap-rich-editor-row > .cap-rich-editor-drop-marker {
+  inset-inline-start: var(--cap-rich-inline-offset);
+}
+.cap-rich-editor[data-layout='inline'] > .cap-rich-editor-footer {
+  padding-inline-start: 0;
+}
+@media (pointer: coarse) {
+  .cap-rich-editor[data-layout='inline'] > .cap-rich-editor-document > .cap-rich-editor-row {
+    --cap-rich-inline-size: var(--cap-touch-target, 44px);
+  }
+  .cap-rich-editor[data-layout='inline'] > .cap-rich-editor-document > .cap-rich-editor-row > .cap-rich-editor-row-actions > .cap-rich-editor-rail {
+    width: var(--cap-rich-inline-size);
+    height: var(--cap-rich-inline-size);
+  }
+  .cap-rich-editor[data-layout='inline'] > .cap-rich-editor-document > .cap-rich-editor-row > .cap-rich-editor-row-actions > .cap-rich-editor-rail::before {
+    content: none;
+  }
+}

@@ -1,103 +1,103 @@
 {
-  "version": "0.20.5",
-  "graphFilename": "sloyui-0.20.5-figma-graph.json",
-  "archiveFilename": "sloyui-0.20.5-figma-tokens.zip",
+  "version": "0.20.6",
+  "graphFilename": "sloyui-0.20.6-figma-graph.json",
+  "archiveFilename": "sloyui-0.20.6-figma-tokens.zip",
   "files": [
     {
       "collection": "Palette",
       "mode": "Value",
       "count": 330,
-      "filename": "sloyui-0.20.5-palette-value.tokens.json"
+      "filename": "sloyui-0.20.6-palette-value.tokens.json"
     },
     {
       "collection": "Primitives",
       "mode": "Value",
       "count": 91,
-      "filename": "sloyui-0.20.5-primitives-value.tokens.json"
+      "filename": "sloyui-0.20.6-primitives-value.tokens.json"
     },
     {
       "collection": "Theme",
       "mode": "Light",
       "count": 155,
-      "filename": "sloyui-0.20.5-theme-light.tokens.json"
+      "filename": "sloyui-0.20.6-theme-light.tokens.json"
     },
     {
       "collection": "Theme",
       "mode": "Dark",
       "count": 155,
-      "filename": "sloyui-0.20.5-theme-dark.tokens.json"
+      "filename": "sloyui-0.20.6-theme-dark.tokens.json"
     },
     {
       "collection": "SurfaceScheme",
       "mode": "Standard",
       "count": 25,
-      "filename": "sloyui-0.20.5-surfacescheme-standard.tokens.json"
+      "filename": "sloyui-0.20.6-surfacescheme-standard.tokens.json"
     },
     {
       "collection": "SurfaceScheme",
       "mode": "Inverted",
       "count": 25,
-      "filename": "sloyui-0.20.5-surfacescheme-inverted.tokens.json"
+      "filename": "sloyui-0.20.6-surfacescheme-inverted.tokens.json"
     },
     {
       "collection": "SurfaceScheme",
       "mode": "Dimmed",
       "count": 25,
-      "filename": "sloyui-0.20.5-surfacescheme-dimmed.tokens.json"
+      "filename": "sloyui-0.20.6-surfacescheme-dimmed.tokens.json"
     },
     {
       "collection": "Density",
       "mode": "Default",
       "count": 93,
-      "filename": "sloyui-0.20.5-density-default.tokens.json"
+      "filename": "sloyui-0.20.6-density-default.tokens.json"
     },
     {
       "collection": "Density",
       "mode": "Compact",
       "count": 93,
-      "filename": "sloyui-0.20.5-density-compact.tokens.json"
+      "filename": "sloyui-0.20.6-density-compact.tokens.json"
     },
     {
       "collection": "Semantic",
       "mode": "Page",
       "count": 354,
-      "filename": "sloyui-0.20.5-semantic-page.tokens.json"
+      "filename": "sloyui-0.20.6-semantic-page.tokens.json"
     },
     {
       "collection": "Semantic",
       "mode": "Inset",
       "count": 354,
-      "filename": "sloyui-0.20.5-semantic-inset.tokens.json"
+      "filename": "sloyui-0.20.6-semantic-inset.tokens.json"
     },
     {
       "collection": "Semantic",
       "mode": "Panel",
       "count": 354,
-      "filename": "sloyui-0.20.5-semantic-panel.tokens.json"
+      "filename": "sloyui-0.20.6-semantic-panel.tokens.json"
     },
     {
       "collection": "Semantic",
       "mode": "Overlay",
       "count": 354,
-      "filename": "sloyui-0.20.5-semantic-overlay.tokens.json"
+      "filename": "sloyui-0.20.6-semantic-overlay.tokens.json"
     },
     {
       "collection": "Components",
       "mode": "Default",
       "count": 210,
-      "filename": "sloyui-0.20.5-components-default.tokens.json"
+      "filename": "sloyui-0.20.6-components-default.tokens.json"
     },
     {
       "collection": "Borders",
       "mode": "Off",
       "count": 1,
-      "filename": "sloyui-0.20.5-borders-off.tokens.json"
+      "filename": "sloyui-0.20.6-borders-off.tokens.json"
     },
     {
       "collection": "Borders",
       "mode": "On",
       "count": 1,
-      "filename": "sloyui-0.20.5-borders-on.tokens.json"
+      "filename": "sloyui-0.20.6-borders-on.tokens.json"
     }
   ]
 }

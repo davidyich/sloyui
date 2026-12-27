@@ -1,7 +1,7 @@
 {
   "$extensions": {
     "com.sloyui.export": {
-      "version": "0.20.5",
+      "version": "0.20.6",
       "collection": "Sloy UI · Components",
       "mode": "Default"
     }

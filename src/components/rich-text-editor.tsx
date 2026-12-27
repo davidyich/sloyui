@@ -51,6 +51,7 @@ import { useTranslate } from './locale.js';
 import { FloatingActionBar, ScrollArea } from './workbench.js';
 import { createPortal, flushSync } from 'react-dom';
 import { RichTextDocumentTools } from './rich-text-document-tools.js';
+import { ExplicitTooltipContext } from './tooltip-context.js';
 import { richTextInsertionItems, isEmptyRichTextParagraph } from './rich-text-insertion-menu.js';
 import { richTextBlockIcon, richTextBlockIconAccent } from './rich-text-block-icon.js';
 import { richTextColorItems, richTextLayoutItems } from './rich-text-format-menu.js';
@@ -150,6 +151,8 @@ export interface RichTextEditorProps {
   readOnly?: boolean;
   showToolbar?: boolean;
   uiVariant?: 'classic' | 'context';
+  /** Inline aligns the text column with its host. Reserve space for the grip in the leading gutter. */
+  layout?: 'document' | 'inline';
   onCommentRequest?: (text: string) => void;
   toolbarSize?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   className?: string;
@@ -690,10 +693,12 @@ export function RichTextEditor({
   toolbarSize = 'sm',
   showToolbar = false,
   uiVariant = 'classic',
+  layout = 'document',
   onCommentRequest,
   className,
 }: RichTextEditorProps) {
   const t = useTranslate();
+  const explicitTooltip = useContext(ExplicitTooltipContext);
   const parentDragRoot = useContext(DragRootContext);
   const titleId = !parentDragRoot ? richTextDocumentTitleId(value, lockDocumentTitle) : undefined;
   const uid = useId();
@@ -2310,6 +2315,7 @@ export function RichTextEditor({
           ref={editorRoot}
           className={`cap-rich-editor${uiVariant === 'context' ? ' cap-markdown-v2' : ''}${className ? ` ${className}` : ''}`}
           data-rich-editor={uid}
+          data-layout={layout === 'inline' ? layout : undefined}
           data-rail-root={!parentDragRoot || undefined}
           data-disabled={disabled || undefined}
           data-rail-typing={railTyping || undefined}
@@ -2626,7 +2632,7 @@ export function RichTextEditor({
                 >
                   {editable && (
                     <div className="cap-rich-editor-row-actions">
-                      {editable && (
+                      <ExplicitTooltipContext.Provider value={layout === 'inline' || explicitTooltip}>
                         <Button
                           className={`cap-rich-editor-block-action cap-rich-editor-rail${block.id === titleId ? ' cap-rich-editor-title-action' : emptyRail ? ' cap-rich-editor-add-action' : ' cap-rich-editor-handle'}`}
                           data-rich-block-actions="true"
@@ -2765,7 +2771,7 @@ export function RichTextEditor({
                           )}
                           <Icon name={block.id === titleId ? Ellipsis : emptyRail ? Plus : GripVertical} size={14} />
                         </Button>
-                      )}
+                      </ExplicitTooltipContext.Provider>
                     </div>
                   )}
                   <div
