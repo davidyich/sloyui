@@ -1,0 +1,107 @@
+.catalog-feedback-launch {
+  position: fixed;
+  inset-block-start: max(var(--cap-space-3), env(safe-area-inset-top));
+  inset-inline-end: var(--cap-space-3);
+  z-index: 45;
+}
+.catalog-feedback-launch > button {
+  box-shadow: var(--cap-shadow-floating);
+}
+.catalog-feedback-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  pointer-events: none;
+}
+.catalog-feedback-layer[data-inspecting] {
+  z-index: 2000;
+}
+.catalog-feedback-shield {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+html[data-feedback-inspecting] :disabled {
+  pointer-events: auto;
+}
+.catalog-feedback-toolbar,
+.catalog-feedback-confirmation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cap-space-3);
+  padding: var(--cap-space-2) var(--cap-space-3);
+  border-radius: var(--cap-radius-base);
+  box-shadow: var(--cap-shadow-floating);
+  color: var(--cap-content-primary);
+  font-size: var(--cap-font-size-sm);
+}
+.catalog-feedback-toolbar {
+  position: absolute;
+  width: max-content;
+  max-width: calc(100% - var(--cap-space-6));
+  inset-block-start: max(var(--cap-space-3), env(safe-area-inset-top));
+  inset-inline-start: 50%;
+  translate: -50%;
+  pointer-events: auto;
+  transition: opacity var(--cap-duration-fast) ease-out;
+}
+.catalog-feedback-toolbar span,
+.catalog-feedback-confirmation code {
+  display: block;
+  color: var(--cap-content-muted);
+  font-size: var(--cap-font-size-xs);
+}
+.catalog-feedback-mark,
+.catalog-feedback-cursor {
+  position: absolute;
+  outline: 2px solid var(--cap-accent-solid-normal);
+  box-shadow: 0 0 0 3px var(--cap-surface-floating);
+}
+.catalog-feedback-mark[data-area],
+.catalog-feedback-mark[data-selected='true'] {
+  outline-style: dashed;
+}
+.catalog-feedback-cursor {
+  width: 6px;
+  height: 6px;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.catalog-feedback-form {
+  display: grid;
+  gap: var(--cap-space-3);
+}
+.catalog-feedback-dialog .cap-dialog-footer > button {
+  min-inline-size: min(100%, 10rem);
+}
+.catalog-feedback-send-status {
+  min-block-size: 2lh;
+  color: var(--cap-content-secondary);
+}
+.catalog-feedback-receipt {
+  position: absolute;
+  inset-block-start: calc(100% + var(--cap-space-2));
+  inset-inline-end: 0;
+  width: min(23rem, calc(100vw - var(--cap-space-6)));
+  pointer-events: none;
+}
+.catalog-feedback-confirmation {
+  pointer-events: auto;
+}
+.catalog-feedback-confirmation code {
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+  .catalog-feedback-launch > button, .catalog-feedback-toolbar button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .catalog-feedback-toolbar { opacity: 0; }
+  }
+}

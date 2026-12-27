@@ -61,6 +61,20 @@ const colors=graph.collections.find(collection=>collection.key==='Theme')!.varia
 const contexts=['Light','Dark'].flatMap(Theme=>graph.axes.Surface.values.flatMap(Surface=>graph.axes.SurfaceScheme.values.map(SurfaceScheme=>({Theme,Surface,SurfaceScheme}))));
 
 describe('Authoritative v4 runtime',()=>{
+ it('routes reactions, parameter ink and structural dividers through local Invert polarity and restores child Overlay',()=>{
+  for(const theme of ['light','dark'])for(const scheme of ['standard','dimmed']) {
+   const root=node({'data-theme':theme,'data-surface-scheme':scheme,'data-surface':'content'});
+   const invert=node({'data-surface':'invert'},root),overlay=node({'data-surface':'overlay'},invert);
+   for(const [scope,dark]of [[root,theme==='dark'],[invert,theme==='light'],[overlay,theme==='dark']] as const) {
+    expect(scope.get('--cap-reaction-hover')).toContain(dark?'calc(6 * 1%)':'calc(4 * 1%)');
+    expect(scope.get('--cap-reaction-base')).toBe(dark?root.get('--cap-palette-white'):root.get('--cap-palette-black'));
+    expect(scope.get('--cap-parameter-fill-ink')).toBe(dark?'20%':'8%');
+    expect(scope.get('--cap-divider-default')).toBe(scope.get('--cap-v4-theme-border-default'));
+    expect(scope.get('--cap-divider-strong')).toBe(scope.get('--cap-v4-theme-border-strong'));
+   }
+  }
+ });
+
  it('keeps decorative boundaries quiet through nested context and Borders overrides without fading focus or pigments',()=>{
   const paint=(scope:Node,role:string)=>{
    const expanded=scope.get('--cap-'+role)!;

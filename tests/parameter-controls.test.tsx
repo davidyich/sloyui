@@ -8,6 +8,18 @@ class TestPointerEvent extends MouseEvent { pointerId:number; constructor(type:s
 afterEach(()=>{vi.restoreAllMocks();vi.unstubAllGlobals();});
 
 describe('ParameterSlider',()=>{
+  it('keeps the visual value and native range aligned when a continuous value becomes discrete',()=>{
+    const {container,rerender}=render(<ParameterSlider label="Mode" value={64.21875} step="any" showHandle/>);
+    expect(screen.getByRole('slider',{name:'Mode'})).toHaveValue('64.21875');
+    rerender(<ParameterSlider label="Mode" value={64.21875} step={10} showHandle/>);
+    expect(screen.getByRole('slider',{name:'Mode'})).toHaveValue('60');
+    expect(container.querySelector('output')).toHaveTextContent('60');
+    expect(container.querySelector('.cap-parameter-slider')).toHaveStyle('--cap-parameter-progress: 60%');
+    rerender(<ParameterSlider label="Mode" value={117} min={20} max={117} step={5}/>);
+    expect(screen.getByRole('slider',{name:'Mode'})).toHaveValue('115');
+    expect(container.querySelector('output')).toHaveTextContent('115');
+  });
+
   it('keeps native forms and optional visual values independent, with one accessible label',()=>{
     const {container,rerender}=render(<form><ParameterSlider label="Corner" name="corner" defaultValue={16} max={32} suffix="px" showHandle icon={<span>*</span>}/></form>);
     const slider=screen.getByRole('slider',{name:'Corner'});
@@ -83,6 +95,26 @@ describe('ParameterSlider',()=>{
     expect(container.querySelector('.cap-parameter-ticks')).toBeNull();
     rerender(<ParameterSlider label="Steps" min={0} max={100} step={10}/>);
     expect(container.querySelector('.cap-parameter-ticks')).toBeNull();
+  });
+  it('supports continuous native changes and grip dragging without step marks',()=>{
+    vi.stubGlobal('PointerEvent',TestPointerEvent);
+    const commit=vi.fn();const {container}=render(<ParameterSlider label="Continuous" defaultValue={25} step="any" showTicks showHandle onValueCommit={commit}/>);
+    const slider=screen.getByRole('slider',{name:'Continuous'});
+    expect(slider).toHaveAttribute('step','any');expect(container.querySelector('.cap-parameter-ticks')).toBeNull();
+    fireEvent.change(slider,{target:{value:'25.125'}});expect(slider).toHaveValue('25.125');
+    vi.spyOn(container.querySelector('.cap-parameter-handle-slot')!,'getBoundingClientRect').mockReturnValue({left:20,right:40,top:0,bottom:32,width:20,height:32,x:20,y:0,toJSON:()=>({})});
+    vi.spyOn(container.querySelector('.cap-parameter-handle-layer')!,'getBoundingClientRect').mockReturnValue({left:0,right:200,top:0,bottom:32,width:200,height:32,x:0,y:0,toJSON:()=>({})});
+    fireEvent.pointerDown(slider,{button:0,pointerId:2,clientX:30,clientY:16});
+    fireEvent.pointerMove(slider,{pointerId:2,clientX:31,clientY:16});expect(slider).toHaveValue('25.625');
+    fireEvent.pointerUp(slider,{pointerId:2,clientX:31,clientY:16});expect(commit).toHaveBeenLastCalledWith(25.625);
+  });
+  it('bounds invalid steps and omits marks for unsafe dense ranges',()=>{
+    const {container,rerender}=render(<ParameterSlider label="Safe" min={0} max={100} step={Number.NaN} showTicks/>);
+    expect(screen.getByRole('slider')).toHaveAttribute('step','1');expect(container.querySelector('.cap-parameter-ticks')).toBeNull();
+    rerender(<ParameterSlider label="Safe" min={0} max={100} step={Number.MIN_VALUE} showTicks/>);
+    expect(container.querySelector('.cap-parameter-ticks')).toBeNull();
+    rerender(<ParameterSlider label="Safe" min={20} max={10} step={-2} showTicks/>);
+    expect(screen.getByRole('slider')).toBeDisabled();expect(container.querySelector('.cap-parameter-ticks')).toBeNull();
   });
   it('rolls back cancelled gestures and commits only final pointer/key values',()=>{
     vi.stubGlobal('PointerEvent',TestPointerEvent);const commit=vi.fn();

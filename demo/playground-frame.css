@@ -132,3 +132,12 @@
 
 /* Consumer-authored preview surfaces follow the selected corner shape too. */
 .playground-rounded-sample { corner-shape:var(--cap-corner-shape,round); }
+
+/* The inspector row owns hover paint; nested value controls stay transparent. */
+.playground-parameter-text.cap-field:has(input:not(:disabled)):is(:hover,:focus-within),
+.playground-parameter-color .cap-color-picker:has(button:not(:disabled)):is(:hover,:focus-within),
+.playground-focus-token .cap-popup-select:has(button:not(:disabled)):is(:hover,:focus-within) { background:var(--cap-control-hover); }
+.playground-parameter-text.cap-field > .cap-input:not(:disabled):not([aria-disabled=true]):is(:hover,:active,:focus,:focus-visible,[data-state=hover],[data-state=pressed]),
+.playground-parameter-icon .cap-labeled-control .cap-input:not(:disabled):not([aria-disabled=true]):is(:hover,:active,:focus,:focus-visible,[data-state=hover],[data-state=pressed]),
+.playground-parameter-color .cap-color-trigger:not(:disabled):is(:hover,:focus-visible,[aria-expanded=true]),
+.playground-focus-token .cap-popup-select-trigger:not(:disabled):is(:hover,:focus-visible,[aria-expanded=true]) { background:transparent; }

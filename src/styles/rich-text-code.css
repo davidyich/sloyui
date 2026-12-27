@@ -1,0 +1,21 @@
+.cap-rich-code-surface{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;font-family:var(--cap-font-code);font-size:12px;line-height:1.75;tab-size:2;text-align:left}
+.cap-rich-code-surface[data-numbered]{grid-template-columns:max-content minmax(0,1fr);column-gap:var(--cap-space-4)}
+.cap-rich-code-content{position:relative;min-width:0}
+.cap-rich-code-overlay{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none}
+.cap-rich-code .cap-rich-code-overlay pre,.cap-rich-code .cap-rich-code-static{margin:0;padding:0;border:0;background:transparent;font:inherit;line-height:inherit;tab-size:inherit;white-space:pre;max-width:100%;min-height:1.75em}
+.cap-rich-code-overlay pre{overflow:visible!important;will-change:transform}
+.cap-rich-code .cap-rich-code-static{overflow:auto}
+.cap-rich-code-surface[data-wrap] .cap-rich-code-overlay pre,.cap-rich-code-surface[data-wrap] .cap-rich-code-static{white-space:pre-wrap;overflow-wrap:anywhere}
+.cap-rich-code-editing [contenteditable]{color:transparent!important;caret-color:var(--cap-code-foreground)}
+.cap-rich-code-editing [contenteditable]::selection,.cap-rich-code-editing [contenteditable] *::selection{color:var(--cap-code-foreground);background:var(--cap-accent-normal)}
+.cap-rich-code-surface[data-composing] .cap-rich-code-editing [contenteditable]{color:var(--cap-code-foreground)!important}
+.cap-rich-code-surface[data-composing] .cap-rich-code-overlay{visibility:hidden}
+.cap-rich-code-gutter-clip{overflow:hidden;min-width:2ch;max-height:100%;user-select:none;pointer-events:none}
+.cap-rich-code-gutter{color:var(--cap-content-caption);font-variant-numeric:tabular-nums;text-align:right}
+.cap-rich-code-gutter span{display:block;min-height:1.75em}
+.cap-rich-code-measure{position:absolute;inset-block-start:0;inset-inline-start:0;visibility:hidden;pointer-events:none;user-select:none;white-space:pre;height:0;overflow:hidden;contain:strict}
+.cap-rich-code-measure span{display:block;min-height:1.75em}
+.cap-rich-code-surface[data-wrap] .cap-rich-code-measure{white-space:pre-wrap;overflow-wrap:anywhere}
+.cap-rich-code-collapsed,.cap-rich-code-language{color:var(--cap-content-muted);font-size:var(--cap-font-size-xs)}
+.cap-rich-code .cap-code-actions{flex-wrap:wrap;justify-content:flex-end}
+@media(forced-colors:active){.cap-rich-code-editing [contenteditable]{color:CanvasText!important}.cap-rich-code-overlay{display:none}}

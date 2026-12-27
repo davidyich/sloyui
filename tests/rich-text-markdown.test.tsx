@@ -80,3 +80,87 @@ it('keeps reordered unterminated source blocks separate', () => {
 it('escapes new paragraph block markers rather than creating unintended headings or lists', () => {
   expect(richTextToMarkdown({ blocks: [createRichTextBlock('paragraph', [{ text: '# literal\n2. literal' }])] })).toBe('\\# literal\n2\\. literal\n');
 });
+
+it('retains every extension payload, inline object, block style and nested data after Markdown edits', () => {
+  const block = { ...createRichTextBlock('reminder', [{ text: 'Meet' }]), align: 'center' as const, color: 'red', background: 'yellow', indent: 2, data: { date: '2026-11-06', enabled: true, unknown: { closing: '--> <script>', list: [1, false, null] } } };
+  const source = richTextToMarkdown({ blocks: [block] });
+  expect(source).toContain('<!-- sloy:block ');
+  const next = markdownToRichText(source, { extensions: true });
+  const { id: _id, markdown: _markdown, ...actual } = next.blocks[0];
+  const { id: _old, ...expected } = block;
+  expect(actual).toEqual(expected);
+  expect(richTextToMarkdown(next)).toBe(source);
+});
+
+it('parses standalone escaped image labels while retaining their original Markdown bytes', () => {
+  const source = '![A \\[label\\]](https://example.com/image.png)\r\n';
+  const document = markdownToRichText(source, { extensions: true });
+  expect(document.blocks[0].type).toBe('image');
+  expect(document.blocks[0].data).toMatchObject({ name: 'A [label]', src: 'https://example.com/image.png' });
+  expect(richTextToMarkdown(document)).toBe(source);
+});
+
+it.each(['javascript:alert(1)', 'data:image/svg+xml;base64,PHN2Zz4=', '//evil.test/image.png'])('keeps unsafe image syntax opaque: %s', url => {
+  const source = `![unsafe](${url})\n`;
+  const document = markdownToRichText(source, { extensions: true });
+  expect(document.blocks[0].type).toBe('markdown-source');
+  expect(richTextToMarkdown(document)).toBe(source);
+});
+
+it('imports and edits standard headings, todos, formulas and tables without extension envelopes', () => {
+  const source = '###### Small\r\n\r\n- [ ] Task\r\n\r\n$$\r\nx^2\r\n$$\r\n\r\n| A | B |\r\n| --- | --- |\r\n| 1 | 2 |\r\n';
+  const document = markdownToRichText(source, { extensions: true });
+  expect(document.blocks.map(block => block.type)).toEqual(['heading6', 'todo', 'formula', 'table']);
+  expect(richTextToMarkdown(document)).toBe(source);
+  document.blocks[0].content = [{ text: 'Updated' }];
+  document.blocks[1].data = { checked: true };
+  document.blocks[2].data = { expression: 'y^2' };
+  document.blocks[3].data = { rows: [['New', 'B'], ['1', '2']] };
+  const result = richTextToMarkdown(document);
+  expect(result).toContain('###### Updated'); expect(result).toContain('- [x] Task'); expect(result).toContain('y^2'); expect(result).toContain('| New | B |'); expect(result).not.toContain('sloy:block');
+});
+
+it.each(['image.png', '../image.png', 'data:image/png;base64,YQ==', 'https://example.com/a.png'])('imports a safe standard image %s', src => {
+  const document = markdownToRichText(`![Image](${src})\n`, { extensions: true });
+  expect(document.blocks[0].type).toBe('image');
+  document.blocks[0].data = { src, name: 'Changed' };
+  expect(richTextToMarkdown(document)).toBe(`![Changed](${src})\n`);
+});
+
+it.each([{ type: 'paragraph', content: [null] }, { type: 'paragraph', content: [{text: 3}] }, { type: 'paragraph', content: [{text: 'bad', marks: 'bold'}] }, {type: 'paragraph', content: [{text: 'x', inline: {type: null}}]}])('preserves malformed extension payload as opaque source', payload => {
+  const source = `<!-- sloy:block ${JSON.stringify(payload)} -->\nFallback\n<!-- /sloy:block -->\n`;
+  const document = markdownToRichText(source, { extensions: true });
+  expect(document.blocks[0].type).toBe('markdown-source');
+  expect(richTextToMarkdown(document)).toBe(source);
+});
+
+it('retains merged table cells in readable Markdown with lossless extension data', () => {
+  const block = createRichTextBlock('table'); block.data = { rows: [[{text: 'Merged', colSpan: 2}], ['A', 'B']], header: true };
+  const source = richTextToMarkdown({blocks: [block]});
+  expect(source).toContain('| Merged');
+  expect(markdownToRichText(source, {extensions:true}).blocks[0].data).toEqual(block.data);
+});
+
+it('keeps mixed paragraph images editable inline and preserves their surrounding source until edited', () => {
+  const source = 'Before ![A \\[label\\]](../image.png "Caption") after **bold**.\r\n';
+  const document = markdownToRichText(source, {extensions:true});
+  expect(document.blocks[0].type).toBe('paragraph');
+  expect(document.blocks[0].content?.find(run => run.inline)?.inline).toMatchObject({type:'image',data:{src:'../image.png',name:'A [label]',caption:'Caption'}});
+  expect(richTextToMarkdown(document)).toBe(source);
+  document.blocks[0].content![0].text = 'Changed ';
+  const edited = richTextToMarkdown(document);
+  expect(edited).toContain('Changed ![A \\[label\\]](../image.png "Caption")');
+  expect(markdownToRichText(edited, {extensions:true}).blocks[0].content).toEqual(document.blocks[0].content);
+});
+
+it('keeps escaped image destinations and nested invalid extension blocks safe', () => {
+  const source = '![Name](image\\(1\\).png)\n';
+  const document = markdownToRichText(source, {extensions:true});
+  expect(document.blocks[0].data).toMatchObject({src:'image(1).png'});
+  expect(richTextToMarkdown(document)).toBe(source);
+  const invalid = '<!-- sloy:block '+ JSON.stringify({type:'grid',data:{columns:[{blocks:[{type:'paragraph',content:[null]}]}]}}) +' -->\nGrid\n<!-- /sloy:block -->\n';
+  expect(markdownToRichText(invalid, {extensions:true}).blocks[0].type).toBe('markdown-source');
+});
+it('recognizes a BOM-prefixed heading while preserving original bytes and CRLF after edits',()=>{
+ const source='\uFEFF# Heading\r\n\r\nParagraph\r\n';const document=markdownToRichText(source,{extensions:true});expect(document.blocks[0].type).toBe('heading1');expect(richTextToMarkdown(document)).toBe(source);document.blocks[0].content=[{text:'Edited'}];expect(richTextToMarkdown(document)).toBe(source.replace('Heading','Edited'));
+});

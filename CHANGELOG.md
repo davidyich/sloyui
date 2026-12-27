@@ -1,5 +1,65 @@
 # Changelog
 
+## 0.20.5 — 2026-12-24
+
+- Let catalogue administrators select an element or a region, choose a project and submit a private comment. Retry an unconfirmed submission without changing its request ID.
+
+## 0.20.4 — 2026-11-26
+
+- Open editor block action menus to the right of their handles, with viewport-aware placement and scrolling.
+
+## 0.20.3 — 2026-11-05
+
+- Show one block handle beside the first line under the pointer. The optional type glyph and drag dots share one button. Empty paragraphs offer a plus that inserts a chosen block in place.
+- Put type conversion and block-specific commands directly in the handle menu. Anchor tall menus within the viewport and keep the active handle with its menu.
+
+## 0.20.2 — 2026-11-05
+
+- Space editor menu rows and submenu levels, match inner highlights to their panels and show text and background colors in the same palette. Group paragraph alignment and indentation into one panel.
+- Keep the note title first when reordering. Show an optional colored block-type glyph beside the drag grip. Center the Playground preview and let the Markdown source field grow to fit its text.
+
+## 0.20.1 — 2026-11-05
+
+- Add optional Markdown document covers, a reading view, heading navigation, and find and replace across text, columns and table cells.
+- Highlight code while typing, choose code wrapping and line numbers, edit captions from the code header, and pick a callout emoji. Drag column dividers to adjust proportions. New images use their intrinsic size within the column and a pointer resize can be undone in one step. Escape and ArrowLeft close one pointer-open submenu at a time.
+
+## 0.20.0 — 2026-11-05
+
+- Edit Markdown documents with native block commands, rich selections, images, attachments, tables, columns, LaTeX, page actions, reminders and countdowns. Standard Markdown remains portable. Sloy block metadata preserves richer settings on reopen.
+- Open nested commands from the grip or context click. The reusable CascadingMenu follows pointer movement between levels and supports keyboard and touch. The block style label is opt-in.
+
+## 0.19.17 — 2026-11-05
+
+- Synchronize ParameterSlider values, fill and native range when changing from continuous movement to a numeric step; Playground snaps its value when the movement mode or step changes.
+
+## 0.19.16 — 2026-11-05
+
+- Keep text/icon parameter value controls transparent in hover, pressed and focus states, including after CSS transitions settle; the whole inspector row owns the paint.
+- Translate the continuous-movement option and document its ParameterSlider API.
+
+## 0.19.15 — 2026-11-05
+
+- Remove a late catalogue header background override so Dark Dimmed navigation actions retain their lighter local control fill.
+
+## 0.19.14 — 2026-11-05
+
+- Administration uses comfortable container-aware spacing, external multiline labels, a bounded kit-history scroller and a separate administrator-session block.
+- Catalogue header actions inherit Workspace; neutral fills remain consistent in Dimmed. Sidebar rows collapse with their complete spacing footprint and support interrupted/reduced motion.
+- Runtime hover/pressed reactions, structural dividers and ParameterSlider fill strength follow local Invert polarity. SidebarPanel inherits its surface by default; RadioGroup, ColorPicker and chart backing paints preserve local context.
+- ParameterSlider supports `step="any"` for continuous movement; optional discrete marks are centered with the grip. Playground choice/text/color rows share one hover surface, and the Light/Dark choice example belongs to Select.
+
+## 0.19.13 — 2026-10-31
+
+- Keep the navigation/main separator visible against both adjacent surfaces with a single Borders-aware semantic stroke.
+- Animate the right component sidebar when opening and closing, preserving focus, rapid reversal and reduced-motion behavior.
+
+## 0.19.12 — 2026-10-31
+
+- Group Colors and themes and Surfaces and borders under Foundations; keep Palette Lab separate.
+- Localize documentation navigation and reuse shared smooth hover, selection and keyboard behavior.
+- Correct Light/Dimmed Workspace to the existing neutral ramp step matching the verified Codex desktop fallback; preserve semantic surface roles.
+- Show semantic boundaries between painted catalogue surfaces and Glass/Invert examples whenever Borders is enabled, independently of scheme.
+
 ## 0.19.11 — 2026-10-31
 
 - Use Workspace for Palette Lab navigation and inspector panels while the central canvas keeps Content; preserve semantic controls, scheme and border behavior.

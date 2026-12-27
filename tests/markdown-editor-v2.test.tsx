@@ -16,19 +16,24 @@ function Fixture({ changed = () => {} }: { changed?: (value: string) => void }) 
 }
 
 describe('MarkdownEditorV2 contextual tools', () => {
-  it('has no static toolbar and changes palettes in place while retaining selected text', async () => {
+  it('changes both colors in one palette without losing the range or its other marks', async () => {
     const user = userEvent.setup(), changed = vi.fn(); render(<Fixture changed={changed}/>);
     expect(screen.queryByRole('toolbar')).toBeNull();
-    select(screen.getByRole('textbox', {name: 'Note v2, блок 1'}), 6, 11);
-    await user.click(screen.getByRole('button', {name: 'Цвет текста'}));
-    expect(screen.getAllByRole('toolbar')).toHaveLength(1);
-    expect(screen.queryByRole('button', {name: 'Полужирный (⌘/Ctrl+B)'})).toBeNull();
-    await user.click(screen.getByRole('button', {name: 'Текст: Красный'}));
+    select(screen.getByRole('textbox', {name:'Note v2, блок 1'}), 6, 11);
+    await user.click(screen.getByRole('button', {name:'Цвета'}));
+    const red = screen.getByRole('menuitemradio', {name:'Цвет текста · Красный'});
+    await user.click(red);
     expect(changed).toHaveBeenLastCalledWith('Hello <span data-cap-color="red">clear</span> world\n');
-    expect(screen.getByRole('button', {name: 'Текст: Красный'})).toHaveAttribute('aria-pressed', 'true');
-    await user.click(screen.getByRole('button', {name: 'Назад к форматированию'}));
-    await user.click(screen.getByRole('button', {name: 'Полужирный (⌘/Ctrl+B)'}));
-    expect(changed).toHaveBeenLastCalledWith('Hello <span data-cap-color="red">**clear**</span> world\n');
+    expect(red).toHaveAttribute('aria-checked','true');
+    await user.click(screen.getByRole('menuitemradio', {name:'Цвет фона · Синий'}));
+    expect(red).toHaveAttribute('aria-checked','true');
+    const colored = markdownToRichText(changed.mock.lastCall![0],{extensions:true}).blocks[0].content!;
+    expect(colored).toEqual([{text:'Hello '},{text:'clear',color:'red',highlight:'blue'},{text:' world'}]);
+    await user.click(screen.getByRole('menuitem', {name:'Сбросить цвета'}));
+    expect(changed).toHaveBeenLastCalledWith('Hello clear world\n');
+    await user.keyboard('{Escape}');
+    await user.click(screen.getByRole('button', {name:'Полужирный (⌘/Ctrl+B)'}));
+    expect(changed).toHaveBeenLastCalledWith('Hello **clear** world\n');
   });
 
   it('formats a selection spanning multiple editing hosts without changing unselected text', async () => {

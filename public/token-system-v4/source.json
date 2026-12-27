@@ -263,7 +263,16 @@
     "reference": {
       "fileKey": "E6Qw912qUU0h9JDplYzQsp",
       "standardNode": "19:60",
-      "dimmedNode": "19:130"
+      "dimmedNode": "19:130",
+      "lightDimmedWorkspace": {
+        "application": "Codex 26.1027.30824 (22943)",
+        "capturedAt": "2026-10-31",
+        "evidence": "Source-derived desktop fallback; not active-window pixels or user settings.",
+        "role": "--app-color-background-surface-under",
+        "formula": "Math.round(255 + (inkChannel - 255) * 0.04), ink #1a1c1f, contrast 45: #F6F6F6",
+        "sourceAsset": "webview/assets/app-theme-ff3db5bd1e7e.js",
+        "sourceSha256": "4a0215030b8ef717b2bef91ac5c6f5c53f3669e8c63836c2a43b5f66e68bf46f"
+      }
     },
     "Standard": {
       "Shell": {
@@ -289,7 +298,7 @@
         "dark": 0.1568627450980392
       },
       "Workspace": {
-        "light": 0.984313725490196,
+        "light": 0.9647058823529412,
         "dark": 0.11764705882352941
       },
       "Content": {

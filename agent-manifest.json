@@ -13,12 +13,13 @@
     "developIconFile": "sloyui-develop-icon.svg"
   },
   "package": "sloyui",
-  "version": "0.19.11",
+  "version": "0.20.5",
   "framework": "React >=19",
   "module": "ESM",
-  "componentCount": 93,
-  "exportedComponentCount": 107,
+  "componentCount": 94,
+  "exportedComponentCount": 108,
   "compatibilityAliases": {
+    "MarkdownRichTextEditor": "RichTextEditor with a controlled Markdown string",
     "Badge": "Tag",
     "TypeLabel": "Tag with icon=page",
     "FloatingField": "Input with labelPlacement=inside (archived compatibility export)",
@@ -179,7 +180,8 @@
           "ButtonGroup",
           "SplitButton",
           "ActionBar",
-          "FloatingActionBar"
+          "FloatingActionBar",
+          "CascadingMenu"
         ]
       },
       {
@@ -349,7 +351,8 @@
           "CommandPalette",
           "HoverPanel",
           "BottomSheet",
-          "PreviewRail"
+          "PreviewRail",
+          "CascadingMenu"
         ]
       },
       {
@@ -513,7 +516,8 @@
           "HoverPanel",
           "BottomSheet",
           "ResizableCard",
-          "ResizablePanelGroup"
+          "ResizablePanelGroup",
+          "CascadingMenu"
         ]
       },
       {
@@ -781,7 +785,7 @@
             "Invert",
             "Glass"
           ],
-          "variables": 944
+          "variables": 780
         },
         {
           "name": "SurfaceScheme",
@@ -790,7 +794,7 @@
             "Dimmed",
             "Inverted"
           ],
-          "variables": 178
+          "variables": 14
         },
         {
           "name": "Theme",
@@ -827,10 +831,10 @@
           "variables": 1
         }
       ],
-      "variableCount": 2161,
+      "variableCount": 1833,
       "source": "figma/token-system-v4/source.json",
       "graph": "figma/token-system-v4/graph.json",
-      "sourceHash": "ffa430e165b9324889f96eb275a998f9b3992923e433e4d56619ea6d661e5ed6",
+      "sourceHash": "4a345a672bb5c9b18b92f656725b3eb5aa9e6d194dacebb1ea3ebe986fc35cbe",
       "includesRuntimeSurfaceContext": true,
       "actualDocumentUpdatedForVersion": true,
       "fileKey": "xRYNECwkEL2UISeHASLa31",
@@ -6303,10 +6307,10 @@
       "usage": "Управляйте open и onOpenChange в приложении. Используйте встроенную клавиатурную навигацию; не добавляйте второй focus trap.",
       "agentNotes": "Controlled custom portal; Tab trapping, Escape, focus restoration, inert background and scroll locking. Own surface is floating; nearest theme/accent/surface-scheme/borders are preserved. Overlay gutter is 12px.",
       "related": [
+        "CascadingMenu",
         "HoverPanel",
         "Popover",
-        "BottomSheet",
-        "CommandPalette"
+        "BottomSheet"
       ]
     },
     "Drawer": {
@@ -6525,6 +6529,113 @@
         "Progress"
       ]
     },
+    "CascadingMenu": {
+      "id": "cp-108",
+      "status": "needs-review",
+      "groups": [
+        "actions",
+        "overlays"
+      ],
+      "primaryGroup": "overlays",
+      "introduced": "0.19.15",
+      "version": "0.2.2",
+      "changelogSource": "source/component-history.json",
+      "purpose": "Controlled nested action menu with an external trigger or context point",
+      "props": "open: boolean; onOpenChange: (open:boolean)=>void; anchorRef: RefObject<HTMLElement>; items: CascadingMenuItem[]; label: string; point?: {x,y}; placement?: bottom-start|right-start; anchorGap?: number; id?, className?: string; translucent?: boolean",
+      "example": "<CascadingMenu open={open} onOpenChange={setOpen} anchorRef={triggerRef} items={items} label=\"Actions\" />",
+      "catalogueRoute": "#CascadingMenu",
+      "catalogueGroup": "Окна и панели",
+      "behavior": "Controlled menu below or beside a trigger, or at a viewport point. Tall menus scroll within the available space. Arrow keys navigate levels; Escape closes a level or restores focus; outside pointer dismisses.",
+      "source": "src/components/cascading-menu.tsx",
+      "instruction": "docs/components/cp-108.md",
+      "api": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "default": null,
+          "description": "Открытое состояние в управляемом режиме."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": true,
+          "default": null,
+          "description": "Запрос на изменение открытого состояния."
+        },
+        {
+          "name": "anchorRef",
+          "type": "RefObject<HTMLElement | null>",
+          "required": true,
+          "default": null,
+          "description": "Настройка anchorRef; допустимые значения указаны в типе."
+        },
+        {
+          "name": "point",
+          "type": "{ x: number; y: number; }",
+          "required": false,
+          "default": null,
+          "description": "Настройка point; допустимые значения указаны в типе."
+        },
+        {
+          "name": "placement",
+          "type": "\"bottom-start\" | \"right-start\"",
+          "required": false,
+          "default": "'bottom-start'",
+          "description": "Настройка placement; допустимые значения указаны в типе."
+        },
+        {
+          "name": "anchorGap",
+          "type": "number",
+          "required": false,
+          "default": "8",
+          "description": "Настройка anchorGap; допустимые значения указаны в типе."
+        },
+        {
+          "name": "items",
+          "type": "CascadingMenuItem[]",
+          "required": true,
+          "default": null,
+          "description": "Элементы со стабильными уникальными идентификаторами."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Видимая или доступная подпись."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Дополнительный класс корневого элемента."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Идентификатор элемента."
+        },
+        {
+          "name": "translucent",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Настройка translucent; допустимые значения указаны в типе."
+        }
+      ],
+      "usage": "Управляйте open и onOpenChange в приложении. Используйте встроенную клавиатурную навигацию; не добавляйте второй focus trap.",
+      "agentNotes": "Controlled menu below or beside a trigger, or at a viewport point. Tall menus scroll within the available space. Arrow keys navigate levels; Escape closes a level or restores focus; outside pointer dismisses.",
+      "related": [
+        "CommandPalette",
+        "Menu",
+        "Dialog",
+        "HoverPanel"
+      ]
+    },
     "Menu": {
       "id": "cp-040",
       "status": "needs-review",
@@ -6605,9 +6716,9 @@
       "agentNotes": "Shared moving hover is separate from keyboard focus/selection. Arrows/Home/End/typeahead skip disabled entries; Escape restores trigger focus; outside pointer dismisses.",
       "related": [
         "CommandPalette",
+        "CascadingMenu",
         "ActionBar",
-        "Button",
-        "ButtonGroup"
+        "Button"
       ]
     },
     "Popover": {
@@ -6709,10 +6820,10 @@
       "usage": "Управляйте open и onOpenChange в приложении. Используйте встроенную клавиатурную навигацию; не добавляйте второй focus trap.",
       "agentNotes": "triggerContent customizes its accessible labelled trigger; triggerIcon renders a labelled IconButton without a chevron. Optional controlled state; Escape/outside dismiss; position is clamped to viewport gutters. Own floating surface preserves theme/accent/surface-scheme/borders/radius/shadow. size affects the trigger; popup content does not inherit toolbar sizing.",
       "related": [
+        "CascadingMenu",
         "Dialog",
         "HoverPanel",
-        "BottomSheet",
-        "CommandPalette"
+        "BottomSheet"
       ]
     },
     "CommandPalette": {
@@ -6775,9 +6886,9 @@
       "agentNotes": "One moving active-result indicator follows pointer and keyboard selection. Hover never scrolls the list; keyboard/filter changes reveal the active result. Filters locally; arrows select, Enter activates, Escape dismisses. The consumer registers any global shortcut. showTitle=false places search beside the close action and retains an accessible hidden heading; result scrolling uses surface gradients between the fixed header and footer.",
       "related": [
         "Menu",
+        "CascadingMenu",
         "ActionBar",
-        "Button",
-        "ButtonGroup"
+        "Button"
       ]
     },
     "Toast": {
@@ -8096,14 +8207,14 @@
         "date": "2026-10-07",
         "record": "docs/revision-2026-10-07.md"
       },
-      "version": "0.12.5",
+      "version": "0.12.6",
       "changelogSource": "source/component-history.json",
       "purpose": "Sidebar with fixed header/footer and scrollable middle",
-      "props": "label: string; header?, footer?: ReactNode; footerAlign?: start|center|end|stretch (start); width?: CSSProperties.width; surface?: base|canvas|raised|floating (canvas); children; aside props",
+      "props": "label: string; header?, footer?: ReactNode; footerAlign?: start|center|end|stretch (start); width?: CSSProperties.width; surface?: inherit|shell|workspace|content|overlay|invert|glass|base|canvas|raised|floating (inherit); children; aside props",
       "example": "<SidebarPanel label=\"Workspace\" header=\"My space\" footerAlign=\"end\" style={{height: 480}} footer={<FloatingActionBar label=\"Tools\" position=\"static\">…</FloatingActionBar>}><Accordion title=\"Projects\" variant=\"navigation\" open>…</Accordion></SidebarPanel>",
       "catalogueRoute": "#SidebarPanel",
       "catalogueGroup": "Навигация",
-      "behavior": "Constrain its height; header/footer stay outside the middle ScrollArea. Header is a caption; footer is muted and padded, with compact start/end/center or explicit stretch alignment. Compose groups with Accordion variant=navigation and SidebarItem count/color. Surface defaults to canvas; choose surface explicitly to adapt secondary controls.",
+      "behavior": "Constrain its height; header/footer stay outside the middle ScrollArea. Header is a caption; footer is muted and padded, with compact start/end/center or explicit stretch alignment. Compose groups with Accordion variant=navigation and SidebarItem count/color. Surface defaults to inherit, including Invert; choose an explicit surface only when the panel establishes its own context.",
       "source": "src/components/workbench.tsx",
       "instruction": "docs/components/cp-052.md",
       "api": [
@@ -8151,9 +8262,9 @@
         },
         {
           "name": "surface",
-          "type": "Surface",
+          "type": "\"inherit\" | Surface",
           "required": false,
-          "default": "'canvas'",
+          "default": "'inherit'",
           "description": "Поверхность и её контекст вторичных цветов."
         },
         {
@@ -8193,7 +8304,7 @@
         }
       ],
       "usage": "Выберите surface под контекст навигации. Размещайте последовательные SidebarItem и Accordion; нижние действия передавайте отдельным footer.",
-      "agentNotes": "Constrain its height; header/footer stay outside the middle ScrollArea. Header is a caption; footer is muted and padded, with compact start/end/center or explicit stretch alignment. Compose groups with Accordion variant=navigation and SidebarItem count/color. Surface defaults to canvas; choose surface explicitly to adapt secondary controls.",
+      "agentNotes": "Constrain its height; header/footer stay outside the middle ScrollArea. Header is a caption; footer is muted and padded, with compact start/end/center or explicit stretch alignment. Compose groups with Accordion variant=navigation and SidebarItem count/color. Surface defaults to inherit, including Invert; choose an explicit surface only when the panel establishes its own context.",
       "related": [
         "SidebarItem",
         "TreeView",
@@ -9634,7 +9745,7 @@
         "date": "2026-10-07",
         "record": "docs/revision-2026-10-07.md"
       },
-      "version": "0.12.6",
+      "version": "0.12.7",
       "changelogSource": "source/component-history.json",
       "purpose": "Keyboard navigable hierarchical navigation",
       "props": "nodes: TreeNode[]; label: string; selectedId?, onSelect?, expandedIds?, defaultExpandedIds?, onExpandedChange?, size?, showGuides?, className?; TreeNode {id,label,icon?,children?,disabled?,meta?,href?}",
@@ -9888,10 +9999,10 @@
       "usage": "Управляйте open и onOpenChange в приложении. Используйте встроенную клавиатурную навигацию; не добавляйте второй focus trap.",
       "agentNotes": "Use the exported HoverPanel component. Preview panel on hover, focus and click. Read its typed API and example; bind referenced data and callbacks in the consumer. Preserve accessible labels, keyboard behavior and reduced motion.",
       "related": [
+        "CascadingMenu",
         "Dialog",
         "Popover",
-        "BottomSheet",
-        "CommandPalette"
+        "BottomSheet"
       ]
     },
     "ComboBox": {
@@ -10344,7 +10455,7 @@
         "selection"
       ],
       "primaryGroup": "fields",
-      "version": "0.12.6",
+      "version": "0.12.7",
       "changelogSource": "source/component-history.json",
       "purpose": "Accessible single choice group with card variant",
       "props": "options: readonly RadioGroupOption[] {value,label,description?,meta?,disabledReason?,icon?,disabled?}; label: string; value?, defaultValue?, onValueChange?, name?, variant?: plain|cards|surface|ghost, orientation?: horizontal|vertical, layout?: list|grid, contrast?: boolean (default true: solid accent; false: soft accent), disabled?, error?, size?, focusRing?",
@@ -10474,7 +10585,7 @@
         "date": "2026-10-07",
         "record": "docs/revision-2026-10-07.md"
       },
-      "version": "0.12.4",
+      "version": "0.12.5",
       "changelogSource": "source/component-history.json",
       "purpose": "Palette and custom color choice with format conversion",
       "props": "label: string; value?, defaultValue?, onValueChange?, name?, palette? (empty by default), showRecent?:boolean (false), swatches?, defaultSwatches?, onSwatchesChange?, maxSwatches?:number (7), background?, format?: hex|rgb|hsl|oklch, disabled?, description?, error?, size?, variant?: surface|ghost, focusRing?",
@@ -10974,14 +11085,14 @@
         "date": "2026-10-07",
         "record": "docs/revision-2026-10-07.md"
       },
-      "version": "0.12.6",
+      "version": "0.13.4",
       "changelogSource": "source/component-history.json",
       "purpose": "Controlled block editor with grip-only drag, insertion marker, block menu, marks and slash presets",
-      "props": "label: string; value: RichTextDocument {blocks:RichTextBlock[]}; onValueChange: (document:RichTextDocument)=>void; presets?:RichTextPreset[] {type,label,keywords?,icon?,create?,render?}; uiVariant?:classic|context(classic); onCommentRequest?:(request:RichTextCommentRequest)=>void; placeholder?,disabled?,readOnly?,toolbarSize?:xs|sm|md|lg|xl,className?; source bridge exports: markdownToRichText, richTextToMarkdown, preserveMarkdownSourceEdit; RichTextBlock.markdown? preserves exact source; showToolbar?:boolean(false)",
+      "props": "label: string; value: RichTextDocument {blocks:RichTextBlock[]}; onValueChange: (document:RichTextDocument)=>void; presets?:RichTextPreset[] {type,label,keywords?,icon?,create?,render?}; showBlockStyle?:boolean(false); blockOptions?:RichTextBlockOptions; resolveAssetUrl?:(source:string)=>string|undefined; MarkdownRichTextEditor accepts value:string and extensions?:boolean(true); uiVariant?:classic|context(classic); onCommentRequest?:(selectedText:string)=>void; placeholder?,disabled?,readOnly?,toolbarSize?:xs|sm|md|lg|xl,className?; source bridge exports: markdownToRichText, richTextToMarkdown, preserveMarkdownSourceEdit; RichTextBlock.markdown? preserves exact source; showToolbar?:boolean(false)",
       "example": "<RichTextEditor label=\"Note\" value={document} onValueChange={setDocument} />",
       "catalogueRoute": "#RichTextEditor",
       "catalogueGroup": "Редактирование",
-      "behavior": "uiVariant=context opts into contextual selection formatting and block menus; classic remains the default. Controlled blocks with stable IDs and Markdown-source metadata. showToolbar defaults false; enable it explicitly for the top toolbar. Native mouse and Shift selection can span text blocks; copy/cut/type/paste/delete replace only the selected text range. Grip-only block reorder has keyboard/menu alternatives and cancellation. Selection and document edits remain available without the top toolbar. Code/source blocks retain their editable source; unsupported Markdown is never silently normalized.",
+      "behavior": "uiVariant=context opts into contextual selection formatting. Hover a block to reveal its handle; showBlockStyle adds the type glyph. Empty paragraphs show an insertion button. Controlled blocks with stable IDs and Markdown-source metadata. showToolbar defaults false; enable it explicitly for the top toolbar. Native mouse and Shift selection can span text blocks; copy/cut/type/paste/delete replace only the selected text range. Grip-only block reorder has keyboard/menu alternatives and cancellation. Selection and document edits remain available without the top toolbar. Code/source blocks retain their editable source; unsupported Markdown is never silently normalized.",
       "source": "src/components/rich-text-editor.tsx",
       "instruction": "docs/components/cp-073.md",
       "api": [
@@ -11012,6 +11123,34 @@
           "required": false,
           "default": "[]",
           "description": "Настройка presets; допустимые значения указаны в типе."
+        },
+        {
+          "name": "showBlockStyle",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Управляет отображением BlockStyle."
+        },
+        {
+          "name": "lockDocumentTitle",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "A leading root heading1 is a fixed document title. Set false for freely reorderable generic documents."
+        },
+        {
+          "name": "resolveAssetUrl",
+          "type": "RichTextAssetResolver",
+          "required": false,
+          "default": null,
+          "description": "Настройка resolveAssetUrl; допустимые значения указаны в типе."
+        },
+        {
+          "name": "blockOptions",
+          "type": "RichTextBlockOptions",
+          "required": false,
+          "default": null,
+          "description": "Настройка blockOptions; допустимые значения указаны в типе."
         },
         {
           "name": "placeholder",
@@ -11071,7 +11210,7 @@
         }
       ],
       "usage": "Храните JSON-блоки и стабильные ID. showToolbar=true явно включает верхнюю панель; по умолчанию она скрыта. Mouse/Shift selection может охватывать несколько блоков; copy/cut/replace сохраняют границы остальных блоков. Для Markdown сохраняйте metadata и используйте bridge; неподдерживаемый синтаксис остаётся исходником.",
-      "agentNotes": "uiVariant=context opts into contextual selection formatting and block menus; classic remains the default. Controlled blocks with stable IDs and Markdown-source metadata. showToolbar defaults false; enable it explicitly for the top toolbar. Native mouse and Shift selection can span text blocks; copy/cut/type/paste/delete replace only the selected text range. Grip-only block reorder has keyboard/menu alternatives and cancellation. Selection and document edits remain available without the top toolbar. Code/source blocks retain their editable source; unsupported Markdown is never silently normalized.",
+      "agentNotes": "uiVariant=context opts into contextual selection formatting. Hover a block to reveal its handle; showBlockStyle adds the type glyph. Empty paragraphs show an insertion button. Controlled blocks with stable IDs and Markdown-source metadata. showToolbar defaults false; enable it explicitly for the top toolbar. Native mouse and Shift selection can span text blocks; copy/cut/type/paste/delete replace only the selected text range. Grip-only block reorder has keyboard/menu alternatives and cancellation. Selection and document edits remain available without the top toolbar. Code/source blocks retain their editable source; unsupported Markdown is never silently normalized.",
       "related": [
         "CodeBlock",
         "CommentThread",
@@ -12636,7 +12775,7 @@
         "charts"
       ],
       "primaryGroup": "charts",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "changelogSource": "source/component-history.json",
       "purpose": "Stacked flow bands with crosshair, isolation and layer visibility",
       "props": "ChartBaseProps {label,height?,className?,animate?}; series: ChartSeries[]; labels?, onLayerSelect?, offset?: wiggle|silhouette|zero, hiddenSeries?, defaultHiddenSeries?, onHiddenSeriesChange?, onActiveChange?, legend?, directLabels?",
@@ -12760,7 +12899,7 @@
         "charts"
       ],
       "primaryGroup": "charts",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "changelogSource": "source/component-history.json",
       "purpose": "Line chart with adjustable range brush",
       "props": "ChartBaseProps {label,height?,className?,animate?}; series: ChartSeries[]; labels?, initialRange?, range?, onRangeChange?, annotations?: ChartEvent[], formatRange?",
@@ -12863,7 +13002,7 @@
         "charts"
       ],
       "primaryGroup": "charts",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "changelogSource": "source/component-history.json",
       "purpose": "Part-to-whole grid with selectable groups",
       "props": "ChartBaseProps {label,height?,className?,animate?}; data: ChartDatum[]; columns?, rows?, decimals?, accentKey?, activeKey?, defaultActiveKey?, onActiveChange?, onSelect?",
@@ -13076,7 +13215,7 @@
         "charts"
       ],
       "primaryGroup": "charts",
-      "version": "0.12.0",
+      "version": "0.12.1",
       "changelogSource": "source/component-history.json",
       "purpose": "Compact trend line for inline metrics",
       "props": "values: number[]; label: string; width?, height?, color?, animate?, labels?, interactive?, area?, formatValue?, onActiveChange?",
@@ -13628,7 +13767,7 @@
         "charts"
       ],
       "primaryGroup": "charts",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "changelogSource": "source/component-history.json",
       "purpose": "Hierarchical area comparison",
       "props": "ChartBaseProps {label,height?,className?,animate?}; data: TreeDatum[]; onSelect?, focus?, defaultFocus?, onFocusChange?, colorLabel?, formatColor?, colorDomain?, emptyLabel?",
@@ -13746,7 +13885,7 @@
       ],
       "primaryGroup": "content",
       "introduced": "0.7.0",
-      "version": "0.12.2",
+      "version": "0.13.4",
       "changelogSource": "source/component-history.json",
       "purpose": "Controlled Markdown editor with contextual selection toolbar and block menus",
       "props": "label:string; value:string; onValueChange:(value:string)=>void; onCommentRequest?:(selection:RichTextCommentRequest)=>void; placeholder?,disabled?,readOnly?,className?",
@@ -13807,6 +13946,34 @@
           "description": "Настройка readOnly; допустимые значения указаны в типе."
         },
         {
+          "name": "showBlockStyle",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Управляет отображением BlockStyle."
+        },
+        {
+          "name": "lockDocumentTitle",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "A leading root heading1 is a fixed document title. Set false for freely reorderable generic documents."
+        },
+        {
+          "name": "resolveAssetUrl",
+          "type": "RichTextAssetResolver",
+          "required": false,
+          "default": null,
+          "description": "Настройка resolveAssetUrl; допустимые значения указаны в типе."
+        },
+        {
+          "name": "blockOptions",
+          "type": "RichTextBlockOptions",
+          "required": false,
+          "default": null,
+          "description": "Настройка blockOptions; допустимые значения указаны в типе."
+        },
+        {
           "name": "onCommentRequest",
           "type": "((text: string) => void)",
           "required": false,
@@ -13819,6 +13986,20 @@
           "required": false,
           "default": "'xs'",
           "description": "Настройка toolbarSize; допустимые значения указаны в типе."
+        },
+        {
+          "name": "extensions",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Disable interactive Markdown extensions for the conservative source-only bridge."
+        },
+        {
+          "name": "showCoverControls",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Show the compact cover action on hover/focus. Existing covers remain visible when false."
         }
       ],
       "usage": "Храните Markdown в value/onValueChange. Контекстное форматирование появляется при выделении; onCommentRequest передаёт выделенный текст приложению. Неподдерживаемый синтаксис сохраняется в исходнике.",
@@ -14393,14 +14574,14 @@
       ],
       "primaryGroup": "fields",
       "introduced": "0.14.0",
-      "version": "1.0.9",
+      "version": "1.0.11",
       "changelogSource": "source/component-history.json",
       "purpose": "Filled parameter row with optional icon, divider and value",
-      "props": "label:string; value?,defaultValue?,min?,max?,step?:number; onValueChange?,onValueCommit?:(value:number)=>void; icon?:ReactNode; showHandle?:boolean (false); showTicks?:boolean (false); showValue?:boolean (true); suffix?:string; formatValue?:(value:number)=>string; size?:Size; focusRing?:FocusRing; native range props",
+      "props": "label:string; value?,defaultValue?,min?,max?,step?:number|\"any\" (1); onValueChange?,onValueCommit?:(value:number)=>void; icon?:ReactNode; showHandle?:boolean (false); showTicks?:boolean (false); showValue?:boolean (true); suffix?:string; formatValue?:(value:number)=>string; size?:Size; focusRing?:FocusRing; native range props",
       "example": "<ParameterSlider label=\"Opacity\" value={opacity} onValueChange={setOpacity} suffix=\"%\" showHandle/>",
       "catalogueRoute": "#ParameterSlider",
       "catalogueGroup": "Поля",
-      "behavior": "Filled range row uses native range keyboard and form semantics. showHandle adds an optional visual divider; showTicks marks actual steps for ranges with at most 21 positions; icon and showValue/suffix are independent. Pointer release or range-key release commits; Escape and pointer cancellation restore the drag start. Disabled controls do not change values.",
+      "behavior": "Filled range row uses native range keyboard and form semantics. showHandle adds an optional visual divider; showTicks centers marks at actual steps for ranges with at most 21 positions; step=\"any\" enables continuous movement without ticks; icon and showValue/suffix are independent. Pointer release or range-key release commits; Escape and pointer cancellation restore the drag start. Disabled controls do not change values.",
       "source": "src/components/parameter-controls.tsx",
       "instruction": "docs/components/cp-105.md",
       "api": [
@@ -14462,7 +14643,7 @@
         },
         {
           "name": "step",
-          "type": "number",
+          "type": "number | \"any\"",
           "required": false,
           "default": "1",
           "description": "Настройка step; допустимые значения указаны в типе."
@@ -14609,7 +14790,7 @@
         }
       ],
       "usage": "Используйте одну подпись, hint для пояснения и error для ошибки. Храните введённое значение в форме; размер задавайте до настройки внешнего вида.",
-      "agentNotes": "Filled range row uses native range keyboard and form semantics. showHandle adds an optional visual divider; showTicks marks actual steps for ranges with at most 21 positions; icon and showValue/suffix are independent. Pointer release or range-key release commits; Escape and pointer cancellation restore the drag start. Disabled controls do not change values.",
+      "agentNotes": "Filled range row uses native range keyboard and form semantics. showHandle adds an optional visual divider; showTicks centers marks at actual steps for ranges with at most 21 positions; step=\"any\" enables continuous movement without ticks; icon and showValue/suffix are independent. Pointer release or range-key release commits; Escape and pointer cancellation restore the drag start. Disabled controls do not change values.",
       "related": [
         "Checkbox",
         "ColorPicker",

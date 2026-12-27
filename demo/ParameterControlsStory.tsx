@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Icon, ParameterSlider, Slider2D, Select, Switch } from '../src';
+import { Icon, ParameterSlider, Slider2D, Switch } from '../src';
 import { StorySection } from './stories-controls';
 import { useCatalogText } from './catalog-locale';
 
@@ -10,7 +10,6 @@ export function ParameterSliderStory() {
     <ParameterSlider label={t('Скругление')} defaultValue={16} max={32} step={4} showTicks showHandle suffix="px"/>
     <ParameterSlider label={t('Без индикатора')} defaultValue={40} showValue={false}/>
     <ParameterSlider label={t('Недоступно')} value={50} disabled suffix="%"/>
-    <Select appearance="parameter" label={t('Интерфейс')} defaultValue="light" options={[{value:'light',label:t('Светлая')},{value:'dark',label:t('Тёмная')}]}/>
   </div></StorySection>;
 }
 export function Slider2DStory() {

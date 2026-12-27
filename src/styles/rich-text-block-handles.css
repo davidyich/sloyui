@@ -1,0 +1,197 @@
+/* One rail owns hover/current/menu state. The reserved lane is independent of glyph preference. */
+.cap-rich-editor {
+  --cap-rich-editor-action-lane: 44px;
+  --cap-rich-editor-action-gap: var(--cap-space-2);
+}
+.cap-rich-editor-row:has(> .cap-rich-editor-row-actions) {
+  grid-template-columns: var(--cap-rich-editor-action-lane) minmax(0, 1fr);
+  gap: var(--cap-rich-editor-action-gap);
+}
+:where(.cap-rich-editor-row) {
+  --cap-rich-rail-opacity: 0;
+  --cap-rich-rail-events: none;
+  --cap-rich-rail-first-line: 28px;
+}
+:where(
+  .cap-rich-editor-row:hover:not(:has(.cap-rich-editor-row:hover:not([data-rail-contained]))),
+  .cap-rich-editor-row:focus-within:not(:has(.cap-rich-editor-row:focus-within))
+) {
+  --cap-rich-rail-opacity: 1;
+  --cap-rich-rail-events: auto;
+}
+:where(.cap-rich-editor:has(.cap-rich-editor-row:hover) .cap-rich-editor-row:not(:hover)) {
+  --cap-rich-rail-opacity: 0;
+  --cap-rich-rail-events: none;
+}
+:where(
+  .cap-rich-editor[data-rail-typing] .cap-rich-editor-row,
+  .cap-rich-editor-row[data-document-title],
+  .cap-rich-editor-row[data-rail-contained]
+) {
+  --cap-rich-rail-opacity: 0;
+  --cap-rich-rail-events: none;
+}
+:where(
+  .cap-rich-editor[data-rail-root]:not([data-rail-pointer]):has(.cap-rich-editor-rail:focus-visible)
+    .cap-rich-editor-row
+) {
+  --cap-rich-rail-opacity: 0;
+  --cap-rich-rail-events: none;
+}
+:where(
+  .cap-rich-editor[data-rail-root]:not([data-rail-pointer])
+    .cap-rich-editor-row:has(> .cap-rich-editor-row-actions .cap-rich-editor-rail:focus-visible)
+) {
+  --cap-rich-rail-opacity: 1;
+  --cap-rich-rail-events: auto;
+}
+:where(.cap-rich-editor:has(.cap-rich-editor-row[data-menu-open]) .cap-rich-editor-row) {
+  --cap-rich-rail-opacity: 0;
+  --cap-rich-rail-events: none;
+}
+:where(.cap-rich-editor-row[data-menu-open]:not(:has(.cap-rich-editor-row[data-menu-open]))) {
+  --cap-rich-rail-opacity: 1;
+  --cap-rich-rail-events: auto;
+}
+:where(.cap-rich-editor[data-rail-suspended] .cap-rich-editor-row) {
+  --cap-rich-rail-opacity: 0;
+  --cap-rich-rail-events: none;
+}
+.cap-rich-editor .cap-rich-editor-row > .cap-rich-editor-row-actions {
+  align-self: start;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  padding-block-start: max(0px, calc((var(--cap-rich-rail-first-line) - 26px) / 2));
+  opacity: var(--cap-rich-rail-opacity);
+  pointer-events: var(--cap-rich-rail-events);
+  transition: none;
+}
+.cap-rich-editor-row-actions .cap-rich-editor-rail {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  box-sizing: border-box;
+  width: 28px;
+  min-width: 28px;
+  height: 26px;
+  min-height: 26px;
+  max-height: 26px;
+  padding: 0 1px;
+  border: 1px solid var(--cap-border-subtle);
+  border-radius: min(6px, var(--cap-radius-base, 6px));
+  background: var(--cap-surface-current);
+  color: var(--cap-content-muted);
+  line-height: 1;
+  flex-shrink: 0;
+}
+.cap-rich-editor-row-actions .cap-rich-editor-rail[data-compound] {
+  width: 42px;
+  min-width: 42px;
+}
+.cap-rich-editor-rail > .cap-button-foreground {
+  display: contents;
+}
+.cap-rich-editor-rail .cap-rich-editor-type-icon {
+  display: flex;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  color: var(--cap-accent-text);
+}
+.cap-rich-editor-rail svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.cap-rich-editor-row-actions .cap-rich-editor-rail:not(:disabled):hover {
+  background: var(--cap-control-hover);
+  border-color: var(--cap-border-subtle);
+}
+.cap-rich-editor-row-actions .cap-rich-editor-rail[aria-expanded='true'],
+.cap-rich-editor-row-actions .cap-rich-editor-rail:active {
+  background: var(--cap-control-active);
+}
+.cap-rich-editor .cap-rich-editor-row:has(.cap-rich-editor-handle:hover) > .cap-rich-editor-block {
+  background: transparent;
+  box-shadow: none;
+}
+.cap-rich-editor
+  .cap-rich-editor-row:not([data-document-title]):is([data-menu-open], [data-selected])
+  > .cap-rich-editor-block {
+  background: var(--cap-bg-text-selection, var(--cap-accent-normal));
+  box-shadow: none;
+  border-radius: var(--cap-radius-sm);
+}
+.cap-rich-editor-title-action,
+.cap-rich-editor-add-action {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cap-rich-editor-row[data-block-type='heading1'] {
+  --cap-rich-rail-first-line: calc(1.875rem * 1.25 + 2 * var(--cap-space-half));
+}
+.cap-rich-editor-row[data-block-type='heading2'] {
+  --cap-rich-rail-first-line: calc(1.5rem * 1.3 + 2 * var(--cap-space-half));
+}
+.cap-rich-editor-row[data-block-type='heading3'] {
+  --cap-rich-rail-first-line: calc(1.25rem * 1.35 + 2 * var(--cap-space-half));
+}
+.cap-rich-editor-row[data-block-type='code'],
+.cap-rich-editor-row[data-block-type='markdown-source'] {
+  --cap-rich-rail-first-line: 32px;
+}
+@media (max-width: 600px) {
+  .cap-rich-editor {
+    --cap-rich-editor-action-gap: var(--cap-space-1);
+  }
+}
+@media (pointer: coarse) {
+  .cap-rich-editor-rail::before {
+    content: '';
+    position: absolute;
+    inset: -9px 0;
+    min-width: 44px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .cap-rich-editor .cap-rich-editor-row > .cap-rich-editor-row-actions {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .cap-rich-editor-row-actions .cap-rich-editor-rail {
+    border-color: ButtonText;
+    background: Canvas;
+    color: ButtonText;
+  }
+}
+.cap-rich-editor-row:not(:has(> .cap-rich-editor-row-actions)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cap-rich-editor-row[data-rail-contained] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.cap-rich-editor-row[data-rail-contained] > .cap-rich-editor-row-actions {
+  position: absolute;
+  inset-inline-end: calc(100% + var(--cap-rich-editor-action-gap));
+  inset-block-start: 0;
+  width: var(--cap-rich-editor-action-lane);
+}
+
+/* Sloy keeps a real header strip above the grid for the native table affordance. */
+.cap-rich-editor-row[data-block-type='table'][data-editable]:not([data-rail-contained]) {
+  padding-block-start: 30px;
+}
+.cap-rich-editor-row[data-block-type='table'][data-editable]:not([data-rail-contained]) > .cap-rich-editor-row-actions {
+  position: relative;
+  inset-inline-start: 6px;
+  padding-block-start: 0;
+  transform: translateY(-30px);
+}

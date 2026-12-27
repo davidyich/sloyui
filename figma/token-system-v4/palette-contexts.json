@@ -225,9 +225,9 @@
   },
   "Light/Dimmed/Workspace": {
     "surface/bg": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
+      "r": 0.9653810442,
+      "g": 0.9653810442,
+      "b": 0.9653810442,
       "a": 1
     },
     "surface/secondary/normal": {

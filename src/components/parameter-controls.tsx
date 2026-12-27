@@ -5,7 +5,7 @@ import { NumberField } from './selection.js';
 import { useTranslate } from './locale.js';
 
 export interface ParameterSliderProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size' | 'value' | 'defaultValue' | 'onChange' | 'prefix'> {
-  label: string; value?: number; defaultValue?: number; min?: number; max?: number; step?: number;
+  label: string; value?: number; defaultValue?: number; min?: number; max?: number; step?: number | 'any';
   onValueChange?: (value: number) => void; onValueCommit?: (value: number) => void;
   icon?: ReactNode; /** Show a moving grip at the filled row boundary. */ showHandle?: boolean; /** Show marks at each step when there are at most 21. */ showTicks?: boolean; showValue?: boolean; suffix?: string;
   formatValue?: (value: number) => string; size?: Size; focusRing?: FocusRing;
@@ -19,13 +19,22 @@ export function ParameterSlider({ label, value, defaultValue = 50, min = 0, max 
   const generatedId = useId(), id = suppliedId ?? generatedId, input = useRef<HTMLInputElement>(null), handleSlot = useRef<HTMLSpanElement>(null);
   const rangeDrag = useRef<{ pointerId: number; x: number; value: number; width: number } | null>(null);
   const [internal, setInternal] = useState(defaultValue), gesture = useRef<number | null>(null), cancelled = useRef(false);
-  const start = safeNumber(min, 0), end = Math.max(start, safeNumber(max, 100)), current = clamp(safeNumber(value ?? internal, start), start, end);
-  const blocked = disabled || props.readOnly || start === end, rangeStep = step > 0 && Number.isFinite(step) ? step : 1;
+  const start = safeNumber(min, 0), end = Math.max(start, safeNumber(max, 100));
+  const rangeStep = step === 'any' ? 'any' : step > 0 && Number.isFinite(step) ? step : 1;
+  const normalize = (candidate: number) => {
+    const raw = clamp(safeNumber(candidate, start), start, end);
+    if (rangeStep === 'any' || start === end) return raw;
+    const position = (raw - start) / rangeStep;
+    // Subnormal steps are finer than representable pointer values.
+    if (!Number.isFinite(position)) return raw;
+    const index = clamp(Math.round(position), 0, Math.floor((end - start) / rangeStep + 1e-9));
+    return Number(clamp(start + index * rangeStep, start, end).toFixed(10));
+  };
+  const current = normalize(value ?? internal), blocked = disabled || props.readOnly || start === end;
   const pointerValue = (clientX: number) => {
     const drag = rangeDrag.current; if (!drag) return current;
     const raw = clamp(drag.value + (clientX - drag.x) / drag.width * (end - start), start, end);
-    const index = clamp(Math.round((raw - start) / rangeStep), 0, Math.floor((end - start) / rangeStep + 1e-9));
-    return Number((start + index * rangeStep).toFixed(10));
+    return normalize(Number(raw.toFixed(10)));
   };
   const update = (next: number) => { if (blocked) return; if (value === undefined) setInternal(next); onValueChange?.(next); };
   const cancel = () => { rangeDrag.current = null; if (gesture.current !== null) { const initial = gesture.current; gesture.current = null; cancelled.current = true; update(initial); } };
@@ -34,10 +43,11 @@ export function ParameterSlider({ label, value, defaultValue = 50, min = 0, max 
     const reset = () => { if (value === undefined) setInternal(defaultValue); gesture.current = null; rangeDrag.current = null; };
     form.addEventListener('reset', reset); return () => form.removeEventListener('reset', reset);
   }, [value, defaultValue, props.form]);
-  // Paint the short grip below the text instead of cutting a text-shaped hole in it.
+  // The native range and relative grip drag share the same step contract.
   const display = formatValue?.(current) ?? compactNumber(current);
-  const tickCount = end > start ? Math.floor((end - start) / rangeStep + 1e-9) + 1 : 0;
-  const ticks = showTicks && tickCount >= 2 && tickCount <= 21 ? Array.from({length: tickCount}, (_, index) => (index * rangeStep / (end - start)) * 100) : [];
+  const tickStep = rangeStep === 'any' ? 0 : rangeStep;
+  const tickCount = end > start && tickStep > 0 ? Math.floor((end - start) / tickStep + 1e-9) + 1 : 0;
+  const ticks = showTicks && tickCount >= 2 && tickCount <= 21 ? Array.from({length: tickCount}, (_, index) => (index * tickStep / (end - start)) * 100) : [];
   return <div {...fieldContext(props)} className={cx('cap-parameter-slider', className)} data-size={size} data-disabled={blocked || undefined} data-with-handle={showHandle || undefined} data-handle-position={current === start ? 'start' : current === end ? 'end' : undefined} style={{ ...fieldFocusStyle(style, focusRing), '--cap-parameter-progress': `${end > start ? (current - start) / (end - start) * 100 : 0}%` } as CSSProperties}>
     <span className="cap-parameter-fill" aria-hidden="true" />
     {ticks.length > 0 && <span className="cap-parameter-ticks" aria-hidden="true">{ticks.map((position,index)=><span key={index} style={{'--cap-tick-position':`${position}%`} as CSSProperties}/>)}</span>}

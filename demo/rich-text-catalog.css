@@ -1,0 +1,19 @@
+/* Catalogue composition owns the reading lane and source viewport; kit geometry is unchanged. */
+.catalog-playground[data-component='RichTextEditor'] .playground-preview { padding: clamp(16px, 4%, 32px); min-height: 360px; }
+.playground-rich-editor { width: 100%; max-width: 720px; min-width: 0; }
+.playground-rich-editor > .cap-rich-editor { --catalog-rich-gutter: calc(var(--cap-rich-editor-action-lane, 44px) + var(--cap-rich-editor-action-gap, var(--cap-space-2, 8px))); width: 100%; }
+.playground-rich-editor > .cap-rich-editor .cap-rich-editor-document { padding-inline-end: var(--catalog-rich-gutter); }
+.playground-rich-editor .cap-rich-editor-row:not([data-editable]) { padding-inline-start: var(--catalog-rich-gutter); }
+.playground-rich-editor .cap-rich-editor-row:not([data-editable]) > .cap-rich-editor-row-actions { inset-inline-start: 0; inset-inline-end: auto; }
+.playground-rich-editor .cap-rich-editor-footer { padding-inline: var(--catalog-rich-gutter); }
+.catalog-rich-file-actions { margin-block-end: var(--cap-space-4, 16px); }
+.catalog-rich-story .catalog-story-content > .cap-tabs { margin-block-end: var(--cap-space-4, 16px); }
+.catalog-rich-source { width: 100%; min-width: 0; }
+.catalog-rich-source .cap-labeled-field, .catalog-rich-source .cap-labeled-control { width: 100%; min-width: 0; }
+.catalog-rich-source .cap-textarea { display: block; box-sizing: border-box; width: 100%; min-height: 0; max-height: none; overflow: hidden; resize: none; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+@media (max-width: 600px) {
+  .playground-rich-editor > .cap-rich-editor { --catalog-rich-gutter: calc(var(--cap-rich-editor-action-lane, 44px) + var(--cap-rich-editor-action-gap, var(--cap-space-1, 4px))); }
+  .catalog-playground[data-component='RichTextEditor'] .playground-preview { padding: 16px; min-height: 320px; }
+}
+
+.catalog-rich-file-actions .catalog-muted { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }

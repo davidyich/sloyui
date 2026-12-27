@@ -1,0 +1,172 @@
+.cap-cascading-menu {
+  --cap-cascade-inset: calc(var(--cap-item-gap-roomy) + var(--cap-radius-inset, 0px));
+  position: fixed;
+  z-index: 1100;
+  box-sizing: border-box;
+  display: flex;
+  width: min(16rem, calc(100vw - 16px));
+  border: var(--cap-border-width) solid var(--cap-overlay-border);
+  border-radius: var(--cap-number-radius-xl);
+  background: var(--cap-surface-current);
+  color: var(--cap-text-primary);
+  box-shadow: var(--cap-shadow-popover);
+  font-family: var(--cap-font-sans);
+}
+.cap-cascading-scroll {
+  width: 100%;
+  max-height: inherit;
+  border-radius: inherit;
+}
+.cap-cascading-scroll .cap-scroll-content {
+  display: grid;
+  gap: var(--cap-space-1);
+  padding: var(--cap-cascade-inset);
+}
+.cap-cascading-item {
+  min-height: 34px;
+  gap: var(--cap-space-detail-10);
+  padding: var(--cap-space-2) calc(var(--cap-space-2) + var(--cap-radius-inset));
+  /* Each highlight follows the panel’s inner curve, including its border and padding. */
+  border-radius: round(
+    nearest,
+    max(
+      0px,
+      calc(
+        var(--cap-number-radius-xl) - (var(--cap-cascade-inset) + var(--cap-border-width, 1px)) *
+          var(--cap-concentric-factor, 1)
+      )
+    ),
+    1px
+  );
+  line-height: 1.4;
+}
+.cap-cascading-item:not(:disabled):is(:hover, :focus-visible, [data-expanded]) {
+  background: var(--cap-reaction-hover);
+}
+.cap-cascading-item[data-danger] {
+  color: var(--cap-status-danger-text);
+}
+.cap-cascading-item > svg {
+  flex-shrink: 0;
+  color: var(--cap-content-muted);
+}
+.cap-cascading-label {
+  flex: 1;
+  min-width: 0;
+}
+.cap-cascading-shortcut {
+  color: var(--cap-content-muted);
+  white-space: nowrap;
+}
+@media (pointer: coarse) {
+  .cap-cascading-item {
+    min-height: 44px;
+  }
+}
+.cap-cascading-menu[data-surface='glass'] {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.cap-cascading-scroll [role='group'] + [role='group'] {
+  border-block-start: var(--cap-border-width, 1px) solid var(--cap-divider-panel);
+  margin-block-start: var(--cap-space-1);
+  padding-block-start: var(--cap-space-1);
+}
+.cap-cascading-group {
+  display: grid;
+  gap: var(--cap-space-1);
+}
+.cap-cascading-compact-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(28px, 1fr));
+  gap: var(--cap-space-1);
+}
+.cap-cascading-caption {
+  grid-column: 1 / -1;
+  padding: var(--cap-space-1) var(--cap-space-2);
+  color: var(--cap-content-caption);
+  font-size: var(--cap-font-size-tiny);
+}
+.cap-cascading-compact-wrap {
+  min-width: 0;
+}
+.cap-cascading-item.cap-cascading-compact {
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+}
+.cap-cascading-compact[data-presentation='icon'][aria-checked='true'] {
+  background: var(--cap-reaction-hover);
+}
+.cap-cascading-compact[data-presentation='icon'] > svg + svg {
+  display: none;
+}
+/* Override the shared menu-label flex sizing. */
+.cap-cascading-item > .cap-cascading-swatch {
+  flex: none;
+  position: relative;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--cap-control-border);
+  border-radius: 50%;
+  background: var(--cap-accent-normal);
+  color: var(--cap-accent-text);
+  font-size: var(--cap-font-size-sm);
+  font-weight: 600;
+}
+.cap-cascading-compact[data-swatch-role='text'] .cap-cascading-swatch {
+  background: transparent;
+  color: var(--cap-accent-text);
+}
+.cap-cascading-compact[data-swatch-role='text'] .cap-cascading-swatch > svg {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  color: var(--cap-content-primary);
+}
+.cap-cascading-compact[data-default-swatch] .cap-cascading-swatch {
+  background: var(--cap-control-bg);
+  color: var(--cap-content-primary);
+  border-style: dashed;
+}
+.cap-cascading-compact {
+  position: relative;
+}
+@media (pointer: coarse) {
+  .cap-cascading-item.cap-cascading-compact {
+    min-height: 34px;
+  }
+}
+
+.cap-cascading-compact[data-presentation='icon'][aria-checked='true']::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 3px;
+  inset-inline-end: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--cap-content-primary);
+}
+
+.cap-cascading-item[data-accent] > svg:first-child {
+  color: var(--cap-accent-text);
+}
+
+.cap-cascading-compact[data-presentation='icon'][aria-checked='true'] > svg:first-child {
+  color: var(--cap-accent-text);
+}
+
+/* In a mixed command menu, short icon groups use the same cells as the type grid. */
+.cap-cascading-menu:has(.cap-cascading-group) .cap-cascading-compact-group:has([data-presentation='icon']) {
+  grid-template-columns: repeat(auto-fill, minmax(min(32px, 100%), 1fr));
+}

@@ -22,7 +22,7 @@ try {
   const entries = execFileSync('tar', ['-tzf', tarball], {encoding:'utf8'}).trim().split('\n');
   const forbidden = /(?:^|\/)(?:versions|artifacts|node_modules|instructions)\/|source-tokens\.css|(?:colors-(?:light|dark)|(?:light|dark)-css|loaded-stylesheets|token-rules)\.json|(?:^|\/)\.env(?:\.|$)/;
   if (entries.some(path => forbidden.test(path))) throw new Error('Package contains private, captured or historical material');
-  for (const path of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/third-party.md', 'licenses/lucide-ISC-MIT.txt', 'licenses/inter-OFL-1.1.txt', 'licenses/overpass-mono-OFL-1.1.txt', 'licenses/arc-library-MIT.txt', 'licenses/react-MIT.txt', 'licenses/react-dom-MIT.txt']) {
+  for (const path of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/third-party.md', 'licenses/temml-MIT.txt', 'licenses/quiet-md-MIT.txt', 'licenses/lucide-ISC-MIT.txt', 'licenses/inter-OFL-1.1.txt', 'licenses/overpass-mono-OFL-1.1.txt', 'licenses/arc-library-MIT.txt', 'licenses/react-MIT.txt', 'licenses/react-dom-MIT.txt']) {
     if ((await readFile(join(target,path),'utf8')).length < 200) throw new Error('Missing or incomplete notice: '+path);
   }
   const packedGraph = JSON.parse(await readFile(join(target, 'dist/tokens/runtime-v4.json'), 'utf8'));
@@ -127,14 +127,14 @@ void preserved;
   const markdownBridgeExports = ['markdownToRichText', 'richTextToMarkdown', 'preserveMarkdownSourceEdit'];
   await writeFile(join(temp, 'render.mjs'), String.raw`
 import React from 'react';
-import { renderToString } from 'react-dom/server';
+import { renderToString, renderToReadableStream } from 'react-dom/server';
 import { fileURLToPath } from 'node:url';
 import { resolve, sep } from 'node:path';
 import {
   Alert, AnnouncementBar, BarChart, BottomSheet, Button, ButtonGroup, CardStack, Chip, ColorPicker,
   ComboBox, PopupSelect, ContentCard, ContentLayout, ResizableCard, ResizablePanelGroup, ResizablePanel, ResizableHandle, DataTable, DailyHeader, FileCard, FloatingField, FileTree, HoverPanel, KanbanColumn, LocaleProvider, ScrollArea, useLocale, useTranslate,
   LineChart, MultiSelect, NavigationMenu, NumberField, OTPInput, PreviewRail, RadioGroup,
-  MarkdownEditorV2, Tabs, RichTextEditor, Slider, StatusBar, TagInput, Toast, ToastStack, TreeView, ValueScrubber,
+  CascadingMenu, MarkdownRichTextEditor, MarkdownEditorV2, Tabs, RichTextEditor, Slider, StatusBar, TagInput, Toast, ToastStack, TreeView, ValueScrubber,
   markdownToRichText, richTextToMarkdown, preserveMarkdownSourceEdit,
 } from 'sloyui';
 const packageEntry = fileURLToPath(import.meta.resolve('sloyui'));
@@ -221,6 +221,10 @@ const english = renderToString(node(LocaleProvider,{locale:'en'},
 for (const marker of ['data-locale="en"','Localized','>Previous<','>Next<','>Undo<','Не переводить этот текст','Donnerstag','Week','cap-rich-editor-tools','Archive note: formatting','aria-label="New block"','cap-resizable-group','cap-resizable-panel','cap-resizable-handle','aria-label="Resize panels"','data-with-handle="true"','data-orientation="vertical"','cap-scroll-viewport','data-fade="end"','--cap-scroll-fade-size:24px']) {
   if (!english.includes(marker)) throw Error('Localized compound SSR contract missing '+marker);
 }
+const formula = await renderToReadableStream(node(MarkdownRichTextEditor, { label:'Math', readOnly:true, value:'$$\n\\frac{1}{2}\n$$', onValueChange:noop }));
+await formula.allReady;
+if (!(await new Response(formula).text()).includes('<mfrac>')) throw Error('Packed lazy formula module failed to render a fraction');
+if (renderToString(node(CascadingMenu, { open:false, onOpenChange:noop, items:[], label:'Closed menu', anchorRef:{current:null} })).includes('role="menu"')) throw Error('A closed cascading menu rendered its panel');
 console.log('Archive dist SSR, localization, compound resize, optional toolbar and Markdown bridge passed, including closed BottomSheet');
 `);
   execFileSync(process.execPath, [join(temp, 'render.mjs')], { stdio: 'pipe' });
@@ -232,7 +236,9 @@ console.log('Archive dist SSR, localization, compound resize, optional toolbar a
   const archivedCharts = Object.entries(manifest.components).filter(([,record]) => record.primaryGroup === 'charts');
   if (archivedCharts.length !== 12 || archivedCharts.some(([name,record]) => record.status !== 'archived' || record.catalogueRoute !== '#' + name)) throw new Error('Chart archive metadata missing');
   const packed = await build({ stdin: { contents: "export { Button } from 'sloyui';", resolveDir: temp }, bundle: true, write: false, minify: true, format: 'esm', external: ['react','react-dom','react/jsx-runtime'] });
-  const report = { package: manifest.package, componentCount: manifest.componentCount, isolatedArchiveConsumer: true, nodeNextTypes: true, exampleTypecheck: examples, serverRenderImport: true, serverRenderedExports, markdownBridgeExports, closedBottomSheet: true, packageEntryInsideArchiveDist: true, verticalContentLayout: true, sliderNumericCallbacks: true, feedbackStyleApi: true, localeProviderEnglish: true, defaultLocaleRussian: true, explicitIntlOverride: true, localeHooks: ['useLocale','useTranslate'], compoundResizablePanels: true, scrollFadeApi: true, richToolbarOptIn: true, markdownEditorV2ControlledSource: true, markdownExtensionsTableColorRoundtrip: true, workspaceTabsIconTrailing: true, framedButtonGroup: true, fileCardIndependentActions: true, floatingFieldCompatibility: true, toastStackPlacement: true, framedKanbanFooter: true, kanbanOrderedMoveApi: true, archivedChartPages: archivedCharts.length, dataTablePinnedColumnsRowsSummary: true, dataTableStickyOptOut: true, fontAssets: fontPaths.length, buttonGzipBytes: gzipSync(packed.outputFiles[0].contents).length };
+  const buttonBundle = packed.outputFiles[0];
+  if (buttonBundle.text.includes('mfrac') || gzipSync(buttonBundle.contents).length > 12 * 1024) throw new Error('Button-only import includes editor code or exceeds its 12 KiB JavaScript budget');
+  const report = { archiveEditorMathAndMenu: true, package: manifest.package, componentCount: manifest.componentCount, isolatedArchiveConsumer: true, nodeNextTypes: true, exampleTypecheck: examples, serverRenderImport: true, serverRenderedExports, markdownBridgeExports, closedBottomSheet: true, packageEntryInsideArchiveDist: true, verticalContentLayout: true, sliderNumericCallbacks: true, feedbackStyleApi: true, localeProviderEnglish: true, defaultLocaleRussian: true, explicitIntlOverride: true, localeHooks: ['useLocale','useTranslate'], compoundResizablePanels: true, scrollFadeApi: true, richToolbarOptIn: true, markdownEditorV2ControlledSource: true, markdownExtensionsTableColorRoundtrip: true, workspaceTabsIconTrailing: true, framedButtonGroup: true, fileCardIndependentActions: true, floatingFieldCompatibility: true, toastStackPlacement: true, framedKanbanFooter: true, kanbanOrderedMoveApi: true, archivedChartPages: archivedCharts.length, dataTablePinnedColumnsRowsSummary: true, dataTableStickyOptOut: true, fontAssets: fontPaths.length, buttonGzipBytes: gzipSync(packed.outputFiles[0].contents).length };
   await writeFile(join(root, 'docs/package-validation.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(report);
 } catch (error) {
