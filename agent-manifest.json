@@ -6538,7 +6538,7 @@
       ],
       "primaryGroup": "overlays",
       "introduced": "0.19.15",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "changelogSource": "source/component-history.json",
       "purpose": "Controlled nested action menu with an external trigger or context point",
       "props": "open: boolean; onOpenChange: (open:boolean)=>void; anchorRef: RefObject<HTMLElement>; items: CascadingMenuItem[]; label: string; point?: {x,y}; placement?: bottom-start|right-start; anchorGap?: number; id?, className?: string; translucent?: boolean",

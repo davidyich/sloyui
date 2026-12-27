@@ -87,7 +87,7 @@ if [ "$1" = -p ]; then echo 24; else exec "$RELEASE_TEST_REAL_NODE" "$@"; fi
  const isolated=`id(){ echo sloyui; }
 systemctl(){ if [ "$1" = show ]; then echo sloyui; elif [ "$1" != is-active ]; then printf '%s\\n' "$*" >> "$RELEASE_TEST_TRACE"; fi; }
 sudo(){ printf 'sudo: %s\\n' "$*" >> "$RELEASE_TEST_TRACE"; shift; "$@"; }
-flock(){ printf 'locked\\n' >> "$RELEASE_TEST_TRACE"; }
+flock(){ test "$PWD" = "$RELEASE_TEST_BASE" || return 1; printf 'locked\\n' >> "$RELEASE_TEST_TRACE"; }
 tar(){ if [ "$1" = -xzf ]; then /bin/cp -R "$RELEASE_TEST_CANDIDATE/." "$base/releases/$release/"; printf 'extracted\\n' >> "$RELEASE_TEST_TRACE"; fi; }
 unzip(){ :; }
 npm(){ :; }

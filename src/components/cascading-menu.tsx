@@ -116,15 +116,23 @@ export function CascadingMenu({
     if (!open) return;
     let frame = 0;
     const update = () => {
+      // Client rectangles are scaled by CSS zoom. Layout sizes and fixed
+      // offsets are in the portal's own CSS pixels, even for external anchors.
+      const zoom = panels.current[0]?.currentCSSZoom || 1;
       const viewport = window.visualViewport,
-        left = viewport?.offsetLeft ?? 0,
-        top = viewport?.offsetTop ?? 0;
-      const width = viewport?.width ?? window.innerWidth,
-        height = viewport?.height ?? window.innerHeight,
+        left = (viewport?.offsetLeft ?? 0) / zoom,
+        top = (viewport?.offsetTop ?? 0) / zoom;
+      const width = (viewport?.width ?? window.innerWidth) / zoom,
+        height = (viewport?.height ?? window.innerHeight) / zoom,
         gutter = 8,
         gap = 8;
-      const anchor = anchorRef.current?.getBoundingClientRect();
-      if (!anchor && !point) return;
+      const rect = anchorRef.current?.getBoundingClientRect();
+      const anchor = rect && {
+        left: rect.left / zoom, right: rect.right / zoom,
+        top: rect.top / zoom, bottom: rect.bottom / zoom,
+      };
+      const target = point && { x: point.x / zoom, y: point.y / zoom };
+      if (!anchor && !target) return;
       const next: Position[] = [],
         widths: number[] = [];
       const preferredWidths = levels.map((items) => {
@@ -135,7 +143,7 @@ export function CascadingMenu({
       });
       const panelLimit = Math.max(1, Math.min(256, (width - gutter * 2 - gap * (levels.length - 1)) / levels.length));
       const reserved = preferredWidths.slice(1).reduce((sum, width) => sum + Math.min(width, panelLimit) + gap, 0);
-      const opensLeft = (point?.x ?? anchor!.left) > left + width / 2;
+      const opensLeft = (target?.x ?? anchor!.left) > left + width / 2;
       for (let i = 0; i < levels.length; i++) {
         const panel = panels.current[i];
         if (!panel) break;
@@ -147,9 +155,9 @@ export function CascadingMenu({
         let maxHeight = Math.max(0, height - gutter * 2);
         let x: number, y: number;
         if (i === 0) {
-          const beside = !point && placement === 'right-start';
+          const beside = !target && placement === 'right-start';
           const offset = Number.isFinite(anchorGap) ? Math.max(0, anchorGap) : 8;
-          x = point?.x ?? anchor!.left;
+          x = target?.x ?? anchor!.left;
           if (beside && anchor) {
             const rightStart = anchor.right + offset;
             const rightSpace = Math.max(0, left + width - gutter - rightStart);
@@ -160,10 +168,10 @@ export function CascadingMenu({
           }
           if (opensLeft) x = Math.max(x, left + gutter + reserved);
           else x = Math.min(x, left + width - gutter - w - reserved);
-          const below = point?.y ?? (beside ? anchor!.top : anchor!.bottom + offset);
+          const below = target?.y ?? (beside ? anchor!.top : anchor!.bottom + offset);
           if (beside) y = below;
           else {
-            const aboveEdge = point?.y ?? anchor!.top - offset;
+            const aboveEdge = target?.y ?? anchor!.top - offset;
             const availableBelow = Math.max(0, top + height - gutter - below);
             const availableAbove = Math.max(0, aboveEdge - top - gutter);
             const placeAbove = h > availableBelow && availableAbove > availableBelow;
@@ -182,7 +190,7 @@ export function CascadingMenu({
             right = predictedParent.left + widths[i - 1] + gap,
             leftSide = predictedParent.left - w - gap;
           x = right + w <= left + width - gutter || leftSide < left + gutter ? right : leftSide;
-          y = next[i - 1].top + rect.top - parentBounds.top;
+          y = next[i - 1].top + (rect.top - parentBounds.top) / zoom;
         }
         widths.push(w);
         next.push({

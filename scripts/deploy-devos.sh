@@ -63,6 +63,7 @@ data="$base/data/develop-source"
 for directory in "$base" "$base/releases" "$base/backups" "$data"; do test -d "$directory" && test -w "$directory"; done
 for name in current develop; do test -L "$base/$name" && test -d "$base/$name/server"; done
 test -r "$base/private/oidc-client.json" && test -r "$base/private/sloyui-develop.env"
+cd "$base"
 exec 9>"$base/.release.lock"
 flock -w 60 9
 mkdir "$base/releases/$release"

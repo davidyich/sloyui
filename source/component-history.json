@@ -4221,6 +4221,12 @@
       "name": "CascadingMenu",
       "entries": [
         {
+          "version": "0.2.3",
+          "kitVersion": "0.20.6",
+          "date": "2026-12-27",
+          "summary": "Keeps root and nested menus aligned and within the viewport when their portal has CSS zoom."
+        },
+        {
           "version": "0.2.2",
           "kitVersion": "0.20.4",
           "date": "2026-11-26",
@@ -4251,7 +4257,7 @@
           "summary": "Adds independent pointer- and keyboard-accessible menu levels with anchor or context-point positioning and optional glass backing."
         }
       ],
-      "version": "0.2.2"
+      "version": "0.2.3"
     }
   }
 }

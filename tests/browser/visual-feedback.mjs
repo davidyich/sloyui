@@ -4,7 +4,6 @@ import { readFile } from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import { extname, resolve, sep } from 'node:path';
 import { createServer as viteServer } from 'vite';
-import react from '@vitejs/plugin-react';
 import { createCatalogHandler } from '../../server/catalog-api.mjs';
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -83,14 +82,8 @@ const vite = await viteServer({
           }
           if (pathname === '/develop/') {
             const html = await readFile(file, 'utf8');
-            const injected = html.replace('</body>', `
-              <div id="feedback-test-host"></div>
-              <script type="module">
-                ${react.preambleCode.replace('__BASE__', '/')}
-                const {mountVisualFeedback} = await import('/demo/visual-feedback-entry.tsx');
-                mountVisualFeedback(document.querySelector('#feedback-test-host'));
-              </script></body>`);
-            response.writeHead(200, { 'Content-Type': 'text/html' }).end(injected);
+            // The built catalogue already mounts feedback for administrators.
+            response.writeHead(200, { 'Content-Type': 'text/html' }).end(html);
           } else {
             const stream = createReadStream(file);
             stream.on('open', () => {
